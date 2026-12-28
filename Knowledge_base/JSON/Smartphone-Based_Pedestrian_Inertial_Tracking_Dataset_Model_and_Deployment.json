@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "paper_title": "Smartphone-Based Pedestrian Inertial Tracking: Dataset, Model, and Deployment",
+    "authors": [
+      "Feng Liu",
+      "Hongyu Ge",
+      "Dan Tao",
+      "Ruipeng Gao",
+      "Zhang Zhang"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Localization",
+    "application": "Pedestrian tracking and navigation"
+  },
+  "scenario": {
+    "environment": "Indoor and outdoor (streets, parks, playgrounds, underground car parks, homes, offices, shopping malls, canteens, gyms)",
+    "use_case": "Pedestrian tracking with commodity smartphones",
+    "scale": "Large-scale (4 cities, 717 km total distance, 190 h total time)",
+    "mobility": "Walking, running, and standing",
+    "node_density": "not mentioned",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "GPS (for outdoor ground truth)"
+    ],
+    "sensors": [
+      "3-axis accelerometer",
+      "3-axis gyroscope",
+      "3-axis magnetometer",
+      "3-axis gravimeter",
+      "GPS"
+    ],
+    "anchors_required": false,
+    "infrastructure_level": "none"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": false,
+      "placement_strategy": "not applicable",
+      "height_meters": "not applicable",
+      "density": "not applicable",
+      "fixed": "not applicable"
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Seven attitudes: flat, calling, bag, pocket, swing arm, watch, and stabilizer"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not applicable"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "vehicles",
+        "building structures"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (Cloud server for general model training; local smartphone for customization and inference)",
+    "coordination": "Centralized training and decentralized execution",
+    "scalability": "High",
+    "recalibration": "Model customization mechanism for individual users and devices",
+    "environment_model": "Line-fitting algorithm for trajectory segment orientation calibration"
+  },
+  "localization_method": {
+    "measurement": [
+      "Inertial readings (6-D sequence)",
+      "Heading variation from angular rate integration"
+    ],
+    "estimation": [
+      "Temporal Convolutional Network (TCN)",
+      "Least squares method (linear fitting)",
+      "Support Vector Machine (SVM) for attitude recognition"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "Hundred-meter error ≈ 3.79%-4.25%; Final-point error ≈ 3.5m-9.1m",
+    "latency": "< 1 s inference time",
+    "energy_profile": "212-248 mAh",
+    "scalability_nodes": 150,
+    "cost": "Low-cost (MEMS IMUs)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not applicable"
+  },
+  "limitations": {
+    "limitation_name": "Accumulated drift from gyroscope offsets; Reliance on orthogonal corners for line fitting",
+    "intensity": "not specified"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experiments",
+    "environment": "Indoor and outdoor",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not applicable",
+    "installation_effort": "low",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not applicable",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor pedestrian navigation",
+      "Location-based services",
+      "GPS-blocked vehicle tracking",
+      "Activity recognition"
+    ]
+  }
+}

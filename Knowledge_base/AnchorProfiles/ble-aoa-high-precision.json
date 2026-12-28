@@ -1,0 +1,23 @@
+{
+  "type": "anchor_profile",
+  "technology": "BLE",
+  "anchor_variant": "AoA High-Precision Locator",
+  "title": "BLE AoA High-Precision Locator (Blueiot / Quuppa style) – 2025-2026",
+  "source": "Blueiot, Quuppa, Lansitec, RTLS vendors",
+  "content": "Anchor professionnel avec array d'antennes optimisé pour une meilleure précision AoA.",
+  "key_facts": {
+    "cost_per_anchor_usd": "90 - 180",
+    "coverage_per_anchor_m2": "20 - 45",
+    "recommended_density": "1 anchor every 25-35 m² for sub-meter accuracy",
+    "accuracy_contribution": "0.5 - 1.5 m",
+    "deployment_height_m": "2.5 - 3.5",
+    "power_supply": "PoE 802.3af",
+    "power_consumption_w": "2 - 5",
+    "synchronization_needed": "no",
+    "max_tags_supported": "150 - 400",
+    "typical_update_rate_hz": "2 - 10",
+    "installation_difficulty": "medium",
+    "best_for": "hospitals, elderly care, high-value asset tracking",
+    "limitations": "Higher cost, still affected by heavy metallic obstacles"
+  }
+}

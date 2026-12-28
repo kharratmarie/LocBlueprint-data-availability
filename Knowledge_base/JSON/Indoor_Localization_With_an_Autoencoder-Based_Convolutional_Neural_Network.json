@@ -1,0 +1,128 @@
+{
+  "metadata": {
+    "paper_title": "Indoor Localization With an Autoencoder-Based Convolutional Neural Network",
+    "authors": [
+      "Hatice Arslantas",
+      "Selcuk Okdem"
+    ],
+    "year": 2024,
+    "venue": "IEEE Access",
+    "domain": "Indoor Localization",
+    "application": "Security and monitoring, emergency response"
+  },
+  "scenario": {
+    "environment": "Multi-building and multi-floor university campus",
+    "use_case": "Floor classification and Cartesian location estimation",
+    "scale": "Large-scale (university buildings)",
+    "mobility": "not specified",
+    "node_density": "520 access points in UJIIndoorLoc; 992 access points in Tampere",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing Wi-Fi infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "pre-existing infrastructure",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "not specified",
+      "wearable": false,
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not applicable",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": true,
+      "obstacles": [
+        "not specified"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (server-based processing)",
+    "coordination": "not specified",
+    "scalability": "High (evaluated on multi-building datasets)",
+    "recalibration": "not mentioned",
+    "environment_model": "Fingerprint-based radio map"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Convolutional Neural Network",
+      "Autoencoder"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Wi-Fi"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "95.58% floor hit rate, 4.55 m mean error (UJI); 8.13 m mean error (Tampere)",
+    "latency": "20,581 microseconds (average step time)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 992,
+    "cost": "Low cost",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "Sparse nature of fingerprint data",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental validation using public datasets",
+    "environment": "Real-world university campus datasets (UJIIndoorLoc and Tampere)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low (uses existing Wi-Fi)",
+    "installation_effort": "Low (no new infrastructure mentioned)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Airports",
+      "Healthcare facilities",
+      "Companies and workplaces",
+      "Conference centers",
+      "Educational institutions"
+    ]
+  }
+}

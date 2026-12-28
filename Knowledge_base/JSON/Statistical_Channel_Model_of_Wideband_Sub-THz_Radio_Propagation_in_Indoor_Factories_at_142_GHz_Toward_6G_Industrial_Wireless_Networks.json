@@ -1,0 +1,191 @@
+{
+  "metadata": {
+    "paper_title": "Statistical Channel Model of Wideband Sub-THz Radio Propagation in Indoor Factories at 142 GHz: Toward 6G Industrial Wireless Networks",
+    "authors": [
+      "Shihao Ju",
+      "Theodore S. Rappaport"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Wireless Communications",
+    "domain": "Wireless Communications / Sub-THz Radio Propagation",
+    "application": "6G Industrial Wireless Networks, Indoor Factory connectivity and sensing"
+  },
+  "scenario": {
+    "environment": "Indoor Factory (InF)",
+    "use_case": "Smart factories, industrial automation, and link-level performance evaluation",
+    "scale": "5 to 87 meters",
+    "mobility": "semi-static",
+    "node_density": "82 transmitter-receiver location pairs",
+    "materials": [
+      "Drywall",
+      "Glass windows",
+      "Metal frames",
+      "Metallic partition walls",
+      "Machinery",
+      "Workbenches",
+      "Tall racks",
+      "Cardboard boxes",
+      "3D printers",
+      "Laser cutters",
+      "CNC machines"
+    ],
+    "interferences": [
+      "Multipath reflections",
+      "Shadowing",
+      "Antenna cross-polarization discrimination (XPD)"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Sub-THz",
+      "142 GHz"
+    ],
+    "sensors": [
+      "Steerable horn antennas"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Experimental channel sounding system",
+    "hardware_used": [
+      {
+        "device_name": "Wideband channel sounder",
+        "role": "Transmitter/Receiver system",
+        "manufacturer": "NYU WIRELESS",
+        "model": "Sliding-correlation-based transceiver",
+        "quantity": 1
+      },
+      {
+        "device_name": "D-band horn antenna",
+        "role": "Directional transmission and reception",
+        "manufacturer": "Mi-Wave",
+        "model": "27 dBi gain, 8-degree HPBW",
+        "quantity": 2
+      },
+      {
+        "device_name": "Rubidium reference clocks",
+        "role": "Time synchronization",
+        "manufacturer": "not specified",
+        "model": "low-phase noise Rubidium",
+        "quantity": 2
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Close to the ceiling",
+      "height_meters": 3.0,
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "stationary during measurement",
+      "wearable": false,
+      "placement": "1.5 m (hand-held) or 0.5 m (automated guided vehicles)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "Manufacturing stations",
+        "Machinery",
+        "Tall shelves",
+        "Drywall partitions"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Statistical spatial-temporal multipath modeling",
+    "coordination": "Time-dilated correlation with frequency drift compensation",
+    "scalability": "not specified",
+    "recalibration": "Frequency drift recorded before and after measurements",
+    "environment_model": "Time-cluster spatial-lobe (TCSL) model"
+  },
+  "localization_method": {
+    "measurement": [
+      "Multipath delay statistics",
+      "Angular statistics (AOA/AOD)",
+      "Directional power delay profiles (PDP)",
+      "Received signal power"
+    ],
+    "estimation": [
+      "Antenna de-embedded multipath extraction (ADME)",
+      "Distribution fitting (Poisson, Gamma, Laplace, Generalized Pareto)",
+      "Monte-Carlo simulation"
+    ],
+    "hybrid": false,
+    "filters": [
+      {
+        "filter_name": "ADME",
+        "purpose": "Accurate multipath temporal and angular parameter estimation",
+        "how_used": "De-embeds antenna radiation pattern from directional PDPs to extract MPC power, delay, and angles"
+      },
+      {
+        "filter_name": "TCSL",
+        "purpose": "MPC clustering",
+        "how_used": "Groups MPCs into time clusters based on MTI and spatial lobes based on MLI"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "Pseudorandom noise (PN) sequence",
+      "Sliding-correlation",
+      "500 MHz chip rate",
+      "1 GHz RF bandwidth"
+    ],
+    "mac_layer": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "within 1 ns RMS delay spread and within 1 degree RMS angular spread (model accuracy)",
+    "latency": "low latency (potential benefit of THz)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "not specified",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "LOS and NLOS environments studied"
+  },
+  "limitations": {
+    "limitation_name": "Dynamic range",
+    "intensity": "Maximum measurable path loss of 152 dB"
+  },
+  "validation_context": {
+    "evaluation_type": "Empirical measurement and Monte-Carlo simulation",
+    "environment": "Four diverse industrial factory buildings",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "high (directional steering requirements)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor smart manufacturing",
+      "6G Industrial IoT",
+      "Automated guided vehicles (AGV) positioning",
+      "High-speed industrial wireless links"
+    ]
+  }
+}

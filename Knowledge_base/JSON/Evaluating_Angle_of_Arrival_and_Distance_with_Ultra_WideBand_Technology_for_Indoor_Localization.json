@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "paper_title": "Evaluating Angle of Arrival and Distance with Ultra WideBand Technology for Indoor Localization",
+    "authors": [
+      "Fabio Mavilia",
+      "Francesco Furfari",
+      "Paolo Barsocchi",
+      "Michele Girolami"
+    ],
+    "year": 2024,
+    "venue": "not mentioned",
+    "domain": "Indoor Localization",
+    "application": "Commercial UWB kit performance evaluation"
+  },
+  "scenario": {
+    "environment": "spacious indoor room",
+    "use_case": "indoor positioning performance testing",
+    "scale": "6 m x 6 m grid in a 13.8 m x 8.0 m room",
+    "mobility": "static",
+    "node_density": "1 anchor and 1 tag in the experimental area",
+    "materials": [
+      "regular tiles",
+      "plastic stands",
+      "tripods"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-WideBand",
+      "6.5 GHz (Channel 5)",
+      "8 GHz (Channel 9)"
+    ],
+    "sensors": [
+      "MIMO directional dual-antenna",
+      "omni-directional single-antenna"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "minimal"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed at origin (0,0) on tripod",
+      "height_meters": 2.3,
+      "density": "1 anchor / 36 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "static",
+      "wearable": false,
+      "placement": "mounted on tripod at 120 cm height"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "connected to anchor and tag via USB",
+      "coverage_area_m2": 110.4
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "empty room"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "local/edge (Raspberry Pi board)",
+    "coordination": "not mentioned",
+    "scalability": "DS-TWR noted for scalability advantages",
+    "recalibration": "not mentioned",
+    "environment_model": "2D/3D grid"
+  },
+  "localization_method": {
+    "measurement": [
+      "AoA",
+      "ToF",
+      "PDoA",
+      "DS-TWR",
+      "SS-TWR"
+    ],
+    "estimation": [
+      "Geometric calculation",
+      "Polynomial fit",
+      "Mean Absolute Error"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "FiRa PHY/MAC",
+      "IEEE 802.15.4-2020",
+      "IEEE 802.15.4z-2020 BPRF"
+    ],
+    "network": [],
+    "application": []
+  },
+  "performance": {
+    "accuracy": "AoA MAE: 4.2°-5.7° (median); Distance MAE: 4.1-8.5 cm (median)",
+    "latency": "5 Hz",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "COTS (Commercial Off-The-Shelf)",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "LOS environment"
+  },
+  "limitations": {
+    "limitation_name": "front-back ambiguity and extreme angle inaccuracy",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "systematic data collection campaign",
+    "environment": "real-world spacious indoor environment",
+    "baseline_comparison": false
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "low",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Ambient Assisted Living",
+      "Target tracking",
+      "Human Activity Recognition",
+      "Indoor Positioning"
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "paper_title": "Multi-Person Passive WiFi Indoor Localization With Intelligent Reflecting Surface",
+    "authors": [
+      "Ganlin Zhang",
+      "Dongheng Zhang",
+      "Ying He",
+      "Jinbo Chen",
+      "Fang Zhou",
+      "Yan Chen"
+    ],
+    "year": 2023,
+    "venue": "IEEE TRANSACTIONS ON WIRELESS COMMUNICATIONS",
+    "domain": "indoor localization",
+    "application": "passive human localization"
+  },
+  "scenario": {
+    "environment": "indoor room",
+    "use_case": "passive human localization",
+    "scale": "6 m × 6 m",
+    "mobility": "moving persons and static persons",
+    "node_density": "up to 3 persons / 36 m²",
+    "materials": [
+      "walls",
+      "floor",
+      "ceiling",
+      "furniture"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "WiFi"
+    ],
+    "sensors": [
+      "Intelligent Reflecting Surface (IRS)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "WiFi infrastructure with added IRS"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "ceiling mounted",
+      "height_meters": 3.5,
+      "density": "1 IRS / 36 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "moving",
+      "wearable": false,
+      "placement": "not applicable"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Tx at (3, 3, 3), Rx at (6, 0, 0)",
+      "coverage_area_m2": 36
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "floor",
+        "ceiling",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "iterative side-lobe cancellation and signal subtraction",
+    "coordination": "joint optimization of IRS phase shifts and receiver beamforming",
+    "scalability": "supports multiple persons through iterative removal of detected signals",
+    "recalibration": "lookup table for pre-computed beam patterns",
+    "environment_model": "near-field propagation model"
+  },
+  "localization_method": {
+    "measurement": [
+      "CSI (Channel State Information)",
+      "amplitude fluctuation",
+      "phase alignment"
+    ],
+    "estimation": [
+      "Side-lobe Cancellation Algorithm",
+      "Quadratically Constrained Quadratic Program (QCQP)",
+      "spatial grid search"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "sub-centimeter accuracy",
+    "latency": "not mentioned",
+    "energy_profile": "low power consumption (passive reflection)",
+    "scalability_nodes": 3,
+    "cost": "low implementation cost",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "robust to multipath and dynamic multipath interference"
+  },
+  "limitations": {
+    "limitation_name": "near-far effect",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "extensive simulation",
+    "environment": "simulated 6 m × 6 m × 3.5 m room",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high tolerance to multipath interference",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "intrusion detection",
+      "elderly monitoring",
+      "real-time positioning",
+      "gesture recognition",
+      "vital signs monitoring"
+    ]
+  }
+}

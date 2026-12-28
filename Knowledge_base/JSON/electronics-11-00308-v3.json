@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "paper_title": "Indoor Positioning System Based on Bluetooth Low Energy Technology and a Nature-Inspired Optimization Algorithm",
+    "authors": [
+      "Primož Bencak",
+      "Darko Hercog",
+      "Tone Lerher"
+    ],
+    "year": 2022,
+    "venue": "Electronics",
+    "domain": "Intralogistics",
+    "application": "Supervising order-picker movements and tracking mobile devices in manually operated warehouses."
+  },
+  "scenario": {
+    "environment": "Laboratory/office setting (simulating a warehouse)",
+    "use_case": "Tracking passings by points of interest (POIs) in a warehouse environment",
+    "scale": "Approx. 10.12 m x 7.24 m",
+    "mobility": "Walking (≈ 5 km/h)",
+    "node_density": "6 beacons in a laboratory setting",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)"
+    ],
+    "sensors": [
+      "RSSI (Received Signal Strength Indicator)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed positions at specific workstations/POIs",
+      "height_meters": 1.04,
+      "density": "≈ 6 anchors / 73 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": true,
+      "placement": "Attached to person's belt"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "Computer workstation",
+        "3D printer",
+        "Roller conveyor",
+        "Robot cell worktable",
+        "Guided assembly worktable",
+        "Office desk"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "decentralized",
+    "coordination": "decentralized",
+    "scalability": "Scales easily with greater areas as localization accuracy depends on the number of anchors",
+    "recalibration": "Automated calibration using a Particle Swarm Optimization (PSO) tool",
+    "environment_model": "log-normal propagation model (background reference)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Peak detection",
+      "Simple Moving Average (SMA)",
+      "Exponential Moving Average (EMA)",
+      "Particle Swarm Optimization (PSO) for thresholding"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE 4.0",
+      "BLE 4.2"
+    ],
+    "network": [
+      "WiFi"
+    ],
+    "application": [
+      "iBeacon",
+      "Eddystone",
+      "Google Spreadsheets API"
+    ]
+  },
+  "performance": {
+    "accuracy": "98% successful passing detection rate",
+    "latency": "Less than 0.5 s (detection delay)",
+    "energy_profile": "Battery life up to 24 months (beacons)",
+    "scalability_nodes": 6,
+    "cost": "Cost-effective",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not necessary"
+  },
+  "limitations": {
+    "limitation_name": "Signal fluctuations and receiver placement sensitivity",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental laboratory testing",
+    "environment": "Laboratory for Cognitive Systems in Logistics",
+    "baseline_comparison": false
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Intralogistics",
+      "Warehousing",
+      "Nursing homes",
+      "Museums",
+      "Entertainment centers"
+    ]
+  }
+}

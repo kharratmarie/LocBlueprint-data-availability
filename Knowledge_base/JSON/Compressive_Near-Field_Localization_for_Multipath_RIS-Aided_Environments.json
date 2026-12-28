@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "paper_title": "Compressive Near-Field Localization for Multipath RIS-Aided Environments",
+    "authors": [
+      "Omar Rinchi",
+      "Ahmed Elzanaty",
+      "Mohamed-Slim Alouini"
+    ],
+    "year": 2022,
+    "venue": "IEEE Communications Letters",
+    "domain": "Wireless Localization",
+    "application": "6G Indoor Positioning"
+  },
+  "scenario": {
+    "environment": "multipath RIS-aided environment",
+    "use_case": "uplink positioning of UE at BS with RIS assistance",
+    "scale": "near-field",
+    "mobility": "not specified",
+    "node_density": "not specified",
+    "materials": []
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "6G",
+      "mmWave",
+      "RIS"
+    ],
+    "sensors": [
+      "MIMO Uniform Linear Arrays (ULAs)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "High (Base Station and Reconfigurable Intelligent Surfaces)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "not specified",
+      "height_meters": "no data",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "not specified",
+      "wearable": "not mentioned",
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "Scatterers",
+        "Blocked LOS"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (at the Base Station)",
+    "coordination": "BS-coordinated iterative RIS phase optimization",
+    "scalability": "not mentioned",
+    "recalibration": "Iterative phase optimization during estimation",
+    "environment_model": "Near-field multipath model with Fresnel approximation"
+  },
+  "localization_method": {
+    "measurement": [
+      "Angle of Arrival (AOA)",
+      "Angle of Departure (AOD)",
+      "Distance"
+    ],
+    "estimation": [
+      "Compressed Sensing (CS)",
+      "T-MSBL",
+      "Off-grid mismatch estimation",
+      "Iterative phase design"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "6G",
+      "PRS (Positioning Reference Signal)",
+      "MIMO"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "≈0.1 m",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "Blocked"
+  },
+  "limitations": {
+    "limitation_name": "Grid-based model mismatch in Compressed Sensing",
+    "intensity": "Moderate (addressed via off-grid estimation)"
+  },
+  "validation_context": {
+    "evaluation_type": "Numerical Simulation",
+    "environment": "Simulated multipath near-field scenario",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "6G cellular networks",
+      "Indoor positioning",
+      "Simultaneous localization and mapping (SLAM)",
+      "Intelligent navigation",
+      "Tracking systems"
+    ]
+  }
+}

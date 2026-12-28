@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "MetaLocalization: Reconfigurable Intelligent Surface Aided Multi-User Wireless Indoor Localization",
+    "authors": [
+      "Haobo Zhang",
+      "Hongliang Zhang",
+      "Boya Di",
+      "Kaigui Bian",
+      "Zhu Han",
+      "Lingyang Song"
+    ],
+    "year": 2021,
+    "venue": "IEEE Transactions on Wireless Communications",
+    "domain": "Wireless Indoor Localization",
+    "application": "Personal navigation, healthcare monitoring, wearable tracking, indoor navigation of mobile vehicles"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "multi-user localization",
+    "scale": "10m x 10m x 3m",
+    "mobility": "mobile",
+    "node_density": "not specified",
+    "materials": [
+      "metal",
+      "dielectric",
+      "PIN diodes"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi",
+      "6G"
+    ],
+    "sensors": [
+      "RSS"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "required"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed",
+      "height_meters": 0.5,
+      "density": "≈2 anchors / 100 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": true,
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "(-0.5, 0.5, 0)m",
+      "coverage_area_m2": 100
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "multipath effects"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "two-phase localization protocol (coarse-grained and fine-grained)",
+    "scalability": "computational complexity O(IMN^3) reducible using acceleration methods",
+    "recalibration": "iterative phase shift optimization in fine-grained phase",
+    "environment_model": "Radio map (mean RSS distribution)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS"
+    ],
+    "estimation": [
+      "Bayesian theorem",
+      "Decision function optimization",
+      "Phase shift optimization (PSO)"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Narrowband single-tone signal (2.4GHz)",
+      "Time Division Multiplex (TDM)"
+    ],
+    "network": [],
+    "application": []
+  },
+  "performance": {
+    "accuracy": "0.0479m",
+    "latency": "≈0.1 seconds",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 5,
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "LOS and NLOS (reflection) components"
+  },
+  "limitations": {
+    "limitation_name": "RSS distribution similarity",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "cubical space of interest (indoor)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "6G wireless systems",
+      "Human-centric mobile communications",
+      "Personal navigation",
+      "Healthcare monitoring",
+      "Tracking of wearable devices",
+      "Indoor navigation of mobile vehicles"
+    ]
+  }
+}

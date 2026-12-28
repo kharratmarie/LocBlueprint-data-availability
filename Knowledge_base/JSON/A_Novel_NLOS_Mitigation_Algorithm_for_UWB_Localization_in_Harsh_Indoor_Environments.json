@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "paper_title": "A Novel NLOS Mitigation Algorithm for UWB Localization in Harsh Indoor Environments",
+    "authors": [
+      "Kegen Yu",
+      "Kai Wen",
+      "Yingbing Li",
+      "Shuai Zhang",
+      "Kefei Zhang"
+    ],
+    "year": 2019,
+    "venue": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY",
+    "domain": "Indoor localization",
+    "application": "Location based services and navigation"
+  },
+  "scenario": {
+    "environment": "harsh indoor environment",
+    "use_case": "Static and mobile localization of a single node",
+    "scale": "Second floor of a teaching building (approx. 20m x 25m area)",
+    "mobility": "static and mobile",
+    "node_density": "not mentioned",
+    "materials": [
+      "concrete walls",
+      "wood doors",
+      "iron-door",
+      "classroom desks"
+    ],
+    "interferences": [
+      "multipath",
+      "NLOS propagation",
+      "pedestrians"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-wideband",
+      "UWB"
+    ],
+    "sensors": [
+      "UWB"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated infrastructure",
+    "hardware_used": [
+      {
+        "device_name": "PulsON410 module",
+        "role": "ranging and channel impulse measurement",
+        "manufacturer": "Time Domain",
+        "model": "PulsON410",
+        "quantity": 7
+      },
+      {
+        "device_name": "Total station",
+        "role": "ground truth measurement",
+        "manufacturer": "Kolida",
+        "model": "KTS-472R10LC",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed locations around experimental area",
+      "height_meters": "not mentioned",
+      "density": "6 anchors / ~500 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "mobile cart"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "concrete walls",
+        "corridors",
+        "wood doors",
+        "classroom desks",
+        "pedestrians"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "TDMA (Time Division Multiple Access)",
+    "scalability": "not mentioned",
+    "recalibration": "offline training stage for FCE",
+    "environment_model": "subdivided NLOS propagation channels"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOA",
+      "TW-TOF",
+      "CIR (Channel Impulse Response)"
+    ],
+    "estimation": [
+      "Least Squares",
+      "Taylor series robust least squares",
+      "ECTSRLS (equality constrained Taylor series robust least squares)",
+      "FCE (Fuzzy Comprehensive Evaluation)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "IGG function",
+        "purpose": "equivalent weight function",
+        "how_used": "used within Taylor series robust least squares to calculate equivalent weights for resisting abnormal observations"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB"
+    ],
+    "mac_layer": [
+      "TDMA"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMS of 0.602 m (static), theoretical mean of 0.346 m (mobile)",
+    "latency": "not mentioned",
+    "energy_profile": "low energy consumption",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "mitigates NLOS (non-line-of-sight)"
+  },
+  "limitations": {
+    "limitation_name": "residual NLOS range errors",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "harsh indoor environment (university building floor)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "indoor localization",
+      "harsh environments",
+      "industrial tracking",
+      "asset tracking"
+    ]
+  }
+}

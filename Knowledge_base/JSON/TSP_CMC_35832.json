@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "paper_title": "Integrating WSN and Laser SLAM for Mobile Robot Indoor Localization",
+    "authors": [
+      "Gengyu Ge",
+      "Zhong Qin",
+      "Xin Chen"
+    ],
+    "year": 2023,
+    "venue": "Computers, Materials & Continua (CMC)",
+    "domain": "Indoor Localization",
+    "application": "Mobile robot navigation and path planning"
+  },
+  "scenario": {
+    "environment": "Indoor (long corridor with symmetrical areas)",
+    "use_case": "Global localization and kidnapping recovery for mobile robots in geometrically similar environments",
+    "scale": "43.50 m x 1.85 m",
+    "mobility": "Mobile robot (modified two-wheel differential driving vehicle)",
+    "node_density": "10 anchors / 43.5 m",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "ZigBee (IEEE 802.15.4)"
+    ],
+    "sensors": [
+      "2D Laser Lidar (RPLIDAR A2)",
+      "Wheel encoders (Odometry)",
+      "ZigBee receiver (CC2530)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Static reference nodes required"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed on walls near door frames",
+      "height_meters": "not specified",
+      "density": "10 anchors / 43.5 m",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Mounted on the mobile robot"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "doors"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "On-board (Microcomputer with 1.5 GHz ARM CPU)",
+    "coordination": "not specified",
+    "scalability": "Proportional to particle count and map area",
+    "recalibration": "Offline fingerprinting stage",
+    "environment_model": "Hybrid Map (Occupancy Grid + RSSI Fingerprints)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "Laser scanning (Lidar distances)",
+      "Odometry (displacement and rotation)"
+    ],
+    "estimation": [
+      "K-Nearest Neighbor (KNN)",
+      "Path-loss equation",
+      "Improved Monte Carlo Localization (MCL) / Particle Filter"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4"
+    ],
+    "network": [
+      "ZigBee"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "97.0% success rate, 0.98 m mean coarse error",
+    "latency": "8 s (resampling/recovery interval)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 10,
+    "cost": "Low-cost ZigBee modules; high-cost Lidar",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Sensitive to Non-Line-of-Sight (NLOS) interference"
+  },
+  "limitations": {
+    "limitation_name": "Orientation determination",
+    "intensity": "Requires the robot to move a short distance (approx 0.74m) to determine heading"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experiment",
+    "environment": "University dormitory corridor",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "medium (manual calibration of RN coordinates on grid map)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "medium (RSSI-based coarse localization subject to interference)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Hotels",
+      "Restaurants",
+      "Hospitals",
+      "Industrial parks",
+      "Factory workshops",
+      "Stations",
+      "Libraries"
+    ]
+  }
+}

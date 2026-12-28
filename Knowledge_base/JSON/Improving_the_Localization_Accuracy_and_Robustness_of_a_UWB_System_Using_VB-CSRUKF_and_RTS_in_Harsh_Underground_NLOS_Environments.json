@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "paper_title": "Improving the Localization Accuracy and Robustness of a UWB System Using VB-CSRUKF and RTS in Harsh Underground NLOS Environments",
+    "authors": [
+      "Bo Cao",
+      "Chunxia Jiang",
+      "Sumei Fan",
+      "Hua Zhang",
+      "Wanli Liu"
+    ],
+    "year": 2024,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor localization / Underground Mining",
+    "application": "Shearer positioning in automated and intelligent mining"
+  },
+  "scenario": {
+    "environment": "Underground coal mine roadway / fully mechanized mining face (FMMF)",
+    "use_case": "Tracking the location of a shearer to realize mining automation",
+    "scale": "Roadway environment with a linear guide rail setup",
+    "mobility": "Mobile target node (TN) simulating shearer movement",
+    "node_density": "4 anchors in an experimental V-shaped configuration",
+    "materials": [
+      "coal cinders",
+      "dust",
+      "irregular objects"
+    ],
+    "interferences": [
+      "non-line-of-sight (NLOS)",
+      "reflection",
+      "scattering",
+      "diffraction",
+      "multipath interference"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-wideband (UWB)"
+    ],
+    "sensors": [
+      "UWB P440 module sensor"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "infrastructure-based",
+    "hardware_used": [
+      {
+        "device_name": "UWB P440",
+        "role": "anchor node",
+        "manufacturer": "Time Domain Company",
+        "model": "P440",
+        "quantity": 4
+      },
+      {
+        "device_name": "UWB P440",
+        "role": "target node",
+        "manufacturer": "Time Domain Company",
+        "model": "P440",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "V-shaped pattern at the end of the FMMF or on supports",
+      "height_meters": "not specified",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "attached to the shearer body or slider of linear guide rail"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "coal cinders",
+        "dust",
+        "moving target"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "calibration compensation method with reference nodes (RNs) under LOS conditions",
+    "environment_model": "3D space with NLOS inequality constraints"
+  },
+  "localization_method": {
+    "measurement": [
+      "ranging",
+      "distance"
+    ],
+    "estimation": [
+      "least squares (LS)",
+      "variational Bayesian (VB)",
+      "constrained square root-unscented Kalman filter (CSRUKF)",
+      "robust Taylor series (RTS)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "VB-CSRUKF",
+        "purpose": "eliminate adverse effects of NLOS error and time-variant measurement noise",
+        "how_used": "smooths LS results by projecting sigma points onto boundary constraints and estimating unknown noise variance"
+      },
+      {
+        "filter_name": "Robust Taylor Series (RTS)",
+        "purpose": "further suppress residual NLOS error and incorporate target velocity",
+        "how_used": "iterative technique expanding at an initial point while considering TN velocity and M-estimators"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.397 m to 0.58 m average error depending on velocity",
+    "latency": "0.823 s computational time",
+    "energy_profile": "low-power consumption (general UWB feature)",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "designed specifically for NLOS environments"
+  },
+  "limitations": {
+    "limitation_name": "computational complexity",
+    "intensity": "high (most time-consuming among compared methods)"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental mobile tests using linear guide rail",
+    "environment": "simulated underground mining scenario (laboratory with coal cinder blockages)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "requires accurate initial AN coordinate measurement or calibration",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (VB handles time-variant measurement noise)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Underground mining",
+      "Automated industrial equipment positioning",
+      "Harsh NLOS industrial environments"
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "EVIU-Link: Composite Collaborative Perception Framework for Enhanced Indoor Localization",
+    "authors": [
+      "Yu-An Liu",
+      "Li Zhang",
+      "Yuqi Fan",
+      "Zheng Yang"
+    ],
+    "year": 2026,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Localization",
+    "application": "Mobile robot and MAV localization"
+  },
+  "scenario": {
+    "environment": "Indoor hall",
+    "use_case": "Autonomous navigation in GNSS-denied and visually degraded environments",
+    "scale": "10 x 8 x 3 m (real-world), 21.1 x 13.0 m (simulation)",
+    "mobility": "High-speed (up to 5.0 m/s)",
+    "node_density": "not mentioned",
+    "materials": []
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "Event camera (DAVIS346)",
+      "Standard camera",
+      "IMU"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Stationary UWB anchor network"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed at world coordinates, typically room corners",
+      "height_meters": 1.0,
+      "density": "4 anchors / 215 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "High-speed mobile",
+      "wearable": false,
+      "placement": "Mounted on DJI F450 UAV"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "NLOS conditions",
+        "Cluttered indoor environments"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Double-layer estimation architecture",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "Adaptive initialization and reinitialization (static/dynamic modes)",
+    "environment_model": "Global coordinate system via UWB anchor positions"
+  },
+  "localization_method": {
+    "measurement": [
+      "Event-based optical flow",
+      "Visual feature tracking",
+      "IMU preintegration",
+      "UWB ranging"
+    ],
+    "estimation": [
+      "Sliding-window nonlinear optimization",
+      "Factor graph",
+      "Improved Particle Filter (IPF)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE ATE 0.1039 m (Bright/Constant) to 0.4497 m (Dim/High-speed)",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Handles NLOS via S-RANSAC and sliding-window denoising"
+  },
+  "limitations": {
+    "limitation_name": "Static initialization",
+    "intensity": "Event module remains inactive at rest until sufficient motion is detected"
+  },
+  "validation_context": {
+    "evaluation_type": "Public dataset (UZH-FPV, HKU MAV) and real-world experiments",
+    "environment": "Indoor hall and laboratory",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (robust to low-texture, low-light, and motion blur)",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "UAV Navigation",
+      "Autonomous Unmanned Systems",
+      "Search and Rescue",
+      "Embodied AI"
+    ]
+  }
+}

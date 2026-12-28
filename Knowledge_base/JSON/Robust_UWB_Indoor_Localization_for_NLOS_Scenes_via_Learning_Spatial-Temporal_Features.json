@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "Robust UWB Indoor Localization for NLOS Scenes via Learning Spatial-Temporal Features",
+    "authors": [
+      "Bo Yang",
+      "Jun Li",
+      "Zhanpeng Shao",
+      "Hong Zhang"
+    ],
+    "year": 2022,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Indoor Localization",
+    "application": "Indoor precise navigation"
+  },
+  "scenario": {
+    "environment": "Indoor office and apartment environments",
+    "use_case": "Mobile robot localization and navigation",
+    "scale": "Small scale (up to 50 m²)",
+    "mobility": "Mobile",
+    "node_density": "≈1 anchor / 6.6–12.5 m²",
+    "materials": [
+      "wooden furniture",
+      "walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "UWB (distance and RSS)",
+      "RS-LiDAR-16 (ground truth)",
+      "Inertial sensors (ground truth)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Medium (requires pre-installed fixed anchors)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed positions in the room corners or perimeters",
+      "height_meters": "not specified",
+      "density": "1 anchor / 6.6–12.5 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": false,
+      "placement": "Mounted on EAI wheeled base mobile robot"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "furniture",
+        "walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (on-board robot GPU/CPU)",
+    "coordination": "Temporal sequence processing of measurements",
+    "scalability": "Flexible (handles variable number of anchors up to a maximum of 8)",
+    "recalibration": "Requires training/re-training for new environments",
+    "environment_model": "Data-driven spatial-temporal deep learning model"
+  },
+  "localization_method": {
+    "measurement": [
+      "Distance",
+      "RSS"
+    ],
+    "estimation": [
+      "CNN",
+      "LSTM",
+      "Deep Learning"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.121m (LOS) to 0.334m (NLOS) RMSE",
+    "latency": "0.002s/frame",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 8,
+    "cost": "Low-cost sensors used",
+    "cost_value": 100
+  },
+  "constraints": {
+    "synchronization_required": "not specified",
+    "offline_training_required": true,
+    "line_of_sight": "Robust to NLOS (specifically designed for it)"
+  },
+  "limitations": {
+    "limitation_name": "Environment dependency",
+    "intensity": "Requires re-training when deployed in new environments or with different layouts"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experiments",
+    "environment": "Office environment (10x5m) and two apartment environments (8x5m)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low (<$100 per module)",
+    "installation_effort": "High (requires manual data collection and model training for each scene)",
+    "maintenance_required": "not specified"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Moderate (tolerant to slight layout changes like furniture moves)",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor precise navigation",
+      "Mobile robotics",
+      "NLOS-heavy indoor environments"
+    ]
+  }
+}

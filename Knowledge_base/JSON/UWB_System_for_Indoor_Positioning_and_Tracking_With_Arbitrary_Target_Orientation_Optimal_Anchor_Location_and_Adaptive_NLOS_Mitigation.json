@@ -1,0 +1,187 @@
+{
+  "metadata": {
+    "paper_title": "UWB System for Indoor Positioning and Tracking With Arbitrary Target Orientation, Optimal Anchor Location, and Adaptive NLOS Mitigation",
+    "authors": [
+      "Yu-Yao Chen",
+      "Shih-Ping Huang",
+      "Ting-Wei Wu",
+      "Wei-Ting Tsai",
+      "Chong-Yi Liou",
+      "Shau-Gang Mao"
+    ],
+    "year": 2020,
+    "venue": "IEEE Transactions on Vehicular Technology",
+    "domain": "Indoor localization and tracking",
+    "application": "Autonomous vehicle tracking and indoor location-based services"
+  },
+  "scenario": {
+    "environment": "Indoor (room, pillars, concrete walls, and corridors)",
+    "use_case": "Tracking an autonomous vehicle and positioning in severe NLOS conditions",
+    "scale": "45 m²",
+    "mobility": "Dynamic (autonomous vehicle at 5 km/hr and walking humans)",
+    "node_density": "3 anchors per 45 m²",
+    "materials": [
+      "concrete walls",
+      "pillars"
+    ],
+    "interferences": [
+      "multipath effects",
+      "NLOS (non-line-of-sight)",
+      "walking humans",
+      "reflection",
+      "refraction",
+      "diffraction"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Required (static anchors)",
+    "hardware_used": [
+      {
+        "device_name": "DWM1000",
+        "role": "UWB Transceiver Module",
+        "manufacturer": "Decawave",
+        "model": "DWM1000",
+        "quantity": 4
+      },
+      {
+        "device_name": "Circularly polarized antenna",
+        "role": "Transmitter/Receiver Antenna",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 4
+      },
+      {
+        "device_name": "Keysight PXIe",
+        "role": "Vector Network Analyzer",
+        "manufacturer": "Keysight",
+        "model": "PXIe",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Optimized using Genetic Algorithm (GA)",
+      "height_meters": "not mentioned",
+      "density": "3 anchors / 45 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Dynamic",
+      "wearable": false,
+      "placement": "Mounted on an autonomous vehicle"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "concrete walls",
+        "pillars",
+        "human bodies"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized",
+    "coordination": "not specified",
+    "scalability": "GA-based optimization used to handle large candidate location sets",
+    "recalibration": "not mentioned",
+    "environment_model": "Gaussian distributions for NLOS range errors"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOA",
+      "Symmetric double-sided two-way ranging (SDS-TWR)",
+      "Channel Impulse Response (CIR)"
+    ],
+    "estimation": [
+      "Gradient descent",
+      "Multilateration",
+      "Machine Learning (DNN, CNN, LSTM)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Genetic Algorithm (GA)",
+        "purpose": "Anchor location optimization",
+        "how_used": "To minimize the average RMSE of tag locations by selecting optimal anchor placements from candidate points"
+      },
+      {
+        "filter_name": "Long Short-Term Memory (LSTM)",
+        "purpose": "Adaptive NLOS mitigation",
+        "how_used": "Analyzes CIR as a data sequence to predict and mitigate NLOS range errors"
+      },
+      {
+        "filter_name": "Adaptive Gradient Algorithm",
+        "purpose": "Position estimation",
+        "how_used": "Minimizes a loss function based on range measurements to determine tag coordinates"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB Channel 1"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "26.1 cm (tracking); 20–30 cm (positioning RMSE)",
+    "latency": "20 ms (total including 1.92 ms LSTM prediction and 10.23 ms gradient descent)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not specified",
+    "cost": "not mentioned",
+    "cost_value": "not applicable"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "Designed for both LOS and severe NLOS environments"
+  },
+  "limitations": {
+    "limitation_name": "Computational complexity of positioning",
+    "intensity": "Moderate (requires 500 iterations of gradient descent for trade-off between speed and accuracy)"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "45 m² indoor area with multiple obstacles and corridors",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "Reduced by GA-based automated anchor placement optimization",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (mitigated by adaptive LSTM models)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Autonomous vehicle tracking",
+      "Industrial indoor sensing",
+      "Robotics"
+    ]
+  }
+}

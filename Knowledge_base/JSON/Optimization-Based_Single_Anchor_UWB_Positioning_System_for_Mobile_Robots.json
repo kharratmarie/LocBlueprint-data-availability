@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "paper_title": "Optimization-Based Single Anchor UWB Positioning System for Mobile Robots",
+    "authors": [
+      "Xidong Zhou",
+      "Hang Zhong",
+      "Hui Zhang",
+      "Yiming Jiang",
+      "Yaonan Wang"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Positioning Systems (IPS)",
+    "application": "Mobile robot localization"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "single-anchor mobile robot tracking",
+    "scale": "exhibition hall",
+    "mobility": "mobile",
+    "node_density": "sparse",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "UWB (DW1000)",
+      "Motion encoders (odometry)",
+      "IMU",
+      "Ultrasonic sensor",
+      "Anti-drop sensor"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "minimal"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed position 1m above ground",
+      "height_meters": 1,
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "mounted on mobile robot (Aimibot) at 1m height"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "not mentioned"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "edge/on-robot and terminal server",
+    "coordination": "not applicable",
+    "scalability": "not mentioned",
+    "recalibration": "external calibration of UWB chips",
+    "environment_model": "2D global coordinate system"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOF",
+      "Odometry increments"
+    ],
+    "estimation": [
+      "Graph optimization",
+      "Levenberg-Marquardt method",
+      "Adaptive trust region algorithm",
+      "Kalman filtering"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "SPI",
+      "RS232"
+    ],
+    "network": [
+      "Robot Operating System (ROS) topics"
+    ],
+    "application": [
+      "MATLAB"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE 0.219 m",
+    "latency": "0.01 s per iteration",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "low-cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "LOS required (sensors placed above obstacles)"
+  },
+  "limitations": {
+    "limitation_name": "Non-Line-of-Sight (NLOS)",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental validation",
+    "environment": "exhibition hall",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": false,
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Mobile robot navigation",
+      "Indoor low-cost positioning",
+      "Autonomous ground vehicles"
+    ]
+  }
+}

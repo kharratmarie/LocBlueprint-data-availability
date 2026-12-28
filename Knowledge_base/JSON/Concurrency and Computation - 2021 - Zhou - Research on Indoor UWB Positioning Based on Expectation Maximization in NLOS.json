@@ -1,0 +1,187 @@
+{
+  "metadata": {
+    "paper_title": "Research on Indoor UWB Positioning Based on Expectation Maximization in NLOS Environment",
+    "authors": [
+      "Taoyun Zhou",
+      "Minlei Xiao",
+      "Yangyang Liu",
+      "Yun Cheng",
+      "Yi Liu"
+    ],
+    "year": 2021,
+    "venue": "Concurrency and Computation: Practice and Experience",
+    "domain": "Indoor positioning",
+    "application": "Location services in large indoor venues such as shopping malls, hospitals, stations, and coal mines"
+  },
+  "scenario": {
+    "environment": "Indoor laboratory with complex and changeable conditions",
+    "use_case": "Tracking and navigation of indoor moving targets",
+    "scale": "Rectangular trajectory of 4.2 m × 2.4 m within a 6.6 m x 4.8 m area",
+    "mobility": "Moving target (test vehicle at uniform speed)",
+    "node_density": "not mentioned",
+    "materials": [
+      "metal bookcase"
+    ],
+    "interferences": [
+      "Multipath effects",
+      "Non-line-of-sight (NLOS) propagation",
+      "Electronic instruments",
+      "Pedestrians",
+      "Obstacles"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-wide band (UWB)"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed infrastructure",
+    "hardware_used": [
+      {
+        "device_name": "DWM1000 module",
+        "role": "UWB anchor nodes",
+        "manufacturer": "not mentioned",
+        "model": "DWM1000",
+        "quantity": 3
+      },
+      {
+        "device_name": "DWM1000 module",
+        "role": "UWB user node",
+        "manufacturer": "not mentioned",
+        "model": "DWM1000",
+        "quantity": 1
+      },
+      {
+        "device_name": "test car",
+        "role": "mobile platform",
+        "manufacturer": "not mentioned",
+        "model": "not mentioned",
+        "quantity": 1
+      },
+      {
+        "device_name": "host computer system",
+        "role": "data processing and monitoring",
+        "manufacturer": "not mentioned",
+        "model": "not mentioned",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed at coordinates (0,2.4), (6.6,0), and (6.6,4.8)",
+      "height_meters": "not specified",
+      "density": "≈ 1 anchor / 10.56 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "fixed on the test vehicle"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "metal bookcase",
+        "electronic instruments",
+        "pedestrians"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "online estimation of filter parameters",
+    "environment_model": "2D plane"
+  },
+  "localization_method": {
+    "measurement": [
+      "TDOA"
+    ],
+    "estimation": [
+      "Standard Kalman Filter (SKF)",
+      "Expectation Maximization (EM)",
+      "Maximum Likelihood Criterion",
+      "Dropped Measurements Method (DMM)"
+    ],
+    "hybrid": false,
+    "filters": [
+      {
+        "filter_name": "SKF-EM",
+        "purpose": "improve accuracy and robustness in NLOS environments",
+        "how_used": "Estimates filter parameters (prediction error covariance and measurement noise) online using EM theory and maximum likelihood criterion"
+      },
+      {
+        "filter_name": "SKF-DMM",
+        "purpose": "eliminate NLOS errors",
+        "how_used": "Discards measurements heavily affected by NLOS based on a threshold and replaces them with state predictions"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "1.03 m maximum positioning error in obstruction environment",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Designed for NLOS/LOS mixture environments"
+  },
+  "limitations": {
+    "limitation_name": "NLOS and multipath interference",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "laboratory",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor navigation",
+      "Industrial tracking",
+      "Coal mines",
+      "Hospital positioning",
+      "Shopping malls"
+    ]
+  }
+}

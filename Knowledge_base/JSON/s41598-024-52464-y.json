@@ -1,0 +1,180 @@
+{
+  "metadata": {
+    "paper_title": "Application of a long short-term memory neural network algorithm fused with Kalman filter in UWB indoor positioning",
+    "authors": [
+      "Yalin Tian",
+      "Zengzeng Lian",
+      "Penghui Wang",
+      "Mengqi Wang",
+      "Zhe Yue",
+      "Huabin Chai"
+    ],
+    "year": 2024,
+    "venue": "Scientific Reports",
+    "domain": "Indoor localization",
+    "application": "Indoor tag positioning and tracking"
+  },
+  "scenario": {
+    "environment": "Indoor laboratory",
+    "use_case": "Tag localization",
+    "scale": "8 m × 8 m",
+    "mobility": "dynamic",
+    "node_density": "4 base stations / 64 m²",
+    "materials": [
+      "not specified"
+    ],
+    "interferences": [
+      "multipath",
+      "occlusion",
+      "noise interference",
+      "signal attenuation",
+      "WIFI",
+      "Bluetooth"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "UWB",
+      "Total station"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "medium",
+    "hardware_used": [
+      {
+        "device_name": "UWB base station",
+        "role": "anchor",
+        "manufacturer": "Decawave",
+        "model": "DW1000",
+        "quantity": 4
+      },
+      {
+        "device_name": "UWB tag",
+        "role": "tag",
+        "manufacturer": "Decawave",
+        "model": "DW1000",
+        "quantity": 1
+      },
+      {
+        "device_name": "Total station",
+        "role": "Ground truth measurement",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Corners of the experimental area",
+      "height_meters": "not specified",
+      "density": "4 anchors / 64 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": "not mentioned",
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "not mentioned"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (Python 3.7/Tensorflow 1.8)",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "Least squares linear regression for systematic error handling",
+    "environment_model": "not mentioned"
+  },
+  "localization_method": {
+    "measurement": [
+      "DS-TWR",
+      "Ranging"
+    ],
+    "estimation": [
+      "Kalman Filter",
+      "Long Short-Term Memory (LSTM)",
+      "Back Propagation (BP) network"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Kalman filter",
+        "purpose": "noise reduction",
+        "how_used": "Processes UWB ranging time series data to weaken noise before neural network training"
+      },
+      {
+        "filter_name": "Least squares",
+        "purpose": "systematic error correction",
+        "how_used": "Establishes linear regression equations for base stations to weaken systematic errors in measured values"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB nanosecond pulses",
+      "3.1 GHz ~ 4.8 GHz"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "3.7 cm (average error)",
+    "latency": "0.1 s",
+    "energy_profile": "low power consumption",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "low-rate applications",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation and experimental measurement",
+    "environment": "Indoor (8 m × 8 m site)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": false,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Airports",
+      "Large retail centers",
+      "Coal mines"
+    ]
+  }
+}

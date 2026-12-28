@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "paper_title": "An Edge-Based WiFi Fingerprinting Indoor Localization Using Convolutional Neural Network and Convolutional Auto-Encoder",
+    "authors": [
+      "Amin Kargar-Barzi",
+      "Ebrahim Farahmand",
+      "Nooshin Taheri Chatrudi",
+      "Ali Mahani",
+      "Muhammad Shafique"
+    ],
+    "year": 2024,
+    "venue": "IEEE Access",
+    "domain": "Indoor Localization",
+    "application": "Indoor Location-Based Services (ILBS), navigation, advertising, information retrieval, healthcare"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "multi-building and multi-floor localization",
+    "scale": "large-scale (up to 108,703 m²)",
+    "mobility": "mobile",
+    "node_density": "high (up to 991 Access Points)",
+    "materials": [
+      "walls",
+      "obstacles"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "WiFi"
+    ],
+    "sensors": [
+      "WiFi sensor (smartphone)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "existing"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "pre-existing infrastructure",
+      "height_meters": "not mentioned",
+      "density": "≈1 anchor / 23–209 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "handheld (smartphone)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not applicable"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": true,
+      "obstacles": [
+        "walls",
+        "temporary obstacles"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "edge-based",
+    "coordination": "decentralized",
+    "scalability": "high",
+    "recalibration": "offline fingerprinting phase",
+    "environment_model": "region gridding (square cells)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Convolutional Neural Network (CNN)",
+      "Convolutional Auto-Encoder (CAE)",
+      "Classification"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "WiFi (IEEE 802.11)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "9.5 m mean error (UJI), 1.73 m mean error (SBUK-D)",
+    "latency": "51 µs (UJI), 198 µs (SBUK-D)",
+    "energy_profile": "low power consumption (implied by edge-processing and light model size)",
+    "scalability_nodes": 991,
+    "cost": "low cost (uses existing infrastructure)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not required (NLOS suitable)"
+  },
+  "limitations": {
+    "limitation_name": "dataset distribution discrepancy",
+    "intensity": "high (addressed by dataset randomization and gridding modification)"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "real-world university buildings (UJI, Tampere, UTS, SBUK)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "resilient to signal noise (up to 10 dBm)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Offices",
+      "Shopping centers",
+      "Museums",
+      "Healthcare facilities"
+    ]
+  }
+}

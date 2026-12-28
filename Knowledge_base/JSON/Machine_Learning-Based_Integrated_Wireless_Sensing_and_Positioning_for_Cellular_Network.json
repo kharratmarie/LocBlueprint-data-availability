@@ -1,0 +1,180 @@
+{
+  "metadata": {
+    "paper_title": "Machine Learning-Based Integrated Wireless Sensing and Positioning for Cellular Network",
+    "authors": [
+      "Lei Zhang",
+      "Xin Chu",
+      "Menglin Zhai"
+    ],
+    "year": 2023,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Cellular Network Localization",
+    "application": "Human-Centric Services (HCS) and Network Management"
+  },
+  "scenario": {
+    "environment": "Urban area",
+    "use_case": "Minimization of Drive Test (MDT) and scenario-aware positioning",
+    "scale": "Regional (urban roads and seven indoor scenarios)",
+    "mobility": "mobile",
+    "node_density": "not specified",
+    "materials": [
+      "not mentioned"
+    ],
+    "interferences": [
+      "multipath fading",
+      "surrounding interference",
+      "signal variations"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "LTE",
+      "Cellular"
+    ],
+    "sensors": [
+      "GPS",
+      "RF Fingerprinting (RSRP, RSRQ)",
+      "Timing Advance (TA)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing commercial cellular network",
+    "hardware_used": [
+      {
+        "device_name": "Measurement platform",
+        "role": "Data collection and analysis",
+        "manufacturer": "Infovista",
+        "model": "TEMS Investigation",
+        "quantity": "not specified"
+      },
+      {
+        "device_name": "eNodeB",
+        "role": "Anchor/Base Station",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": "no data"
+      },
+      {
+        "device_name": "User Equipment (UE)",
+        "role": "Mobile terminal",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": "no data"
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Commercial network deployment",
+      "height_meters": "not specified",
+      "density": "not specified",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Car-mounted or handheld"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "buildings",
+        "overpasses",
+        "urban canyons"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "centralized",
+    "scalability": "high",
+    "recalibration": "not mentioned",
+    "environment_model": "Radio map (fingerprinting)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSRP",
+      "RSRQ",
+      "TA"
+    ],
+    "estimation": [
+      "WKNN",
+      "ECID",
+      "RF Fingerprinting"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Random Forest IO Classifier",
+        "purpose": "Scenario sensing and database denoising",
+        "how_used": "Used to classify fingerprints as indoor or outdoor to filter out drifted indoor samples"
+      },
+      {
+        "filter_name": "Data Filtering Mechanism",
+        "purpose": "Candidate selection",
+        "how_used": "Filters fingerprints in the database according to the number and IDs of neighboring cells"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "LTE"
+    ],
+    "mac_layer": [
+      "LTE"
+    ],
+    "network": [
+      "Cellular (E-UTRAN)"
+    ],
+    "application": [
+      "MDT (Minimization of Drive Test)"
+    ]
+  },
+  "performance": {
+    "accuracy": "114.51 m (at 67% probability)",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 56000,
+    "cost": "cost-effective",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Mixed LOS and NLOS"
+  },
+  "limitations": {
+    "limitation_name": "Drifted GPS in semi-indoor scenarios",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Urban area in China",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Cellular network operation",
+      "Urban localization",
+      "Emergency positioning (E911)",
+      "Smart Cities",
+      "Human-centric services"
+    ]
+  }
+}

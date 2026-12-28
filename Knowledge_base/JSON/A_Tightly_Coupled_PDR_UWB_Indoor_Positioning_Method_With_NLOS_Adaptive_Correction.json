@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "paper_title": "A Tightly Coupled PDR/UWB Indoor Positioning Method With NLOS Adaptive Correction",
+    "authors": [
+      "Jiangbo Song",
+      "Xiaolong Zheng",
+      "Xinyu Chen",
+      "Baoding Zhou"
+    ],
+    "year": 2026,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor Localization",
+    "application": "Pedestrian vehicle-finding in underground parking lots"
+  },
+  "scenario": {
+    "environment": "underground parking lot",
+    "use_case": "pedestrian navigation and vehicle search",
+    "scale": "54 m² (9 x 6 meters test area)",
+    "mobility": "pedestrian",
+    "node_density": "4 base stations in 54 m²",
+    "materials": [
+      "concrete walls",
+      "steel columns",
+      "vehicles"
+    ],
+    "interferences": [
+      "non-line-of-sight (NLOS) errors",
+      "human body blockage",
+      "structural obstacles",
+      "multipath interference"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "accelerometer",
+      "gyroscope",
+      "magnetometer",
+      "rotation vector sensor"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "required",
+    "hardware_used": [
+      {
+        "device_name": "UWB Base Station",
+        "role": "anchor",
+        "manufacturer": "LinkTrack",
+        "model": "P-B series",
+        "quantity": 4
+      },
+      {
+        "device_name": "UWB Tag",
+        "role": "mobile tag",
+        "manufacturer": "LinkTrack",
+        "model": "P-B series",
+        "quantity": 1
+      },
+      {
+        "device_name": "Smartphone",
+        "role": "IMU sensor provider and processing unit",
+        "manufacturer": "OnePlus",
+        "model": "ACE 5",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "rectangular configuration (fixed coordinates A0-A3)",
+      "height_meters": 1,
+      "density": "4 anchors / 54 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "pedestrian-carried",
+      "wearable": false,
+      "placement": "held in right hand"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "columns",
+        "walls",
+        "parked vehicles"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "local (on-device fusion)",
+    "coordination": "centralized",
+    "scalability": "not mentioned",
+    "recalibration": "adaptive (chi-square testing for NLOS)",
+    "environment_model": "2D with coplanar base station projection"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOA",
+      "ranging",
+      "heading angle",
+      "acceleration"
+    ],
+    "estimation": [
+      "multilateral least-squares",
+      "extended Kalman filtering (EKF)",
+      "pedestrian dead reckoning (PDR)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Extended Kalman Filter",
+        "purpose": "sensor fusion",
+        "how_used": "tightly couples UWB ranging residuals with PDR state predictions"
+      },
+      {
+        "filter_name": "Chi-square Test",
+        "purpose": "NLOS detection",
+        "how_used": "analyzes observation residuals to identify and correct NLOS ranging errors"
+      },
+      {
+        "filter_name": "Sliding Window",
+        "purpose": "step detection",
+        "how_used": "filters acceleration peaks within temporal constraints (0.4–1 s intervals)"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB (4, 4.5, or 6.5 GHz)"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.297 m (non-occluded RMSE), 0.407 m (occluded RMSE)",
+    "latency": "UWB update rate 50 Hz, IMU update rate 100 Hz",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not specified",
+    "offline_training_required": false,
+    "line_of_sight": "supports both LOS and NLOS"
+  },
+  "limitations": {
+    "limitation_name": "PDR cumulative drift",
+    "intensity": "mitigated by UWB integration"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental field tests",
+    "environment": "underground parking lot",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "indoor navigation",
+      "parking management",
+      "pedestrian localization",
+      "smart building services"
+    ]
+  }
+}

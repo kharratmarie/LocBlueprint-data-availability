@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "paper_title": "An Intelligent Indoor Positioning Algorithm Based on Wi-Fi and Bluetooth Low Energy",
+    "authors": [
+      "Karamat Beigi",
+      "Hamed Shah-Mansouri"
+    ],
+    "year": 2024,
+    "venue": "2024 IEEE",
+    "domain": "Indoor Positioning",
+    "application": "Smart homes, industrial automation, retail, healthcare, warehousing, manufacturing, airports"
+  },
+  "scenario": {
+    "environment": "Indoor room",
+    "use_case": "Tracking people or objects inside a building",
+    "scale": "7m x 4m area",
+    "mobility": "Mobile",
+    "node_density": "18 reference points",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi",
+      "Bluetooth Low Energy (BLE)"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing infrastructure with optimized placement"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Particle Swarm Optimization (PSO) to maximize RSSI dissimilarity",
+      "height_meters": "no data",
+      "density": "3 anchors / 28 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": "not mentioned",
+      "placement": "Carried by user (device/laptop)"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "not mentioned"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (Python script scanning/processing)",
+    "coordination": "Fingerprinting (Offline and Online phases)",
+    "scalability": "Easily scaled to cover large indoor areas",
+    "recalibration": "not mentioned",
+    "environment_model": "Log-distance path loss model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Fingerprinting",
+      "Kalman Filter",
+      "K-nearest neighbor (KNN)",
+      "Recurrent Neural Network (RNN)",
+      "Long Short-Term Memory (LSTM)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11 (Wi-Fi)",
+      "Bluetooth Low Energy"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "61.29 cm",
+    "latency": "not mentioned",
+    "energy_profile": "Low power consumption (BLE mentioned)",
+    "scalability_nodes": "no data",
+    "cost": "Cost effective",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Non-line-of-sight (NLOS) conditions addressed"
+  },
+  "limitations": {
+    "limitation_name": "RSSI noise and fluctuations",
+    "intensity": "High (mitigated using Kalman filter)"
+  },
+  "validation_context": {
+    "evaluation_type": "Testbed experiments",
+    "environment": "4m x 7m room",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low (ESP32 system on chips)",
+    "installation_effort": "Low effort (strategic placement of 3 devices)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Adaptable to environmental changes via Kalman filter",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Retail",
+      "Healthcare",
+      "Warehousing",
+      "Manufacturing",
+      "Airports",
+      "Smart homes",
+      "Industrial automation"
+    ]
+  }
+}

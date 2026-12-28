@@ -1,0 +1,26 @@
+{
+  "type": "overview",
+  "title": "mmWave Radar & Wi-Fi Sensing (IEEE 802.11bf) for Indoor Positioning – typical values 2025–2026",
+  "source": "synthesized from IEEE 802.11bf standard, Wi-Fi Sensing research, mmWave radar prototypes 2025–2026",
+  "content": "IEEE 802.11bf (Wi-Fi Sensing, ratified ~2025) uses CSI (Channel State Information) perturbations from Wi-Fi signals to detect presence, motion, gestures, and localization passively. mmWave (60 GHz+) adds higher resolution. Accuracy: 10 cm – 1 m device-based, sub-meter passive/device-free. Strengths: privacy-friendly (no camera), works through some walls, reuses existing Wi-Fi APs, low extra hardware. Limitations: accuracy environment-dependent, emerging adoption (2026 ramp-up), mmWave short range. Excellent for contactless use: fall detection, occupancy, smart homes. Often fused with BLE/UWB for robustness.",
+  "key_facts": {
+    "typical_accuracy": "10 cm – 1 m",
+    "best_reported_accuracy": "~5–30 cm (mmWave device-free)",
+    "operating_frequency": "2.4/5/6 GHz (Wi-Fi Sensing), 57–71 GHz (mmWave)",
+    "bandwidth": "20–160 MHz (sub-7 GHz), up to 2 GHz (mmWave)",
+    "typical_interference_sensitivity": "medium (sub-7 GHz), low (mmWave)",
+    "multipath_resistance": "medium-high (CSI/mmWave processing)",
+    "line_of_sight_requirement": "low–medium (penetrates some materials)",
+    "cost_per_tag_usd": "0–low (uses existing Wi-Fi devices)",
+    "infrastructure_cost": "low (reuse APs)",
+    "coverage_per_ap_m2": "50–300 (sub-7 GHz), 10–50 (mmWave)",
+    "deployment_density_needs": "1 AP / 50–150 m² for good resolution",
+    "update_rate_hz_possible": "1–50",
+    "latency_ms_typical": "50–500",
+    "robustness_to_obstacles": "medium-high (mmWave penetrates drywall/wood)",
+    "typical_hardware_components": "Wi-Fi 6/7 AP with 802.11bf support, mmWave radar chip (TI IWR, Qualcomm)",
+    "security_aspects": "good (WPA3 + sensing privacy modes)",
+    "hybrid_potential": "high – fuses with BLE, UWB, IMU",
+    "best_use_case": "device-free sensing, smart buildings, privacy-sensitive areas, fall detection"
+  }
+}

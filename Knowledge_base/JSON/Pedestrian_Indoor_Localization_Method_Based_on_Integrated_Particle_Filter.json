@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "paper_title": "Pedestrian Indoor Localization Method Based on Integrated Particle Filter",
+    "authors": [
+      "Ling-Feng Shi",
+      "Bao-Lin Feng",
+      "Yi-Fan Dai",
+      "Gong-Xu Liu",
+      "Yifan Shi"
+    ],
+    "year": 2023,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Localization",
+    "application": "Pedestrian dead reckoning (PDR) and geomagnetic positioning"
+  },
+  "scenario": {
+    "environment": "indoor (hall and corridor)",
+    "use_case": "pedestrian positioning",
+    "scale": "hall (13.2 m x 10.2 m) and corridor (34.2 m x 2 m)",
+    "mobility": "pedestrian walking",
+    "node_density": "no data",
+    "materials": [
+      "ferromagnetic materials",
+      "electrical equipment"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [],
+    "sensors": [
+      "accelerometer",
+      "gyroscope",
+      "magnetometer",
+      "inertial measurement unit (IMU)"
+    ],
+    "anchors_required": false,
+    "infrastructure_level": "passive"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": false,
+      "placement_strategy": "not applicable",
+      "height_meters": "no data",
+      "density": "not applicable",
+      "fixed": "not applicable"
+    },
+    "tags": {
+      "mobility": "pedestrian walking",
+      "wearable": true,
+      "placement": "foot-mounted"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "indoor ferromagnetic materials",
+        "electrical equipment"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "offline",
+    "coordination": "not applicable",
+    "scalability": "high scalability for particle number using IPF",
+    "recalibration": "trajectory-guided magnetic map construction",
+    "environment_model": "2-D magnetic map"
+  },
+  "localization_method": {
+    "measurement": [
+      "magnetic field intensity",
+      "acceleration",
+      "angular velocity"
+    ],
+    "estimation": [
+      "Inertial Navigation System (INS)",
+      "Pedestrian Dead Reckoning (PDR)",
+      "Integrated Particle Filter (IPF)",
+      "Zero Velocity Update (ZUPT)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.32 m average positioning error",
+    "latency": "0.0808 s (corridor), 0.0508 s (hall)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "$15.4 for sensors",
+    "cost_value": 15.4
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not applicable"
+  },
+  "limitations": {
+    "limitation_name": "magnetic map construction labor",
+    "intensity": "reduced by proposed mapping method"
+  },
+  "validation_context": {
+    "evaluation_type": "real-world experiments",
+    "environment": "university hall and corridor",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not applicable",
+    "installation_effort": "low effort (mapping efficiency > 1800 m²/h)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "indoor pedestrian navigation",
+      "location-based services",
+      "autonomous positioning"
+    ]
+  }
+}

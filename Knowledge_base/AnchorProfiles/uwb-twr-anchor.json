@@ -1,0 +1,23 @@
+{
+  "type": "anchor_profile",
+  "technology": "UWB",
+  "anchor_variant": "UWB TWR Anchor",
+  "title": "UWB Two-Way Ranging (TWR) Anchor – 2025-2026",
+  "source": "Qorvo, NXP, FiRa",
+  "content": "Anchor UWB simple utilisant Two-Way Ranging. Facile à déployer sans synchronisation stricte.",
+  "key_facts": {
+    "cost_per_anchor_usd": "55 - 130",
+    "coverage_per_anchor_m2": "25 - 60",
+    "recommended_density": "1 anchor every 30-50 m²",
+    "accuracy_contribution": "10 - 40 cm",
+    "deployment_height_m": "2 - 4",
+    "power_supply": "PoE or DC",
+    "power_consumption_w": "2 - 6",
+    "synchronization_needed": "no",
+    "max_tags_supported": "30 - 80",
+    "typical_update_rate_hz": "10 - 100",
+    "installation_difficulty": "low-medium",
+    "best_for": "small to medium rooms, asset tracking",
+    "limitations": "Limited scalability with very high tag count"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "paper_title": "Dynamic System Linearization via Deep Relative Displacement Prediction for Robust IMU-WiFi Indoor Trajectory Estimation",
+    "authors": [
+      "Naphat Chapha",
+      "Tuchsanai Ploysuwan"
+    ],
+    "year": 2025,
+    "venue": "not specified",
+    "domain": "Indoor Localization",
+    "application": "Real-time indoor positioning and tracking"
+  },
+  "scenario": {
+    "environment": "Shopping malls",
+    "use_case": "Pedestrian indoor navigation",
+    "scale": "204 shopping malls",
+    "mobility": "Pedestrian walking",
+    "node_density": "not mentioned",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "WiFi"
+    ],
+    "sensors": [
+      "3-axis accelerometer",
+      "3-axis gyroscope",
+      "3-axis magnetometer"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing infrastructure (WiFi)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Pre-existing access points",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "High (Pedestrian)",
+      "wearable": false,
+      "placement": "Held flat in front of the user's chest"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "not mentioned"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not specified",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "WiFi RSS Fingerprinting / Radio Map"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS",
+      "Acceleration",
+      "Angular velocity",
+      "Magnetic field"
+    ],
+    "estimation": [
+      "LSTM (WiFi Absolute Positioning)",
+      "CNN (IMU Relative Displacement)",
+      "Linear Kalman Filter (Fusion)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "WiFi"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "4.30 m (mean position error)",
+    "latency": "not specified",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "Low (utilizes existing smartphone sensors and WiFi)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "not mentioned"
+  },
+  "limitations": {
+    "limitation_name": "Fixed device orientation",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental (Competition dataset)",
+    "environment": "Real-world shopping malls",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "None (uses existing infrastructure)",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Shopping Malls",
+      "Indoor Navigation",
+      "Public Buildings"
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "paper_title": "An Indoor UWB NLOS Correction Positioning Method Based on Anchor LOS/NLOS Map",
+    "authors": [
+      "Qing Wang",
+      "Zehui Li",
+      "Hao Zhang",
+      "Yuan Yang",
+      "Xiaolin Meng"
+    ],
+    "year": 2023,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Indoor Positioning",
+    "application": "Location-based services (LBS), Pedestrian monitoring, Robot monitoring"
+  },
+  "scenario": {
+    "environment": "Complex indoor environment with obstacles (columns)",
+    "use_case": "High-precision indoor positioning in LOS/NLOS mixed scenes",
+    "scale": "Room-level (experimental site Room 309, approx. 12m x 7.2m)",
+    "mobility": "Dynamic (0.2 m/s uniform motion)",
+    "node_density": "4 anchors for an area of approximately 86 m²",
+    "materials": [
+      "Solid square columns",
+      "Hollow square columns",
+      "Concrete"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultrawideband (UWB)"
+    ],
+    "sensors": [
+      "Lidar (Velodyne 16-line)",
+      "Panoramic cameras"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "High (requires prior environmental mapping and deployed anchor infrastructure)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed coordinates at room boundaries/corners",
+      "height_meters": "not mentioned",
+      "density": "4 anchors / 86 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": "not mentioned",
+      "placement": "pedestrian or robot monitoring"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "Square columns (0.8m edge length)"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (host computer with NAssistant software)",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "NLOS ranging value correction using map-modified Kalman filtering",
+    "environment_model": "Anchor LOS/NLOS map (based on 2-D floor plan and prior environmental information)"
+  },
+  "localization_method": {
+    "measurement": [
+      "Time of Flight (TOF)",
+      "Ranging"
+    ],
+    "estimation": [
+      "Least Squares",
+      "Map-Modified Kalman Filter (MKF)",
+      "Position-constrained two-anchor auxiliary positioning algorithm"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4-2011 (UWB)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "NAssistant software"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.29 m - 0.30 m average error",
+    "latency": "9.74 × 10−5 s per calculation",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "High due to Lidar mapping requirement",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Specifically designed to mitigate Non-Line-of-Sight (NLOS) errors using a map-based correction"
+  },
+  "limitations": {
+    "limitation_name": "Static obstacles and 2-D constraint",
+    "intensity": "Requires moving targets to be on the same side of the line between anchors when using two-anchor positioning"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation and actual experiments",
+    "environment": "Laboratory Room 309 (approx. 86 m²) with concrete columns",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "Significant (requires lidar point cloud generation and LOS/NLOS map modeling)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Low (requires static map update if building structure changes)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "false"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart cities",
+      "Internet of Things",
+      "Metro stations",
+      "Underground parking lots",
+      "Large shopping malls",
+      "Office buildings"
+    ]
+  }
+}

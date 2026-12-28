@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "paper_title": "UWB Positioning System Based on LSTM Classification With Mitigated NLOS Effects",
+    "authors": [
+      "Dae-Ho Kim",
+      "Arshad Farhad",
+      "Jae-Young Pyun"
+    ],
+    "year": 2023,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor Positioning",
+    "application": "Location-based services (LBS)"
+  },
+  "scenario": {
+    "environment": "Indoor building (Laboratory, Corridor, Hall, Office)",
+    "use_case": "Pedestrian tracking",
+    "scale": "Two floors of an academic building",
+    "mobility": "Mobile",
+    "node_density": "not specified",
+    "materials": [
+      "Steel doors",
+      "Concrete walls",
+      "Tempered glass",
+      "Stainless steel frames",
+      "Concrete pillars",
+      "Office furniture"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB",
+      "IR-UWB"
+    ],
+    "sensors": [
+      "Channel Impulse Response (CIR)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Medium"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed at reference points on tripods",
+      "height_meters": 1.5,
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": false,
+      "placement": "Held by hand"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Host computer (centralized)",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "Partitions",
+        "Steel doors",
+        "Laboratory equipment",
+        "Glass walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "not applicable",
+    "environment_model": "2-D plane"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOA",
+      "DS-TWR+",
+      "CIR"
+    ],
+    "estimation": [
+      "Extended Kalman Filter (EKF)",
+      "LSTM",
+      "Least Squares (LS)",
+      "Weighted Least Squares (WLS)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4",
+      "110 Kb/s data rate",
+      "16 MHz PRF"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE between 0.211m and 0.334m depending on scenario",
+    "latency": "200 ms update interval",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "Designed for NLOS mitigation"
+  },
+  "limitations": {
+    "limitation_name": "NLOS biased error",
+    "intensity": "High"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental testbed",
+    "environment": "Indoor (Known and Unknown areas)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "not specified",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (effective in unknown environments)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Augmented Reality (AR)",
+      "Automated Guided Vehicles (AGVs)",
+      "Industrial Tracking",
+      "Sports",
+      "Unmanned Aerial Vehicles (UAVs)"
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "metadata": {
+    "paper_title": "A Low-Cost and Robust Multi-Sensor Data Fusion Scheme for Heterogeneous Multi-Robot Cooperative Positioning in Indoor Environments",
+    "authors": [
+      "Zhi Cai",
+      "Jiahang Liu",
+      "Weijian Chi",
+      "Bo Zhang"
+    ],
+    "year": 2023,
+    "venue": "Remote Sensing",
+    "domain": "Indoor multi-robot localization",
+    "application": "Cooperative navigation and formation control"
+  },
+  "scenario": {
+    "environment": "open indoor environment",
+    "use_case": "multi-robot formation marching",
+    "scale": "not specified",
+    "mobility": "highly mobile",
+    "node_density": "4 robots (1 main, 3 members)",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "WiFi (IEEE 802.11)"
+    ],
+    "sensors": [
+      "Inertial Measurement Unit (IMU)",
+      "Odometer",
+      "Gyroscope",
+      "SICK laser range scanner",
+      "Binocular vision sensor",
+      "Sonar array"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "artificial road signs used as landmarks for global positioning",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "mounted on autonomous mobile robots"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "inter-robot occlusion",
+        "indoor environment obstacles"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "distributed",
+    "coordination": "leader-follower swarm",
+    "scalability": "high",
+    "recalibration": "camera calibration used for vision sensor",
+    "environment_model": "global and local polar/cartesian coordinate frames"
+  },
+  "localization_method": {
+    "measurement": [
+      "distance",
+      "angle of deviation",
+      "heading angle",
+      "odometry"
+    ],
+    "estimation": [
+      "Discrete Kalman Filter (DKF)",
+      "Extended Kalman Filter (EKF)",
+      "Joint/Federated filtering",
+      "YOLO deep learning target detection"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11 (WiFi)"
+    ],
+    "network": [
+      "Dynamic mesh network"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE: 11.3 mm, Max error: 21.4 mm",
+    "latency": "Visual target detection: ≤ 25 ms, Camera imaging: ≤ 5 ms",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 4,
+    "cost": "low-cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "required for laser and vision sensors"
+  },
+  "limitations": {
+    "limitation_name": "observation masking",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental field tests",
+    "environment": "indoor laboratory environment",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "robot formation combat",
+      "unmanned disaster rescue",
+      "unmanned carrier cooperative handling",
+      "autonomous mobile robot navigation"
+    ]
+  }
+}

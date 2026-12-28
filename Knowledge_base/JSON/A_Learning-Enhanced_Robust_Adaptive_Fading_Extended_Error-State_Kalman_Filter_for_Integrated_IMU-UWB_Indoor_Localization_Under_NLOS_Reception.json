@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "paper_title": "A Learning-enhanced Robust Adaptive Fading Extended/Error-State Kalman filter for Integrated IMU-UWB Indoor Localization Under NLOS Reception",
+    "authors": [
+      "Mengxia He",
+      "S. C. Chan"
+    ],
+    "year": 2025,
+    "venue": "IEEE Transactions on Vehicular Technology",
+    "domain": "Indoor localization and UAV navigation",
+    "application": "3D Indoor UAV/MAV localization and IoT tracking"
+  },
+  "scenario": {
+    "environment": "complex indoor environments with static and dynamic obstacles",
+    "use_case": "UAV state estimation and tracking",
+    "scale": "7 m x 8 m x 3.5 m (Dataset 1) and 26 m x 33 m x 10 m (Dataset 2)",
+    "mobility": "high mobility (UAV flight)",
+    "node_density": "8 anchors in 56 m² (≈ 0.14 anchors/m²)",
+    "materials": [
+      "wood",
+      "metal",
+      "glass"
+    ],
+    "interferences": [
+      "NLOS propagation",
+      "multipath",
+      "systematic bias",
+      "measurement uncertainties"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "IMU",
+      "accelerometer",
+      "gyroscope"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "pre-installed anchor network",
+    "hardware_used": [
+      {
+        "device_name": "UWB module",
+        "role": "anchor and tag",
+        "manufacturer": "Decawave",
+        "model": "DWM1000",
+        "quantity": 9
+      },
+      {
+        "device_name": "Nano-quadcopter",
+        "role": "mobile platform (tag carrier)",
+        "manufacturer": "Bitcraze",
+        "model": "Crazyflie",
+        "quantity": 1
+      },
+      {
+        "device_name": "UAV platform",
+        "role": "mobile platform (tag carrier)",
+        "manufacturer": "Quanser",
+        "model": "Q-Drone",
+        "quantity": 1
+      },
+      {
+        "device_name": "Motion capture system",
+        "role": "ground truth",
+        "manufacturer": "Vicon",
+        "model": "Vantage+",
+        "quantity": 10
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed constellations",
+      "height_meters": 3.5,
+      "density": "8 anchors / 56 m² (≈ 1 anchor / 7 m²)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "onboard MAV/UAV"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": 858
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "wooden boxes",
+        "metal cabinet",
+        "cluttered indoor environment"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "centralized TDOA system with synchronized anchors",
+    "scalability": "suitable for large-scale applications due to passive listening in TDOA",
+    "recalibration": "ELM-based network for systematic bias correction",
+    "environment_model": "3D state-space model with constant velocity or IMU propagation"
+  },
+  "localization_method": {
+    "measurement": [
+      "TDOA",
+      "TOA"
+    ],
+    "estimation": [
+      "EKF",
+      "ESKF",
+      "ELM"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "AF-EKF/ESKF",
+        "purpose": "noise covariance compensation",
+        "how_used": "utilizes fading factors estimated from a linear KF to adaptively mitigate noise covariance mismatches"
+      },
+      {
+        "filter_name": "Robust NLOS Detector",
+        "purpose": "NLOS identification and suppression",
+        "how_used": "uses recursive robust location and scale estimators (median-based) to identify and remove outlying measurements"
+      },
+      {
+        "filter_name": "ELM-based Network",
+        "purpose": "z-direction systematic bias correction",
+        "how_used": "learns the 3D position-dependent bias mapping to correct vertical estimation errors"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "IEEE 802.15.4-2011 (UWB)"
+    ],
+    "mac_layer": [
+      "round-robin probing"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE between 0.0445 m and 0.1828 m",
+    "latency": "low arithmetic complexity (real-time capable)",
+    "energy_profile": "low-power consumption (UWB)",
+    "scalability_nodes": 8,
+    "cost": "low-cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "designed for NLOS environments"
+  },
+  "limitations": {
+    "limitation_name": "z-direction sensitivity to systematic bias",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "real-world experimental evaluation",
+    "environment": "indoor flight arena with static and dynamic obstacles",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "moderate (requires pre-placement and survey)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (adaptive noise covariance)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "true"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "UAV navigation",
+      "MAV swarms",
+      "Internet of Things (IoT)",
+      "Service robotics",
+      "Ubiquitous computing"
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "metadata": {
+    "paper_title": "A GNSS UWB tight coupling and IMU ESKF algorithm for indoor and outdoor mixed scenario",
+    "authors": [
+      "Jie Luo",
+      "Zhengshuai Yin",
+      "Linqiu Gui"
+    ],
+    "year": 2024,
+    "venue": "Cluster Computing",
+    "domain": "Indoor and outdoor positioning",
+    "application": "Navigation, map creation, smart homes, intelligent logistics, robot collaboration"
+  },
+  "scenario": {
+    "environment": "Mixed indoor/outdoor (university campus)",
+    "use_case": "Robot navigation in complex large-scale environments",
+    "scale": "Large area mixed scenes",
+    "mobility": "Mobile (robot)",
+    "node_density": "not mentioned",
+    "materials": [
+      "walls",
+      "indoor objects",
+      "buildings"
+    ],
+    "interferences": [
+      "multipath fading",
+      "non-line of sight (NLOS)",
+      "signal penetration issues",
+      "shadow effect",
+      "diffraction"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "GNSS (Beidou)",
+      "Ultra-wideband (UWB)"
+    ],
+    "sensors": [
+      "Inertial Measurement Unit (IMU)",
+      "GNSS sensor",
+      "32-line mechanical lidar (for evaluation)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed infrastructure (anchors and GNSS reference points)",
+    "hardware_used": [
+      {
+        "device_name": "GNSS sensor",
+        "role": "Outdoor positioning",
+        "manufacturer": "not mentioned",
+        "model": "not mentioned",
+        "quantity": 1
+      },
+      {
+        "device_name": "IMU sensor",
+        "role": "Motion prediction and orientation",
+        "manufacturer": "not mentioned",
+        "model": "high-precision nine axis",
+        "quantity": 1
+      },
+      {
+        "device_name": "UWB Anchor",
+        "role": "Indoor/mixed reference",
+        "manufacturer": "Decawave (implied by manual reference)",
+        "model": "DW1000 (implied)",
+        "quantity": 5
+      },
+      {
+        "device_name": "UWB Tag",
+        "role": "Mobile localization",
+        "manufacturer": "not mentioned",
+        "model": "not mentioned",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Coordinate transformation based on GNSS reference points",
+      "height_meters": 27,
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Mounted on a robot with other sensors"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "walls",
+        "indoor objects",
+        "buildings"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized tightly-coupled fusion",
+    "coordination": "Hybrid fusion (GNSS/UWB/IMU)",
+    "scalability": "Designed for large-scale environments",
+    "recalibration": "Offline D-CEP algorithm for variance analysis",
+    "environment_model": "ENU Cartesian coordinate system"
+  },
+  "localization_method": {
+    "measurement": [
+      "GNSS coordinates",
+      "UWB ranging",
+      "IMU linear acceleration",
+      "IMU angular velocity",
+      "IMU quaternion"
+    ],
+    "estimation": [
+      "Error-State Kalman Filter (ESKF)",
+      "Nonlinear optimization (Gauss-Newton)",
+      "GNSS interpolation"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Error-State Kalman Filter (ESKF)",
+        "purpose": "State estimation and sensor fusion",
+        "how_used": "Fuses predicted state from IMU with observed data from tightly coupled GNSS/UWB."
+      },
+      {
+        "filter_name": "D-CEP Algorithm",
+        "purpose": "Variance analysis",
+        "how_used": "Analyzes UWB ranging variance offline to improve the accuracy of observation data."
+      },
+      {
+        "filter_name": "UWB-NLOS compensation",
+        "purpose": "Handling signal occlusion",
+        "how_used": "Utilizes IMU prior information to compensate for missing or erroneous UWB data when anchors < 3."
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB",
+      "GNSS"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "Mean Absolute Error 0.151308 m",
+    "latency": "not specified",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "compensated for using IMU-prior information"
+  },
+  "limitations": {
+    "limitation_name": "UWB-NLOS error",
+    "intensity": "High"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental real-world path",
+    "environment": "Nanhu Campus of Wuhan University of Technology",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "significant (coordinate alignment between GNSS and UWB)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "tolerant to indoor/outdoor transitions",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "intelligent logistics",
+      "autonomous vehicles",
+      "robot navigation",
+      "smart homes"
+    ]
+  }
+}

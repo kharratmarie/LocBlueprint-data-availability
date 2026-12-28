@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "2-D Indoor Passive Real-Time Location System Based on Ultrawideband Technology",
+    "authors": [
+      "Jianing Zhang",
+      "Wei Wang",
+      "Xiaotian She",
+      "Xin Li"
+    ],
+    "year": 2022,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Localization",
+    "application": "manufacturing, warehouse managing, and robotic mining"
+  },
+  "scenario": {
+    "environment": "indoor hall",
+    "use_case": "Passive real-time location with infinite listener capacity",
+    "scale": "12 m × 12 m",
+    "mobility": "stationary and low-speed movement",
+    "node_density": "not specified",
+    "materials": [
+      "iron sheet",
+      "concrete walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "DW1000 transceiver"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "distributed or uncoordinated networks"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "taped to the wall",
+      "height_meters": 2.5,
+      "density": "4 anchors / 144 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "tripods driven by a hand truck"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "whiteboard with an iron sheet"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized processing via MCU and laptop",
+    "coordination": "asynchronous",
+    "scalability": "infinite listener load capability",
+    "recalibration": "antenna calibration",
+    "environment_model": "2-D plane with projection error correction"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOF",
+      "distance difference",
+      "CTR (Counter Time Resolution) estimation"
+    ],
+    "estimation": [
+      "Nonlinear iterative algorithm",
+      "Taylor expansion",
+      "Exponential smoothing"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4",
+      "IEEE 802.15.4z"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "USART"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE < 10 cm",
+    "latency": "refresh rate ideally 33 Hz or more",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not specified",
+    "cost": "low-cost",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "LOS required for optimal accuracy, NLOS identification provided"
+  },
+  "limitations": {
+    "limitation_name": "NLOS and projection error",
+    "intensity": "significant impact near anchors"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "indoor hall (12 m x 12 m)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low-cost",
+    "installation_effort": "minimal (asynchronous ranging reduces complexity)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "identification of NLOS using CIR features",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "manufacturing",
+      "warehouse management",
+      "robotic mining",
+      "uncoordinated networks"
+    ]
+  }
+}

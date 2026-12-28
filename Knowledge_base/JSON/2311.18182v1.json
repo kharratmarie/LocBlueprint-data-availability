@@ -1,0 +1,172 @@
+{
+  "metadata": {
+    "paper_title": "PEOPLEx: PEdestrian Opportunistic Positioning LEveraging IMU, UWB, BLE and WiFi",
+    "authors": [
+      "Pierre-Yves Lajoie",
+      "Bobak Hamed Baghi",
+      "Sachini Herath",
+      "Francois Hogan",
+      "Xue Liu",
+      "Gregory Dudek"
+    ],
+    "year": 2023,
+    "venue": "not specified",
+    "domain": "Indoor localization",
+    "application": "Navigation assistance, location-based services, safety enhancement, augmented reality"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "pedestrian opportunistic positioning",
+    "scale": "room/building scale",
+    "mobility": "pedestrian walking",
+    "node_density": "not mentioned",
+    "materials": [],
+    "interferences": [
+      "multi-path effects",
+      "non-line-of-sight"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-Wideband (UWB)",
+      "Bluetooth Low Energy (BLE)",
+      "WiFi"
+    ],
+    "sensors": [
+      "IMU",
+      "Accelerometer",
+      "Gyroscope"
+    ],
+    "anchors_required": false,
+    "infrastructure_level": "opportunistic",
+    "hardware_used": [
+      {
+        "device_name": "Smartphone",
+        "role": "mobile unit",
+        "manufacturer": "Samsung",
+        "model": "S22",
+        "quantity": 4
+      },
+      {
+        "device_name": "UWB Transceiver",
+        "role": "anchor",
+        "manufacturer": "Decawave",
+        "model": "DW1001",
+        "quantity": 4
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "randomly placed",
+      "height_meters": "no data",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "high",
+      "wearable": false,
+      "placement": "smartphone-based, body-placement agnostic"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "central server",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "cluttered indoor environments"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "centralized optimization",
+    "scalability": "multi-agent support",
+    "recalibration": "online/adaptive",
+    "environment_model": "factor graph"
+  },
+  "localization_method": {
+    "measurement": [
+      "Received Signal Strength Indicator (RSSI)",
+      "Two-Way Ranging (TWR)",
+      "Inertial navigation"
+    ],
+    "estimation": [
+      "Nonlinear factor graph optimization",
+      "iSAM2",
+      "Robust Neural Inertial Navigation (RoNIN)",
+      "Pedestrian Dead Reckoning (PDR)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "iSAM2",
+        "purpose": "incremental smoothing and mapping",
+        "how_used": "iterative algorithm to minimize residuals in the factor graph"
+      },
+      {
+        "filter_name": "Cauchy robust loss",
+        "purpose": "outlier rejection",
+        "how_used": "applied to UWB range measurements to handle non-line-of-sight"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "not mentioned"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "Android API"
+    ]
+  },
+  "performance": {
+    "accuracy": "1.06 ± 0.53 m",
+    "latency": "real-time",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 4,
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not strictly required due to robust loss functions"
+  },
+  "limitations": {
+    "limitation_name": "low scan rate sensitivity",
+    "intensity": "high for proximity-based methods, mitigated by coarse loop closures"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental validation",
+    "environment": "real indoor scenarios",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "industrial",
+      "household",
+      "navigation assistance",
+      "augmented reality"
+    ]
+  }
+}

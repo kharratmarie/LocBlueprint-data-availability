@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "paper_title": "Distributed Kalman filter for UWB/INS integrated pedestrian localization under colored measurement noise",
+    "authors": [
+      "Yuan Xu",
+      "Jing Cao",
+      "Yuriy S. Shmaliy",
+      "Yuan Zhuang"
+    ],
+    "year": 2021,
+    "venue": "Satellite Navigation",
+    "domain": "Indoor localization",
+    "application": "Indoor medical care and human localization for elderly people"
+  },
+  "scenario": {
+    "environment": "Indoor (University building)",
+    "use_case": "Pedestrian tracking and navigation",
+    "scale": "Approx. 18m x 16m experimental area",
+    "mobility": "Human walking (target person)",
+    "node_density": "not mentioned",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra Wide Band (UWB)"
+    ],
+    "sensors": [
+      "Inertial Navigation System (INS)",
+      "Inertial Measurement Unit (IMU)",
+      "Magnetometer",
+      "Encoder",
+      "Zero-velocity Update (ZUPT)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Partial (UWB Reference Nodes required)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Preplaced in indoor spaces according to designed positions",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": true,
+      "placement": "carried by the target person"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "obstacles"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Distributed (dKF)",
+    "coordination": "Centralized fusion (Main filter fuses results from sub-filters)",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "2D human dynamics state-space model"
+  },
+  "localization_method": {
+    "measurement": [
+      "UWB-based distance",
+      "INS-based distance"
+    ],
+    "estimation": [
+      "Distributed Kalman Filter (dKF)",
+      "Measurement differencing",
+      "Mahalanobis distance minimization"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE 0.61 m (Test 1) and 0.53 m (Test 2)",
+    "latency": "0.45 s",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 4,
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "not mentioned"
+  },
+  "limitations": {
+    "limitation_name": "Gauss–Markov Colored Measurement Noise (CMN)",
+    "intensity": "significant impact on accuracy"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental test",
+    "environment": "No. 14 building of the University of Jinan",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "tolerant to variations in colored noise through switching CFM",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor medical care",
+      "Elderly assistance",
+      "Pedestrian navigation",
+      "Social navigation"
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "paper_title": "DynaTrack: Low-Power Channel-Aware Dynamic Smartphone Tracking Using UWB DL-TDOA",
+    "authors": [
+      "Junyoung Choi",
+      "Sagnik Bhattacharya",
+      "Joohyun Lee"
+    ],
+    "year": 2024,
+    "venue": "IEEE Access",
+    "domain": "Indoor Localization",
+    "application": "Industrial deployments, smartphone tracking, tagless gates, smart home, AR/VR"
+  },
+  "scenario": {
+    "environment": "Indoor (Lab and Industrial)",
+    "use_case": "Smartphone tracking in large-scale environments",
+    "scale": "12m x 9m lab area",
+    "mobility": "Dynamic (0.5 m/s, 0.7 m/s, 1.0 m/s walking speeds)",
+    "node_density": "7 anchors in 108 m²",
+    "materials": [
+      "walls",
+      "pillars"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "Accelerometer",
+      "Gyroscope"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated (UWB Anchors)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed grid on ceiling",
+      "height_meters": 2.7,
+      "density": "≈1 anchor / 15.4 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "handheld (smartphone)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 108
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "pillars",
+        "moving pedestrians",
+        "cars"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Edge (on-device smartphone processing)",
+    "coordination": "Decentralized (downlink-only reception)",
+    "scalability": "High (unlimited UDs as it is downlink only)",
+    "recalibration": "not mentioned",
+    "environment_model": "CNN-based NLOS probability prediction using CIR"
+  },
+  "localization_method": {
+    "measurement": [
+      "DL-TDOA",
+      "CIR",
+      "IMU"
+    ],
+    "estimation": [
+      "Least Squares",
+      "CNN",
+      "RNN (LSTM)",
+      "Low-pass filter"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4 (UWB)",
+      "FiRa"
+    ],
+    "network": [
+      "DL-TDOA"
+    ],
+    "application": [
+      "Samsung UWB library"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.17m to 0.44m (Mean error)",
+    "latency": "not specified",
+    "energy_profile": "19.7 mA average current consumption",
+    "scalability_nodes": 7,
+    "cost": "low-power device usage",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "Robust to NLOS and signal outage"
+  },
+  "limitations": {
+    "limitation_name": "IMU sensor error accumulation",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experiment",
+    "environment": "Office/Lab room (12m x 9m)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial monitoring",
+      "Tagless access control",
+      "Indoor navigation",
+      "Smart Home",
+      "AR/VR"
+    ]
+  }
+}

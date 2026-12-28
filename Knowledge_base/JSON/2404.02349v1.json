@@ -1,0 +1,167 @@
+{
+  "metadata": {
+    "paper_title": "Kalman Filter based localization in hybrid BLE-UWB positioning system",
+    "authors": [
+      "Marcin Kolakowski"
+    ],
+    "year": 2017,
+    "venue": "2017 IEEE International Conference on RFID Technology & Application (RFID-TA)",
+    "domain": "Indoor localization",
+    "application": "Indoor location based services (LBS), factory machine and personnel tracking, museum guides, home positioning"
+  },
+  "scenario": {
+    "environment": "Indoor (large room and fully furnished apartment)",
+    "use_case": "Tracking a person moving along a trajectory",
+    "scale": "room/apartment scale",
+    "mobility": "mobile",
+    "node_density": "not specified",
+    "materials": [
+      "not mentioned"
+    ],
+    "interferences": [
+      "Shadowing",
+      "Non-line of sight (NLOS) conditions"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)",
+      "Ultra-wideband (UWB)"
+    ],
+    "sensors": [
+      "Accelerometer",
+      "Motion sensors"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated",
+    "hardware_used": [
+      {
+        "device_name": "Multi-standard CC2650 LaunchPad",
+        "role": "Tag (BLE transmitter)",
+        "manufacturer": "Texas Instruments",
+        "model": "CC2650",
+        "quantity": 1
+      },
+      {
+        "device_name": "CC2540 USB Evaluation Kit",
+        "role": "BLE anchor (receiver)",
+        "manufacturer": "Texas Instruments",
+        "model": "CC2540",
+        "quantity": 2
+      },
+      {
+        "device_name": "UWB localization system",
+        "role": "Anchors and Tag (UWB radio)",
+        "manufacturer": "DecaWave",
+        "model": "DW1000",
+        "quantity": 7
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Walls and different rooms",
+      "height_meters": "not mentioned",
+      "density": "8 anchors / 120 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": true,
+      "placement": "carried by person"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Centralized system controller",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "Furniture",
+        "Walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "system controller",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "Log-distance path loss model"
+  },
+  "localization_method": {
+    "measurement": [
+      "Received Signal Strength (RSS)",
+      "Time Difference of Arrival (TDOA)"
+    ],
+    "estimation": [
+      "Extended Kalman Filter (EKF)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Extended Kalman Filter",
+        "purpose": "Data fusion and position estimation",
+        "how_used": "Combines discrete white noise acceleration kinematic model with RSS log-distance path loss and TDOA measurement models"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "BLE",
+      "IEEE 802.15.4-2011"
+    ],
+    "mac_layer": [
+      "BLE advertising channel"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "Median trajectory error 11 cm to 24 cm depending on TDOA rate",
+    "latency": "BLE RSS 10 Hz, UWB TDOA 0.5 Hz to 5 Hz",
+    "energy_profile": "High energy efficiency by limiting UWB transmitter activity",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Tested in both LOS and NLOS"
+  },
+  "limitations": {
+    "limitation_name": "TDOA update rate dependency",
+    "intensity": "Accuracy significantly degrades for TDOA rates lower than 0.25 Hz"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulations and experimental verification",
+    "environment": "Furnished apartment and simulated room",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial monitoring",
+      "Personnel localization",
+      "Indoor navigation",
+      "Asset tracking"
+    ]
+  }
+}

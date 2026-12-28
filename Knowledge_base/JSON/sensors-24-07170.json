@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "paper_title": "Differential Positioning with Bluetooth Low Energy (BLE) Beacons for UAS Indoor Operations: Analysis and Results",
+    "authors": [
+      "Salvatore Ponte",
+      "Gennaro Ariante",
+      "Alberto Greco",
+      "Giuseppe Del Core"
+    ],
+    "year": 2024,
+    "venue": "Sensors",
+    "domain": "Indoor Localization",
+    "application": "UAS Indoor Operations"
+  },
+  "scenario": {
+    "environment": "Indoor experimental field at the University of Naples Parthenope",
+    "use_case": "Autonomous UAS missions and indoor navigation",
+    "scale": "3 m x 3 m area",
+    "mobility": "Static and simulated hovering",
+    "node_density": "4 anchors / 9 m²",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)",
+      "Eddystone protocol"
+    ],
+    "sensors": [
+      "RSSI",
+      "9-axis IMU"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Low-cost deployment using portable beacons and reference stations"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Corner placement in a square configuration",
+      "height_meters": 1.0,
+      "density": "4 anchors / 9 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Simulated UAV movement (hovering)",
+      "wearable": false,
+      "placement": "Mounted on-board the UAV"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Centralized within the work area at known coordinates (1, 2)",
+      "coverage_area_m2": 9.0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "not mentioned"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (Master station processes corrections; Rover calculates position)",
+    "coordination": "Differential Master-Rover configuration",
+    "scalability": "Mosaic strategy proposed for larger areas",
+    "recalibration": "Environment calibration required for environmental factor modeling",
+    "environment_model": "Log-distance path loss model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Extended Kalman Filter (EKF)",
+      "Differential Distance Correction (DDC)",
+      "Least-Squares"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE 4.0",
+      "Bluetooth 5"
+    ],
+    "network": [
+      "Star topology",
+      "Hotspot connection to GCS"
+    ],
+    "application": [
+      "Eddystone"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.4–0.6 m",
+    "latency": "not specified",
+    "energy_profile": "Very low power consumption",
+    "scalability_nodes": 4,
+    "cost": "Very low",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Implicitly required (tests conducted in free area)"
+  },
+  "limitations": {
+    "limitation_name": "RSSI signal instability due to multipath and fading",
+    "intensity": "High"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Controlled indoor lab environment",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Very low",
+    "installation_effort": "Low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Low (requires recalibration for environment changes)",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "UAS Indoor Navigation",
+      "Urban Air Mobility",
+      "Safe Landing Area Determination",
+      "Context Awareness"
+    ]
+  }
+}

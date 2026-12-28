@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "paper_title": "A Novel NLOS Identification and Error Mitigation Method for UWB Ranging and Positioning",
+    "authors": [
+      "Qiu Wang",
+      "Ming-Song Chen",
+      "Guan-Qiang Wang",
+      "Kai Li",
+      "Yong-Cheng Lin",
+      "Ze-Hao Li",
+      "Chi-Zhou Zhang"
+    ],
+    "year": 2024,
+    "venue": "IEEE Communications Letters",
+    "domain": "Indoor Localization",
+    "application": "Dynamic object positioning and tracking"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "Tracking a dynamic object (trolley) in LOS and NLOS scenarios",
+    "scale": "3.5m x 4.1m",
+    "mobility": "dynamic",
+    "node_density": "4 anchors in 14.35 m²",
+    "materials": [
+      "not specified"
+    ],
+    "interferences": [
+      "Non-Line-of-Sight (NLOS) occlusions",
+      "Multipath effects"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "Gyroscope",
+      "Accelerometer",
+      "Laser sensor (LZ-MK10)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated",
+    "hardware_used": [
+      {
+        "device_name": "UWB node",
+        "role": "anchor and tag",
+        "manufacturer": "not specified",
+        "model": "DW1000",
+        "quantity": 5
+      },
+      {
+        "device_name": "Laser sensor",
+        "role": "reference/validation",
+        "manufacturer": "not specified",
+        "model": "LZ-MK10",
+        "quantity": 1
+      },
+      {
+        "device_name": "Laptop",
+        "role": "data collection and processing",
+        "manufacturer": "Lenovo",
+        "model": "Legion Y7000P",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed at rectangular corners on tripods",
+      "height_meters": 2.2,
+      "density": "≈4 anchors / 14.35 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "affixed to a trolley at a height of 0.32m"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "not specified"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not mentioned",
+    "scalability": "not specified",
+    "recalibration": "not specified",
+    "environment_model": "2-D coordinate system with Fresnel zone analysis"
+  },
+  "localization_method": {
+    "measurement": [
+      "Bilateral bidirectional ranging",
+      "Ranging residual",
+      "Inertial measurements"
+    ],
+    "estimation": [
+      "Improved robust unscented Kalman filter (IRUKF)",
+      "Inverse estimation",
+      "Least square method"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Improved robust unscented Kalman filter (IRUKF)",
+        "purpose": "Positioning and tracking error mitigation",
+        "how_used": "Fuses UWB and IMU data with weighted fusion and adaptive noise adjustment"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB (4243MHz channel)"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "110 kb/s data rate"
+    ]
+  },
+  "performance": {
+    "accuracy": "97.02% NLOS identification precision; error < 0.161m in 95% of cases; RMSE reduction of 50.48% in harsh scenarios",
+    "latency": "Recognition speed 28.36ms; average running time < 50ms",
+    "energy_profile": "low power usage (UWB characteristic)",
+    "scalability_nodes": 0,
+    "cost": "low-cost",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Method specifically designed to identify and mitigate NLOS"
+  },
+  "limitations": {
+    "limitation_name": "Computational complexity",
+    "intensity": "low (suitable for resource-limited settings)"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation and Experiment",
+    "environment": "Indoor lab with controlled obstacles",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "not specified",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": false,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Autonomous driving",
+      "Indoor positioning",
+      "Object tracking",
+      "Industrial automation"
+    ]
+  }
+}

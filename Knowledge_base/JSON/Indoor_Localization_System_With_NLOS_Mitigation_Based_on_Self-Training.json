@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "paper_title": "Indoor Localization System With NLOS Mitigation Based on Self-Training",
+    "authors": [
+      "Yanru Huang",
+      "Santiago Mazuelas",
+      "Feng Ge",
+      "Yuan Shen"
+    ],
+    "year": 2023,
+    "venue": "IEEE Transactions on Mobile Computing",
+    "domain": "Indoor Localization",
+    "application": "Pedestrian navigation, autonomous vehicles, smart cities, search-and-rescue, environmental monitoring"
+  },
+  "scenario": {
+    "environment": "indoor office, corridor corner, hall",
+    "use_case": "pedestrian tracking",
+    "scale": "medium (office 12.5 m x 8.5 m; corridor 18.0 m x 23.6 m)",
+    "mobility": "pedestrian",
+    "node_density": "sparse",
+    "materials": [
+      "desks",
+      "chairs",
+      "walls",
+      "metal occlusions",
+      "glass walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "accelerometer",
+      "gyroscope",
+      "IMU"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "medium"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "not specified",
+      "height_meters": "not mentioned",
+      "density": "4 anchors / 106.25 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "pedestrian",
+      "wearable": true,
+      "placement": "carried in hand or worn on chest"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "server",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "desks",
+        "chairs",
+        "walls",
+        "metal occlusions",
+        "glass walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "hybrid (smartphone for IMU/PDR, server for UWB data processing)",
+    "coordination": "centralized via MQTT",
+    "scalability": "not mentioned",
+    "recalibration": "automatic through self-training iterative updates",
+    "environment_model": "grid-based map"
+  },
+  "localization_method": {
+    "measurement": [
+      "ToF",
+      "Two-way ranging",
+      "CIR features"
+    ],
+    "estimation": [
+      "Recursive Bayesian inference",
+      "Multi-grained grid-based filter",
+      "SVM",
+      "MLP",
+      "Pedestrian Dead Reckoning (PDR)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4-2011 (UWB)"
+    ],
+    "network": [
+      "MQTT"
+    ],
+    "application": [
+      "Android APP"
+    ]
+  },
+  "performance": {
+    "accuracy": "90th percentile error of 0.5 meters",
+    "latency": "within tens of milliseconds",
+    "energy_profile": "low power (UWB attribute)",
+    "scalability_nodes": "not mentioned",
+    "cost": "low labor cost due to lack of manual labeling",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "mitigated via self-training NLOS identification/regression"
+  },
+  "limitations": {
+    "limitation_name": "noisy trajectories",
+    "intensity": "low (automatically corrected over time)"
+  },
+  "validation_context": {
+    "evaluation_type": "real-world experiments",
+    "environment": "office, corridor, and hall",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "low (no manual site survey for radio map/labeling)",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (robust to changes in obstacle positions and testers)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial monitoring",
+      "Smart buildings",
+      "Search-and-rescue",
+      "Logistics"
+    ]
+  }
+}

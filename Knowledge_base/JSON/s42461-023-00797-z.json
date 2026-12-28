@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "paper_title": "Development and Evaluation of a UWB‑Based Indoor Positioning System for Underground Mine Environments",
+    "authors": [
+      "Moritz Ziegler",
+      "Amir Ehsan Kianfar",
+      "Tobias Hartmann",
+      "Elisabeth Clausen"
+    ],
+    "year": 2023,
+    "venue": "Mining, Metallurgy & Exploration",
+    "domain": "Underground Mining",
+    "application": "Safety concerns, collision avoidance, process analysis, optimization, and autonomous navigation of mining equipment"
+  },
+  "scenario": {
+    "environment": "Underground mine (former silver mine Reiche Zeche)",
+    "use_case": "Tracking an unmanned ground vehicle (UGV) in narrow mine drifts",
+    "scale": "Two drift sections of approximately 30 m length each",
+    "mobility": "Mobile (UGV moving at walking speed)",
+    "node_density": "12 anchors deployed along a narrow tunnel geometry",
+    "materials": [
+      "massive rock",
+      "aluminum"
+    ],
+    "interferences": [
+      "multipath effects",
+      "signal reflection",
+      "none-line-of-sight (NLOS)",
+      "noisy signals from distant anchors"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-wideband (UWB)"
+    ],
+    "sensors": [
+      "not specified"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated (fixed anchor nodes on walls and roof)",
+    "hardware_used": [
+      {
+        "device_name": "UWB transceiver",
+        "role": "Communication and ranging",
+        "manufacturer": "Decawave",
+        "model": "DW1000",
+        "quantity": 13
+      },
+      {
+        "device_name": "Microcontroller",
+        "role": "On-board processing",
+        "manufacturer": "STMicroelectronics",
+        "model": "STM32",
+        "quantity": 13
+      },
+      {
+        "device_name": "Antenna",
+        "role": "Signal transmission",
+        "manufacturer": "not specified",
+        "model": "Monopole omnidirectional antenna",
+        "quantity": 13
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Mounted at the walls and roof of the drift",
+      "height_meters": "not specified",
+      "density": "12 anchors / 60 m of tunnel length",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Mounted on a robotic vehicle (UGV)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not specified",
+      "multi_floor": false,
+      "obstacles": [
+        "massive rock walls",
+        "narrow geometries"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (data transferred via UART/USB to a computer running ROS for EKF processing)",
+    "coordination": "Sequential polling for Double-Sided Two-Way Ranging (DS-TWR)",
+    "scalability": "Limited for TWR techniques due to increased air traffic and anchor blockage during turnaround times",
+    "recalibration": "not mentioned",
+    "environment_model": "Cartesian right-handed coordinate system"
+  },
+  "localization_method": {
+    "measurement": [
+      "Double-Sided Two-Way Ranging (DS-TWR)",
+      "Time of Flight (ToF)"
+    ],
+    "estimation": [
+      "Extended Kalman Filter (EKF)",
+      "Multilateration"
+    ],
+    "hybrid": false,
+    "filters": [
+      {
+        "filter_name": "Extended Kalman Filter (EKF)",
+        "purpose": "Position estimation",
+        "how_used": "Uses a position-velocity model to predict state and corrects it with ranging measurements"
+      },
+      {
+        "filter_name": "10-step moving median filter",
+        "purpose": "Outlier removal",
+        "how_used": "Applied to recorded time series to remove individual outbreaks and identify trends"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "IEEE 802.15.4-2011",
+      "Impulse Radio UWB"
+    ],
+    "mac_layer": [
+      "IEEE 802.15.4"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "Robot Operating System (ROS)",
+      "UART",
+      "USB"
+    ]
+  },
+  "performance": {
+    "accuracy": "mostly below 1 m",
+    "latency": "not specified",
+    "energy_profile": "not specified",
+    "scalability_nodes": "not specified",
+    "cost": "Economically feasible for industrial applications",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "LOS required for optimal accuracy; NLOS causes errors up to 2 m"
+  },
+  "limitations": {
+    "limitation_name": "Dilution of Precision (DOP)",
+    "intensity": "High influence due to narrow anchor distribution in tunnels, negatively impacting lateral accuracy"
+  },
+  "validation_context": {
+    "evaluation_type": "Field tests",
+    "environment": "Underground silver mine (Reiche Zeche)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low complexity",
+    "installation_effort": "not specified",
+    "maintenance_required": "not specified"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not specified",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Underground mining",
+      "Tunneling",
+      "Industrial automation",
+      "Asset tracking in harsh environments"
+    ]
+  }
+}

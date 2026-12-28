@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "paper_title": "Energy-Efficient Multiuser Localization in the RIS-Assisted IoT Networks",
+    "authors": [
+      "Jingwen Zhang",
+      "Zhong Zheng",
+      "Zesong Fei",
+      "Zhu Han"
+    ],
+    "year": 2022,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor localization",
+    "application": "Location-based IoT services (smart factories, smart malls, smart homes, logistics management, autonomous production)"
+  },
+  "scenario": {
+    "environment": "Indoor",
+    "use_case": "Simultaneous localization of multiple energy-limited IoT devices",
+    "scale": "not specified",
+    "mobility": "static or moving at a low speed",
+    "node_density": "massive amount of devices",
+    "materials": [
+      "not mentioned"
+    ],
+    "interferences": [
+      "multiuser interference",
+      "NLoS scattering components",
+      "additive white Gaussian noise"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "mmWave",
+      "massive MIMO"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Base station (BS) and reconfigurable intelligent surface (RIS)",
+    "hardware_used": [
+      {
+        "device_name": "Base Station",
+        "role": "anchor",
+        "manufacturer": "not mentioned",
+        "model": "uniform rectangular array (URA)",
+        "quantity": 1
+      },
+      {
+        "device_name": "Reconfigurable Intelligent Surface (RIS)",
+        "role": "reflector/anchor",
+        "manufacturer": "not mentioned",
+        "model": "not specified",
+        "quantity": 1
+      },
+      {
+        "device_name": "IoT device",
+        "role": "target",
+        "manufacturer": "not mentioned",
+        "model": "single-antenna device",
+        "quantity": 2
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed known locations (coordinate-based)",
+      "height_meters": 10,
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "static or low speed",
+      "wearable": "false",
+      "placement": "ground or 3D space"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "scattering objects"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "BS controls the RIS via a controller",
+    "scalability": "high multiuser capacity (designed for massive IoT)",
+    "recalibration": "not mentioned",
+    "environment_model": "Rician model"
+  },
+  "localization_method": {
+    "measurement": [
+      "Angle of Arrival (AoA)",
+      "Time Difference of Arrival (TDoA)",
+      "Propagation delay difference"
+    ],
+    "estimation": [
+      "Triangulation",
+      "Cross-correlation",
+      "Semidefinite relaxation (SDR)",
+      "Block coordinate descent (BCD)"
+    ],
+    "hybrid": true,
+    "filters": []
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "Orthogonal signaling",
+      "Nonorthogonal signaling"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "decimeter-level (0.1 m)",
+    "latency": "not specified",
+    "energy_profile": "Low power consumption (optimizes transmission power)",
+    "scalability_nodes": 4,
+    "cost": "not mentioned",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Utilizes both LoS and NLoS components via RIS"
+  },
+  "limitations": {
+    "limitation_name": "Bandwidth allocation in orthogonal mode",
+    "intensity": "high (limits accuracy as user count increases)"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "3-D cell simulation environment",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low (passive RIS elements)",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart factories",
+      "Smart malls",
+      "Smart homes",
+      "Logistics and route planning",
+      "Emergency response monitoring"
+    ]
+  }
+}

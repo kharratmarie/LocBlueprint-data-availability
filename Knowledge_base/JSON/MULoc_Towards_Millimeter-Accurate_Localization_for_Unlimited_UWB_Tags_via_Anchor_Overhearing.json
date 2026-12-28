@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "paper_title": "MULoc: Towards Millimeter-Accurate Localization for Unlimited UWB Tags via Anchor Overhearing",
+    "authors": [
+      "Junqi Ma",
+      "Fusang Zhang",
+      "Beihong Jin",
+      "Siheng Li",
+      "Zhi Wang"
+    ],
+    "year": 2024,
+    "venue": "not specified",
+    "domain": "Indoor localization",
+    "application": "Gesture recognition, virtual reality (VR), motion capture (MoCap), handwriting tracking"
+  },
+  "scenario": {
+    "environment": "Indoor (Hall, Meeting room, Corridor)",
+    "use_case": "Tracking multiple actors/markers or controllers in VR/MoCap settings",
+    "scale": "Room-scale (3.6m x 3.15m test area)",
+    "mobility": "Mobile tags, static anchors",
+    "node_density": "Unlimited tags (evaluated up to 25 tags)",
+    "materials": [
+      "wooden boards",
+      "metal plates"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "DW1000 UWB transceiver",
+      "TCXO oscillator"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Distributed anchors (unsynchronized)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Placed at corners of the localization area",
+      "height_meters": 1.5,
+      "density": "4 anchors / 11.34 m² (≈0.35 anchors/m²)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "handheld or mounted on sliding track"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "connected to the tag via USB-CDC (ESP32-S3)",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "wooden boards",
+        "metal plates"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (MATLAB on PC)",
+    "coordination": "Anchor scheduling scheme (sequential broadcasting with listening intervals)",
+    "scalability": "Unlimited tags supported by passive listening (TDOA-like mechanism)",
+    "recalibration": "Reference switching mechanism",
+    "environment_model": "Hyperbolic trilateration"
+  },
+  "localization_method": {
+    "measurement": [
+      "ToF",
+      "PoA",
+      "Phase",
+      "TDOA"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Chan's method",
+      "Least-squares estimation",
+      "Fusion-based filtering",
+      "Frequency hopping"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4",
+      "UWB Ch.1 (3.5 GHz)",
+      "UWB Ch.3 (4.5 GHz)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.47 mm median (also reported as 0.47 cm in experimental results), 1.02 cm 90th percentile",
+    "latency": "2.5 ms localization interval (200 Hz update rate)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 25,
+    "cost": "Moderate (commercial off-the-shelf UWB modules)",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Robust to typical NLOS (wooden boards), fails in severe NLOS (metal)"
+  },
+  "limitations": {
+    "limitation_name": "Severe NLOS and Strong Multipath",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Indoor (Office/Lab)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "tolerant to typical multipath and wooden obstacles",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Virtual Reality",
+      "Motion Capture",
+      "Film and Gaming",
+      "High-precision gesture tracking"
+    ]
+  }
+}

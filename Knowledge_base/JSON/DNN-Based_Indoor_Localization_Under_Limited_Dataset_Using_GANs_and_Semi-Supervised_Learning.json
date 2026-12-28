@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "paper_title": "DNN-Based Indoor Localization Under Limited Dataset Using GANs and Semi-Supervised Learning",
+    "authors": [
+      "Wafa Njima",
+      "Ahmad Bazzi",
+      "Marwa Chafii"
+    ],
+    "year": 2022,
+    "venue": "IEEE Access",
+    "domain": "Indoor Localization",
+    "application": "Enhanced emergency localization, personal navigation, social networking"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "RSSI-fingerprint based localization",
+    "scale": "400 m² (simulated environment) and 110,000 m² (UJIIndoorLoc database total area)",
+    "mobility": "mobile",
+    "node_density": "not specified",
+    "materials": []
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing WiFi infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "not specified",
+      "height_meters": "no data",
+      "density": "10 anchors / 400 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Central Unit (CU)",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": true,
+      "obstacles": [
+        "signal blockage",
+        "shadowing",
+        "multipath propagation"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "central unit (CU) connected to mobile users (MUs) through a network",
+    "scalability": "high (reduces labeled data requirement by up to 50%)",
+    "recalibration": "periodic retraining required based on new collected data",
+    "environment_model": "path loss and shadowing model (log-distance path loss)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Deep Neural Network (DNN)",
+      "Generative Adversarial Networks (GANs)",
+      "Pseudo-labeling",
+      "Semi-supervised learning"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Wi-Fi (IEEE 802.11)"
+    ],
+    "network": [
+      "Wi-Fi"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.81 m (simulated W-GAN), 6.94 m (experimental W-GAN on UJIIndoorLoc Floor 2)",
+    "latency": "low online complexity",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 2000,
+    "cost": "reduced measurement time and human effort",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "non-line-of-sight modeled via signal blockage and shadowing"
+  },
+  "limitations": {
+    "limitation_name": "data hungry",
+    "intensity": "high (requires large labeled databases for classical supervised learning)"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation and experimental",
+    "environment": "noisy indoor simulated environment and UJIIndoorLoc database",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low (utilizes existing APs)",
+    "installation_effort": "low",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "requires periodic retraining",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "IoT",
+      "5G and beyond systems",
+      "Emergency services",
+      "Personal navigation"
+    ]
+  }
+}

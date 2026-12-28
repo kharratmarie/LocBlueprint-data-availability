@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "paper_title": "An Adaptive Indoor Positioning Method Using Multisource Information Fusion Combing Wi-Fi/MM/PDR",
+    "authors": [
+      "Zhongyuan Wang",
+      "Zhenyu Yang",
+      "Zijian Wang"
+    ],
+    "year": 2022,
+    "venue": "IEEE SENSORS JOURNAL",
+    "domain": "Indoor Localization",
+    "application": "Location-based services (LBS), warehouse management, hospital equipment tracking, airport navigation, fire services guidance"
+  },
+  "scenario": {
+    "environment": "4th floor of a school building with four corridors and three turns",
+    "use_case": "Pedestrian indoor navigation",
+    "scale": "182 Reference Points (RPs) at 2.4 m × 1.2 m intervals",
+    "mobility": "pedestrian",
+    "node_density": "not mentioned",
+    "materials": [
+      "reinforced concrete structures",
+      "electronic equipment"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "magnetometer",
+      "accelerometer",
+      "gyroscope"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing infrastructure (Wi-Fi APs) and natural geomagnetic field"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "not specified",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "held by pedestrian"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "building walls",
+        "reinforced concrete"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "smartphone-based",
+    "coordination": "not mentioned",
+    "scalability": "hierarchical positioning used to reduce mismatch in large regions",
+    "recalibration": "not mentioned",
+    "environment_model": "fingerprint-based (Wi-Fi and Magnetic) with subregional clustering"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "magnetic field intensity",
+      "inertial measurement"
+    ],
+    "estimation": [
+      "K-means++ clustering",
+      "Decision Tree (for MMS evaluation)",
+      "Pedestrian Dead Reckoning (PDR)",
+      "Adaptive Extended Kalman Filter (AEKF)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "802.11 (Wi-Fi)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "Average Error: 1.02 m; RMSE: 0.81 m; Max Error: 3.85 m",
+    "latency": "not mentioned",
+    "energy_profile": "magnetic positioning described as energy efficient",
+    "scalability_nodes": "not mentioned",
+    "cost": "relatively cheap transceivers for Wi-Fi; low-cost sensors for MEMS",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Not Line of Sight (NLOS) conditions are mentioned as a disturbance factor"
+  },
+  "limitations": {
+    "limitation_name": "Wi-Fi multipath effect and magnetic field mapping weakness in certain subregions",
+    "intensity": "high in subregions with weak magnetic matching suitability"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental verification",
+    "environment": "school building corridor layout",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "high (fingerprint collection and training)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "adaptive filtering for measurement noise",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Warehouses",
+      "Hospitals",
+      "Airports",
+      "Indoor public spaces"
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "paper_title": "Design and Implementation of an Indoor Localization System Based on RSSI in IEEE 802.11ax",
+    "authors": [
+      "Roberto Gaona Juárez",
+      "Abel García-Barrientos",
+      "Jesus Acosta-Elias",
+      "Enrique Stevens-Navarro",
+      "César G. Galván",
+      "Alessio Palavicini",
+      "Ernesto Monroy Cruz"
+    ],
+    "year": 2025,
+    "venue": "Applied Sciences",
+    "domain": "Indoor Localization",
+    "application": "Asset tracking, logistics flow in warehouses, smart factories, indoor navigation, environmental monitoring"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "warehouse logistics and industrial automation",
+    "scale": "5 m x 4 m room",
+    "mobility": "stationary during measurements",
+    "node_density": "6 anchors in a 20 m² area",
+    "materials": [
+      "blocks",
+      "plaster",
+      "glass",
+      "wood",
+      "fabric"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "IEEE 802.11ax (Wi-Fi 6)",
+      "GPS"
+    ],
+    "sensors": [
+      "Wi-Fi radio frequency receiver",
+      "NEO-6M GPS module"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low-cost hardware"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "not specified",
+      "height_meters": "not mentioned",
+      "density": "6 anchors / 20 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "stationary",
+      "wearable": false,
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "furniture",
+        "fabric sofa",
+        "wooden table",
+        "wooden chairs",
+        "wooden shelf"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not specified",
+    "scalability": "scalable",
+    "recalibration": "manual calibration using log-normal path loss model",
+    "environment_model": "log-normal shadowing loss model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Min-Max",
+      "Maximum Likelihood Estimation"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11ax"
+    ],
+    "network": [
+      "Wireless Sensor Network"
+    ],
+    "application": [
+      "Physics Toolbox app"
+    ]
+  },
+  "performance": {
+    "accuracy": "1.44 m to 1.98 m",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 6,
+    "cost": "economical",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "required for free-space model, but log-normal model used for non-LOS"
+  },
+  "limitations": {
+    "limitation_name": "RSSI sensitivity to interference and obstacles",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental test bench",
+    "environment": "controlled indoor environment",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "moderate",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial automation",
+      "Warehouse logistics",
+      "Smart factories",
+      "IoT networks"
+    ]
+  }
+}

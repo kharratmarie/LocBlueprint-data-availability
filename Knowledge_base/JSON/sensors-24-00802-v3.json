@@ -1,0 +1,167 @@
+{
+  "metadata": {
+    "paper_title": "A Self-Localization Algorithm for Mobile Targets in Indoor Wireless Sensor Networks Using Wake-Up Media Access Control Protocol",
+    "authors": [
+      "Rihab Souissi",
+      "Salwa Sahnoun",
+      "Mohamed Khalil Baazaoui",
+      "Robert Fromm",
+      "Ahmed Fakhfakh",
+      "Faouzi Derbel"
+    ],
+    "year": 2024,
+    "venue": "Sensors",
+    "domain": "Wireless Sensor Networks (WSN)",
+    "application": "Indoor mobile target localization"
+  },
+  "scenario": {
+    "environment": "Indoor (University corridor and simulated 40 m x 40 m area)",
+    "use_case": "Tracking mobile objects/agents in real-time",
+    "scale": "40 m x 40 m",
+    "mobility": "Mobile target with arbitrary path and speed of 1.3 m/s",
+    "node_density": "9 anchors / 1600 m²",
+    "materials": [
+      "not mentioned"
+    ],
+    "interferences": [
+      "Noise",
+      "Multipath fading",
+      "Obstacles",
+      "Non-line-of-sight (NLOS) conditions"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Sub-GHz (868 MHz)"
+    ],
+    "sensors": [
+      "LSM9DS1",
+      "Si7021"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed anchors in a grid-based architecture",
+    "hardware_used": [
+      {
+        "device_name": "Wireless Transceiver",
+        "role": "Data communication and RSSI measurement",
+        "manufacturer": "STMicroelectronics",
+        "model": "Spirit1 SPS-GRFC-868",
+        "quantity": 10
+      },
+      {
+        "device_name": "MCU",
+        "role": "Processing and coordination",
+        "manufacturer": "Texas Instruments",
+        "model": "MSP430G2553",
+        "quantity": 10
+      },
+      {
+        "device_name": "Wake-up Receiver (WuRx)",
+        "role": "Energy-efficient listening and asynchronous wake-up",
+        "manufacturer": "not specified",
+        "model": "AS3933",
+        "quantity": 10
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Grid architecture (cells corners)",
+      "height_meters": 1.5,
+      "density": "9 anchors / 1600 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": "not mentioned",
+      "placement": "not mentioned"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "Building obstructions",
+        "Corridor walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Distributed (Self-localization at target node)",
+    "coordination": "Wake-up MAC protocol using wake-up calls and ACKs",
+    "scalability": "Modular grid structure supports large-scale WSN",
+    "recalibration": "not mentioned",
+    "environment_model": "Log-distance path loss with Cauchy-distributed noise"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Matrix-based Least Squares"
+    ],
+    "hybrid": false,
+    "filters": []
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "Sub-GHz",
+      "868 MHz"
+    ],
+    "mac_layer": [
+      "Wake-up MAC protocol"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "Self-localization tracking application"
+    ]
+  },
+  "performance": {
+    "accuracy": "1.91 m (average error 90% cases); 2.52 m (RMSE NLOS); 0.88 m (RMSE LOS)",
+    "latency": "not specified",
+    "energy_profile": "2.69% battery usage for 100 positions; WuRx idle consumes 5.71 µW",
+    "scalability_nodes": 10,
+    "cost": "not specified",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "Evaluated for both LOS and NLOS conditions"
+  },
+  "limitations": {
+    "limitation_name": "Non-line-of-sight (NLOS) signal attenuation",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation (OMNeT++) with real-world measurement injection",
+    "environment": "Indoor corridor and 40m x 40m grid simulation",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "not specified",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Medical tracking",
+      "IoT systems",
+      "Smart campuses",
+      "Indoor asset tracking"
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "paper_title": "Enhanced Visible Light Localization Based on Machine Learning and Optimized Fingerprinting in Wireless Sensor Networks",
+    "authors": [
+      "Irene Cappelli",
+      "Federico Carli",
+      "Ada Fort",
+      "Matteo Intravaia",
+      "Federico Micheletti",
+      "Giacomo Peruzzi",
+      "Valerio Vignoli"
+    ],
+    "year": 2023,
+    "venue": "IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT",
+    "domain": "Visible Light Localization (VLL)",
+    "application": "Indoor positioning for smart buildings and smart factories"
+  },
+  "scenario": {
+    "environment": "indoor laboratory (scaled 1:5 of an office-like environment)",
+    "use_case": "Tracking objects or people and asset localization",
+    "scale": "1 x 1 m workspace",
+    "mobility": "mobile",
+    "node_density": "4 LED anchors in 1 m²",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "LoRa"
+    ],
+    "sensors": [
+      "Photodiode (Vishay)",
+      "Transimpedance amplifier"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "medium (requires modulated LED sources)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "vertices of a 1 x 1 m squared area",
+      "height_meters": 0.68,
+      "density": "4 anchors / 1 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "attached to the object to be tracked"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "furniture",
+        "cabinets",
+        "shelves"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "edge (on-device microcontroller)",
+    "coordination": "decentralized (LEDs modulated independently at unique frequencies)",
+    "scalability": "redundancy with 4 anchors for 2-D space",
+    "recalibration": "Optimized Fingerprinting (OF) using 5 field measurements",
+    "environment_model": "Lambertian model-based simulation for data augmentation"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS (Received Signal Strength)"
+    ],
+    "estimation": [
+      "Neural Network Regression",
+      "FFT (Fast Fourier Transform)",
+      "Centroid averaging"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "LoRa"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "mean accuracy ≈ 1 cm, maximum error ≈ 3 cm",
+    "latency": "40 ms acquisition window + FFT processing + 462 clock cycles for NN execution",
+    "energy_profile": "low-power (uses STM32L4 MCU and zero-bias photodiode)",
+    "scalability_nodes": "not mentioned",
+    "cost": "low-cost",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "required (though redundancy manages partial shading)"
+  },
+  "limitations": {
+    "limitation_name": "Obstruction/Shading",
+    "intensity": "high (fails if more than 2 LEDs are obscured)"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "laboratory setup with external light sources (sunlight and 50Hz indoor lights)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low cost (reusing existing LED infrastructure)",
+    "installation_effort": "low (requires only 5 points for calibration)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "medium (OF adapts to local geometry)",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart buildings",
+      "Smart factories",
+      "Safety monitoring",
+      "Asset localization"
+    ]
+  }
+}

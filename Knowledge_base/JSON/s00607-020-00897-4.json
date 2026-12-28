@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "paper_title": "A novel indoor localization system using machine learning based on bluetooth low energy with cloud computing",
+    "authors": [
+      "Quanyi Hu",
+      "Feng Wu",
+      "Raymond K. Wong",
+      "Richard C. Millham",
+      "Jinan Fiaidhi"
+    ],
+    "year": 2023,
+    "venue": "Computing",
+    "domain": "Indoor localization",
+    "application": "Locating humans and objects in complex indoor environments like parking lots, warehouses, and conference halls."
+  },
+  "scenario": {
+    "environment": "multi-indoor environment",
+    "use_case": "tracking occupancy and location of people/objects in seated areas",
+    "scale": "two sub-regions with 9 positioning points each (18 points total)",
+    "mobility": "dynamic",
+    "node_density": "18 chairs with 1m distance between each",
+    "materials": [
+      "building walls",
+      "chairs",
+      "human bodies"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy",
+      "Active RFID"
+    ],
+    "sensors": [
+      "nrf52832 SoC"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated infrastructure (readers under chairs)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed locations underneath chairs",
+      "height_meters": "not specified",
+      "density": "1 anchor per 1 m",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": true,
+      "placement": "carried by person or attached to objects"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "connected to PC terminal via USB to TTL",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "walls",
+        "windows",
+        "human occlusion"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "cloud computing",
+    "coordination": "distributed data storage using Redis",
+    "scalability": "strong scalability by partitioning regions",
+    "recalibration": "not specified",
+    "environment_model": "fingerprinting (dataset-based)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "kNN",
+      "KWNN",
+      "SVM",
+      "ANN-SVM",
+      "PCA"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE"
+    ],
+    "network": [
+      "Redis data pipeline"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "92.79%",
+    "latency": "10s",
+    "energy_profile": "low energy consumption (1.5–2 years on one button battery)",
+    "scalability_nodes": 45,
+    "cost": "cost-effective",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "non-line-of-sight (uses occlusion for feature extraction)"
+  },
+  "limitations": {
+    "limitation_name": "signal fluctuation",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "real experimental validation",
+    "environment": "laboratory/conference hall simulation",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "convenient deployment",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (uses interference to generate eigenvalues)",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "underground parking lots",
+      "intelligent warehouses",
+      "conference halls",
+      "smart buildings"
+    ]
+  }
+}

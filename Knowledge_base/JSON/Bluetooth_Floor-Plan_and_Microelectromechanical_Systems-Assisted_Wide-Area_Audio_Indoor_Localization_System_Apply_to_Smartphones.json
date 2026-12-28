@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "paper_title": "Bluetooth, Floor-Plan, and Microelectromechanical Systems-Assisted Wide-Area Audio Indoor Localization System: Apply to Smartphones",
+    "authors": [
+      "Shihao Xu",
+      "Ruizhi Chen",
+      "Guangyi Guo",
+      "Zheng Li",
+      "Long Qian",
+      "Feng Ye",
+      "Zuoya Liu",
+      "Lixiong Huang"
+    ],
+    "year": 2022,
+    "venue": "IEEE Transactions on Industrial Electronics",
+    "domain": "Indoor Localization",
+    "application": "Wide-area smartphone indoor navigation"
+  },
+  "scenario": {
+    "environment": "underground parking, airport check-in hall, office, and corridor",
+    "use_case": "pedestrian navigation in large-scale public buildings",
+    "scale": "> 1500 m²",
+    "mobility": "dynamic",
+    "node_density": "sparse (less infrastructure)",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth",
+      "433-MHz (synchronization)"
+    ],
+    "sensors": [
+      "Microphone (acoustic)",
+      "Accelerometer",
+      "Gyroscope"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Required"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "diamond or rectangular subcells",
+      "height_meters": 2.2,
+      "density": "4 anchors / 100–900 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "handheld"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "walls",
+        "pillars",
+        "hollow regions"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "on-device (smartphone)",
+    "coordination": "centralized synchronization via master node",
+    "scalability": "high (via FDMA, TDMA, and SDMA multiplexing)",
+    "recalibration": "constant compensation for spectrum leakage systematic errors",
+    "environment_model": "semantic floor-plan grid matrix"
+  },
+  "localization_method": {
+    "measurement": [
+      "TDoA",
+      "PDR",
+      "Bluetooth existential detection"
+    ],
+    "estimation": [
+      "Particle Filter (PF)",
+      "Generalized Cross-Correlation (GCC)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Chirp signal (15-21 kHz)",
+      "Bluetooth Low Energy",
+      "433-MHz SPI"
+    ],
+    "network": [
+      "FDMA",
+      "TDMA",
+      "SDMA"
+    ],
+    "application": [
+      "Custom Android Application"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.44 m - 0.66 m RMSE",
+    "latency": "1 Hz",
+    "energy_profile": "15%–20% smartphone CPU load",
+    "scalability_nodes": "not mentioned",
+    "cost": "low cost",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "NLOS and multipath cause TDE errors"
+  },
+  "limitations": {
+    "limitation_name": "Vertical constraint and Doppler effect sensitivity",
+    "intensity": "not specified"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental prototype",
+    "environment": "Real-world large indoor spaces (Airport, Parking)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low (COTS components)",
+    "installation_effort": "low (standard speaker/MCU hardware)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (PF accounts for layout via floor-plan)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Airport navigation",
+      "Parking lot localization",
+      "Public building LBS",
+      "Internet of Things"
+    ]
+  }
+}

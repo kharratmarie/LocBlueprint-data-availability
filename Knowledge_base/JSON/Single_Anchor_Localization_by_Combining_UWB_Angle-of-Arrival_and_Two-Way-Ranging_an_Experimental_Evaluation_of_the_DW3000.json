@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "paper_title": "Single Anchor Localization by Combining UWB and an Angle-of-Arrival Two-Way-Ranging: Experimental Evaluation of the DW3000",
+    "authors": [
+      "Ben Van Herbruggen",
+      "Stijn Luchie",
+      "Ruben Wilssens",
+      "Eli De Poorter"
+    ],
+    "year": 2024,
+    "venue": "not specified",
+    "domain": "Indoor Localization",
+    "application": "track-and-tracing"
+  },
+  "scenario": {
+    "environment": "industrial warehouse",
+    "use_case": "localization in sparse anchor deployments",
+    "scale": "50 m²",
+    "mobility": "mobile robot at 0.3 m/s",
+    "node_density": "sparse",
+    "materials": [
+      "metal racks",
+      "metal objects"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-wideband (UWB)"
+    ],
+    "sensors": [
+      "DW3000 UWB transceiver"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed infrastructure nodes",
+      "height_meters": "not mentioned",
+      "density": "1 anchor / 50 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "mounted on mobile robot"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": false,
+      "obstacles": [
+        "metal racks"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "Time Division Multiple Access (TDMA)",
+    "scalability": "high",
+    "recalibration": "not mentioned",
+    "environment_model": "not applicable"
+  },
+  "localization_method": {
+    "measurement": [
+      "Two-Way Ranging (TWR)",
+      "Angle-of-Arrival (AoA)",
+      "Phase-Difference-of-Arrival (PDoA)",
+      "Channel Impulse Response (CIR)"
+    ],
+    "estimation": [
+      "Least Squares (LS)",
+      "Kalman Filter"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4z",
+      "UWB Channel 5",
+      "TDMA"
+    ],
+    "network": [
+      "cabled high-throughput network"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "43.3 cm (MAE) for single anchor",
+    "latency": "0.5s (data collection specific)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "low deployment costs",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "optimal for accuracy but works in reflected environments"
+  },
+  "limitations": {
+    "limitation_name": "Field of view constraints",
+    "intensity": "Moderate (accuracy declines beyond 45°)"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental validation",
+    "environment": "industrial warehouse lab (IIoT lab)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial logistics",
+      "Track-and-tracing",
+      "Sparse anchor deployments",
+      "Ad-hoc localization"
+    ]
+  }
+}

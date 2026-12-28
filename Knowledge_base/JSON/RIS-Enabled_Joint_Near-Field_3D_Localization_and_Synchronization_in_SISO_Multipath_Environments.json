@@ -1,0 +1,140 @@
+{
+  "metadata": {
+    "paper_title": "RIS-Enabled Joint Near-Field 3D Localization and Synchronization in SISO Multipath Environments",
+    "authors": [
+      "Han Yan",
+      "Hua Chen",
+      "Wei Liu",
+      "Songjie Yang",
+      "Gang Wang",
+      "Chau Yuen"
+    ],
+    "year": 2025,
+    "venue": "IEEE Transactions on Green Communications and Networking",
+    "domain": "Wireless Communications",
+    "application": "Indoor 3D Localization and Synchronization"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "SISO-OFDM mmWave localization with unknown scatterers and obstructed line-of-sight",
+    "scale": "10m x 10m x 4m",
+    "mobility": "not specified",
+    "node_density": "1 UE and 1 scatterer in a 100 m² area",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "mmWave",
+      "SISO-OFDM"
+    ],
+    "sensors": [
+      "Single-antenna Base Station",
+      "Single-antenna User Equipment",
+      "Reconfigurable Intelligent Surface (RIS)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "medium (requires BS and RIS deployment)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "RIS placed parallel to x-o-z plane, center at known location",
+      "height_meters": 0,
+      "density": "1 RIS / 100 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "static",
+      "wearable": "not mentioned",
+      "placement": "indoor room"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "[0, -60, 5]",
+      "coverage_area_m2": 100
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "unknown scatterers",
+        "LoS obstruction"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "BS and RIS joint coordination",
+    "scalability": "supported via UL-RIS sub-division into sub-RISs",
+    "recalibration": "not mentioned",
+    "environment_model": "3D Near-field spherical wavefront model"
+  },
+  "localization_method": {
+    "measurement": [
+      "ToA",
+      "AoD",
+      "Distance"
+    ],
+    "estimation": [
+      "CPD",
+      "OMP",
+      "l1-regularization",
+      "SAGE",
+      "WLS",
+      "Maximum Likelihood"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "OFDM"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "Approaches CRB; centimeter-level accuracy at high SNR",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 1,
+    "cost": "not mentioned",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "not required (supports VLoS via RIS)"
+  },
+  "limitations": {
+    "limitation_name": "Far-field approximation error",
+    "intensity": "high in significant near-field conditions"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "indoor 10m x 10m x 4m space",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "tolerant to unknown scatterers",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Internet of Things",
+      "6G Wireless Networks",
+      "Indoor Navigation"
+    ]
+  }
+}

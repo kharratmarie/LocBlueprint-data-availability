@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "paper_title": "Optimized Localization Learning Algorithm for Indoor and Outdoor Localization System in WSNs",
+    "authors": [
+      "Preeti Yadav",
+      "S. C. Sharma",
+      "Omkar Singh",
+      "Vinay Rishiwal"
+    ],
+    "year": 2023,
+    "venue": "Wireless Personal Communications",
+    "domain": "Wireless Sensor Networks (WSN)",
+    "application": "Indoor and outdoor localization"
+  },
+  "scenario": {
+    "environment": "indoor and outdoor",
+    "use_case": "Wireless Sensor Network localization",
+    "scale": "48 m² (indoor), 200 m² (outdoor)",
+    "mobility": "mobile",
+    "node_density": "100 nodes per simulation area",
+    "materials": []
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "RSSI",
+      "WSN"
+    ],
+    "sensors": [
+      "Wireless Sensor Nodes"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Indoor: not specified, Outdoor: random",
+      "height_meters": "not mentioned",
+      "density": "Indoor: 1 anchor / 6 m², Outdoor: 1 anchor / 40 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "preplanned route"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": []
+    }
+  },
+  "architecture": {
+    "processing": "not specified",
+    "coordination": "not specified",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "Path loss shadowing model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Optimized Localization Learning Algorithm (OLLA)",
+      "Least square optimization",
+      "Transformation (translation, scaling, rotation, reflection)"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [],
+    "network": [],
+    "application": []
+  },
+  "performance": {
+    "accuracy": "Indoor ALE: 1.0 m, Outdoor ALE: 0.85 m",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 100,
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "Environmental possessions (multi-path, noise, fading)",
+    "intensity": "not specified"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation (MATLAB)",
+    "environment": "indoor and outdoor",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not specified",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Wireless Sensor Networks",
+      "Internet of Things (IoT)",
+      "Indoor tracking",
+      "Outdoor steering"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "paper_title": "Low-Cost 3D Indoor Visible Light Positioning: Algorithms and Experimental Validation",
+    "authors": [
+      "Sanjha Khan",
+      "Josep Paradells",
+      "Marisa Catalan"
+    ],
+    "year": 2024,
+    "venue": "Photonics",
+    "domain": "Visible Light Positioning (VLP)",
+    "application": "mobile robots, automated guided vehicles, indoor parking management"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "3D positioning and tracking of mobile objects",
+    "scale": "room-scale (1.2 x 1.8 m experimental area)",
+    "mobility": "mobile",
+    "node_density": "not mentioned",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Visible Light Communication",
+      "Optical Camera Communication (OCC)"
+    ],
+    "sensors": [
+      "Image Sensor",
+      "OV2640"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "ceiling-mounted cameras"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed on the ceiling with a view parallel to the floor (linear and triangular arrangements tested)",
+      "height_meters": 2.3,
+      "density": "≈1.39 anchors / m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "floor-level or mounted at heights up to 70 cm"
+    },
+    "gateways": {
+      "existence": "no data",
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "not mentioned"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "edge (onboard camera processors)",
+    "coordination": "centralized (triangulation logic)",
+    "scalability": "can be extended with square grid layouts for larger areas",
+    "recalibration": "does not require re-calibration",
+    "environment_model": "geometric triangulation"
+  },
+  "localization_method": {
+    "measurement": [
+      "pixel coordinates",
+      "luminance (intensity values)",
+      "RGB values"
+    ],
+    "estimation": [
+      "Non-Integer Pixel (NI-P) algorithm",
+      "Triangulation",
+      "3D Positioning Algorithm"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Visible Light Communication (VLC)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "1.08 cm (2D), 1.4 cm (3D)",
+    "latency": "20 ms",
+    "energy_profile": "low power",
+    "scalability_nodes": "no data",
+    "cost": "low-cost",
+    "cost_value": 12
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "required"
+  },
+  "limitations": {
+    "limitation_name": "height increase and lens distortion",
+    "intensity": "moderate (accuracy degrades to 3.4 cm at 70 cm height)"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental validation",
+    "environment": "laboratory",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "easy to deploy",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Robotics",
+      "Logistics",
+      "IoT",
+      "Smart Factories"
+    ]
+  }
+}

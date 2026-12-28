@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "paper_title": "Graph-Neural-Network-Based WiFi Indoor Localization System With Access Point Selection",
+    "authors": [
+      "Shihui Wang",
+      "Shun Zhang",
+      "Jianpeng Ma",
+      "Octavia A. Dobre"
+    ],
+    "year": 2024,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "WiFi Indoor Localization",
+    "application": "Location-based services (homecare, healthcare, monitoring)"
+  },
+  "scenario": {
+    "environment": "Large multistory buildings",
+    "use_case": "Indoor user localization",
+    "scale": "110,000 m² (UJIIndoorLoc) and 16-floor building (UTSIndoorLoc)",
+    "mobility": "mobile",
+    "node_density": "≈520 APs per 110,000 m²",
+    "materials": [
+      "uncertain doors",
+      "moving obstacles"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "WiFi"
+    ],
+    "sensors": [
+      "RSS"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing WiFi infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "pre-existing / fixed",
+      "height_meters": "not mentioned",
+      "density": "≈1 AP / 211 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": true,
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": true,
+      "obstacles": [
+        "unpredictable people movement",
+        "uncertain doors"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (Graph Neural Network)",
+    "coordination": "not applicable",
+    "scalability": "Scalable for multi-building/multi-floor environments",
+    "recalibration": "GNN-based feature propagation for missing data",
+    "environment_model": "Graph-based radio map"
+  },
+  "localization_method": {
+    "measurement": [
+      "received signal strength (RSS)"
+    ],
+    "estimation": [
+      "Graph Neural Network (GNN)",
+      "AP selection network (Gumbel-Softmax)",
+      "Multilayer Perceptron (MLP)",
+      "Attention Mechanism"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "WiFi"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "6.81m mean location error (UJI), 7.48m mean location error (UTS), 94-98% floor accuracy",
+    "latency": "Complexity O(NB(M+E))",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 589,
+    "cost": "lightweight radio map due to AP selection",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "RSS instability",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Data-set-based (Experimental validation)",
+    "environment": "Public databases (UJIIndoorLoc, UTSIndoorLoc)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not specified",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (mitigates RSS uncertainty via spatial proximity)",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart buildings",
+      "Homecare",
+      "Healthcare",
+      "Indoor Monitoring"
+    ]
+  }
+}

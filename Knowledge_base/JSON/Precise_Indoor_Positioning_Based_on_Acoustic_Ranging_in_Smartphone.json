@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "paper_title": "Precise Indoor Positioning Based on Acoustic Ranging in Smartphone",
+    "authors": [
+      "Ruizhi Chen",
+      "Zheng Li",
+      "Feng Ye",
+      "Guangyi Guo",
+      "Shihao Xu",
+      "Long Qian",
+      "Zuoya Liu",
+      "Lixiong Huang"
+    ],
+    "year": 2021,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Localization",
+    "application": "Smartphone-based indoor positioning for the general public"
+  },
+  "scenario": {
+    "environment": "Indoor (Academic building lobby and underground parking lot)",
+    "use_case": "Pedestrian navigation and tracking",
+    "scale": "Large scale (up to 60 m x 30 m)",
+    "mobility": "Dynamic and Static",
+    "node_density": "not mentioned",
+    "materials": [
+      "walls",
+      "pillars",
+      "columns",
+      "tables"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "not mentioned"
+    ],
+    "sensors": [
+      "Microphone",
+      "IMU",
+      "Accelerometer",
+      "Gyroscope"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated (Requires specially designed anchor speakers)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed positions surveyed by total station",
+      "height_meters": "not mentioned",
+      "density": "≈1 anchor / 45 m² (Scene 1), ≈1 anchor / 225 m² (Scene 2)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Dynamic",
+      "wearable": false,
+      "placement": "Handheld smartphone"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "Pillars",
+        "User body",
+        "Walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "On-device (Decentralized processing on smartphone)",
+    "coordination": "Time-division multiple access (TDMA) and Frequency-division multiple access (FDMA) sounding schedule",
+    "scalability": "High (Broadcast mode supports unlimited users; area can be expanded by adding signal patterns)",
+    "recalibration": "not mentioned",
+    "environment_model": "TDOA-based geometric estimation"
+  },
+  "localization_method": {
+    "measurement": [
+      "TDOA (Time Difference of Arrival)",
+      "PDR (Pedestrian Dead Reckoning)"
+    ],
+    "estimation": [
+      "Least-Squares (LS)",
+      "Extended Kalman Filter (EKF)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "LFM (Linear Frequency Modulation) Chirp",
+      "TDMA",
+      "FDMA"
+    ],
+    "network": [
+      "Wireless synchronization for anchors"
+    ],
+    "application": [
+      "Smartphone APP"
+    ]
+  },
+  "performance": {
+    "accuracy": "Static: < 0.5 m; Dynamic: 0.5 m (50%) and 1.6-1.82 m (95%)",
+    "latency": "LS update rate: 0.5-1.0 s; EKF update rate: 0.1 s",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 8,
+    "cost": "Low-cost COTS-based solution",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Supported (algorithm compensates for NLOS and reverberation)"
+  },
+  "limitations": {
+    "limitation_name": "Doppler effect and geometry near walls",
+    "intensity": "High impact in dynamic cases near boundaries"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental real-world testing",
+    "environment": "Lobby (180 m²) and Parking lot (1800 m²)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "Requires precise surveying of anchor locations",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Moderate (Handles reverberation via two-stage detector)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Shopping malls",
+      "Metro stations",
+      "Underground parking lots"
+    ]
+  }
+}

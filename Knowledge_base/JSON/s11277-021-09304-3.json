@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "paper_title": "Indoor Tracking by Adding IMU and UWB Using Unscented Kalman Filter",
+    "authors": [
+      "B. Venkata Krishnaveni",
+      "K. Suresh Reddy",
+      "P. Ramana Reddy"
+    ],
+    "year": 2022,
+    "venue": "Wireless Personal Communications",
+    "domain": "Indoor Positioning and Tracking",
+    "application": "IoT applications, smart home, smart manufacturing, RTLS for stock administration and security"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "Tracking of moving objects like forklifts and laborers",
+    "scale": "not specified",
+    "mobility": "moving targets with uniform acceleration",
+    "node_density": "4, 8, 12, or 16 reference nodes",
+    "materials": [
+      "equipment",
+      "furniture",
+      "walls",
+      "human bodies"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-Wideband (UWB)"
+    ],
+    "sensors": [
+      "Inertial Measurement Unit (IMU)",
+      "3-axis accelerometer",
+      "gyroscope"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "medium"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "two scenarios: top four corners of the building and cuboid-shape configuration",
+      "height_meters": "not specified",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "moving",
+      "wearable": "not mentioned",
+      "placement": "placed on the body of a platform"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "walls",
+        "furniture",
+        "equipment"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not mentioned",
+    "scalability": "evaluated by increasing the number of reference nodes from 4 to 16",
+    "recalibration": "IMU error drift is aligned using UWB",
+    "environment_model": "3D Cartesian"
+  },
+  "localization_method": {
+    "measurement": [
+      "Time of Arrival (TOA)",
+      "acceleration",
+      "angular velocity",
+      "Euler angles"
+    ],
+    "estimation": [
+      "Iterative method with Hessain function",
+      "Extended Kalman Filter (EKF)",
+      "Unscented Kalman Filter (UKF)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB (3.1–10.6 GHz)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "MSE between 0.94 and 2.93 m; UKF error around 2 m in 90% of situations",
+    "latency": "not specified",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 16,
+    "cost": "low cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "UWB used to overcome NLOS challenges"
+  },
+  "limitations": {
+    "limitation_name": "IMU cumulative error and UWB multipath/NLOS conditions",
+    "intensity": "high for standalone systems"
+  },
+  "validation_context": {
+    "evaluation_type": "Monte Carlo simulation",
+    "environment": "simulated 3D indoor environment",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low cost",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (UWB handles multipath)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart home",
+      "Smart health",
+      "Smart farming",
+      "Smart retail",
+      "Smart manufacturing",
+      "Stock administration"
+    ]
+  }
+}

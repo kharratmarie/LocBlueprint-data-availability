@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "paper_title": "Error Mitigation for TDoA UWB Indoor Localization Using Unsupervised Machine Learning",
+    "authors": [
+      "Phuong Bich Duong",
+      "Ben Van Herbruggen",
+      "Arne Bröring",
+      "Adnan Shahid",
+      "Eli De Poorter"
+    ],
+    "year": 2025,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Indoor Localization",
+    "application": "Industrial Warehouse / Industrial IoT (forklift control, automated guided vehicles)"
+  },
+  "scenario": {
+    "environment": "Industrial warehouse environment (IIoT-lab)",
+    "use_case": "Tracking mobile robots and warehouse assets",
+    "scale": "250 m² total (100 m² open space, 150 m² warehouse)",
+    "mobility": "mobile",
+    "node_density": "23 anchors for 250 m²",
+    "materials": [
+      "racks",
+      "industrial obstacles"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB",
+      "sub-GHz"
+    ],
+    "sensors": [
+      "Decawave DW1000"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "High (Requires 23 synchronized anchors and central server)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Grid-like layout across two zones",
+      "height_meters": "not mentioned",
+      "density": "≈1 anchor / 10.87 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Mounted on a mobile robot"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Central server connected via wired and sub-GHz backbone",
+      "coverage_area_m2": 250
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "racks",
+        "moving people"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "Wireless sub-GHz backbone for networking synchronization",
+    "scalability": "not mentioned",
+    "recalibration": "unsupervised (no labeling required)",
+    "environment_model": "Deep Embedded Clustering (DEC) using Autoencoder for CIR features"
+  },
+  "localization_method": {
+    "measurement": [
+      "TDoA",
+      "CIR"
+    ],
+    "estimation": [
+      "Linear Least Squares",
+      "Deep Embedded Clustering",
+      "k-means",
+      "GMM"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB Channel 5",
+      "850 kbps bit rate"
+    ],
+    "network": [
+      "sub-GHz backbone"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "MAE: 0.20m; 95th percentile: 0.51m",
+    "latency": "not mentioned",
+    "energy_profile": "low energy consumption for the tag (TDoA characteristic)",
+    "scalability_nodes": 23,
+    "cost": "low-cost hardware platform (Wi-pos)",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "Evaluated in both LoS and dense multipath (NLoS) regions"
+  },
+  "limitations": {
+    "limitation_name": "Anchor Selection Depth",
+    "intensity": "Removing too many anchors (more than 1) degrades accuracy"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental/Field Test",
+    "environment": "IIoT-lab warehouse with ground-truth MOCAP system",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (automatically adjusts via unsupervised learning)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Warehouse automation",
+      "Industrial IoT",
+      "Forklift tracking",
+      "Automated Guided Vehicles (AGV)"
+    ]
+  }
+}

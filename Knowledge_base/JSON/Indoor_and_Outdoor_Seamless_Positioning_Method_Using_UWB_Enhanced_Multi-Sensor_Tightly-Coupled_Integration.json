@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "paper_title": "Indoor and Outdoor Seamless Positioning Method Using UWB Enhanced Multi-Sensor Tightly-Coupled Integration",
+    "authors": [
+      "Wei Jiang",
+      "Zhuojian Cao",
+      "Baigen Cai",
+      "Binghao Li",
+      "Jian Wang"
+    ],
+    "year": 2021,
+    "venue": "IEEE Transactions on Vehicular Technology",
+    "domain": "Multi-sensor fusion positioning",
+    "application": "Fire rescue, emergency evacuation, warehousing, logistics, and automobile navigation"
+  },
+  "scenario": {
+    "environment": "Indoor (high-rise building) and outdoor-indoor transition area",
+    "use_case": "Seamless indoor-outdoor navigation",
+    "scale": "Outdoor area ≈ 800 m², Indoor area ≈ 225 m²",
+    "mobility": "Dynamic (test trolley)",
+    "node_density": "12 UWB base stations (5 outdoor, 7 indoor)",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB",
+      "GNSS"
+    ],
+    "sensors": [
+      "iMAR-FSAS IMU (Accelerometers, Gyroscopes)",
+      "UB370 GNSS receiver"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated infrastructure (installed UWB base stations)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Roughly rectangular spatial distribution",
+      "height_meters": "not specified",
+      "density": "≈1 anchor / 32 m² (indoor)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Mounted on a test trolley, same vertical line as GNSS antenna"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "building blockage",
+        "high-rise building",
+        "multipath"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (Extended Kalman Filter)",
+    "coordination": "Tightly-coupled integration",
+    "scalability": "not mentioned",
+    "recalibration": "Online ambiguity estimation for GNSS carrier phase",
+    "environment_model": "Earth Centered Earth Fixed (ECEF) and Local Navigation (NED) frames"
+  },
+  "localization_method": {
+    "measurement": [
+      "UWB range measurements",
+      "GNSS single-differenced carrier phase",
+      "INS specific force",
+      "INS angular rate"
+    ],
+    "estimation": [
+      "Extended Kalman Filter (EKF)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB (Decawave DW1000)",
+      "GNSS"
+    ],
+    "network": [],
+    "application": []
+  },
+  "performance": {
+    "accuracy": "DRMS: 5.25 cm, RMSE (MRSE): 10.18 cm",
+    "latency": "INS: 200 Hz, GNSS/UWB: 10 Hz",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "challenging (multipath and building blockage in transition zones)"
+  },
+  "limitations": {
+    "limitation_name": "GNSS signal blockage and multipath",
+    "intensity": "severe in urban transition areas"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental trial",
+    "environment": "Main Building of Beijing Jiaotong University (70m high)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Fire rescue",
+      "Emergency evacuation",
+      "Warehousing",
+      "Logistics",
+      "Automobile navigation",
+      "Road engineering"
+    ]
+  }
+}

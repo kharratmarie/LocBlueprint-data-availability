@@ -1,0 +1,23 @@
+{
+  "type": "anchor_profile",
+  "technology": "WiFi",
+  "anchor_variant": "Wi-Fi FTM Access Point",
+  "title": "Wi-Fi FTM / 802.11mc Access Point Anchor – 2025-2026",
+  "source": "Cisco, Aruba, Google",
+  "content": "Access Point Wi-Fi supportant FTM/RTT pour localisation sans hardware supplémentaire.",
+  "key_facts": {
+    "cost_per_anchor_usd": "60 - 160",
+    "coverage_per_anchor_m2": "100 - 400",
+    "recommended_density": "1 AP every 80-150 m²",
+    "accuracy_contribution": "1 - 3 m",
+    "deployment_height_m": "2.5 - 4",
+    "power_supply": "PoE",
+    "power_consumption_w": "8 - 25",
+    "synchronization_needed": "no",
+    "max_tags_supported": "50 - 300",
+    "typical_update_rate_hz": "0.5 - 5",
+    "installation_difficulty": "low (reuse existing)",
+    "best_for": "large buildings, campuses, malls",
+    "limitations": "Accuracy degrades with distance and obstacles"
+  }
+}

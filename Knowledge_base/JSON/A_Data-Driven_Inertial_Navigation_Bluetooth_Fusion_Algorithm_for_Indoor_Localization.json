@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "paper_title": "A Data-Driven Inertial Navigation/Bluetooth Fusion Algorithm for Indoor Localization",
+    "authors": [
+      "Jianfan Chen",
+      "Baoding Zhou",
+      "Shaoqian Bao",
+      "Xu Liu",
+      "Zhining Gu",
+      "Linchao Li",
+      "Yangping Zhao",
+      "Jiasong Zhu",
+      "Qingquan Li"
+    ],
+    "year": 2022,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Indoor Localization",
+    "application": "Location-based services (LBS)"
+  },
+  "scenario": {
+    "environment": "Office building",
+    "use_case": "Pedestrian indoor positioning",
+    "scale": "52.5m x 52.5m floor",
+    "mobility": "Pedestrian walking",
+    "node_density": "≈1 anchor / 9 m²",
+    "materials": [
+      "Concrete",
+      "Walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)"
+    ],
+    "sensors": [
+      "Accelerometer",
+      "Gyroscope",
+      "Gravity sensor"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Ceiling-mounted BLE beacons"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Grid/Interval placement on ceiling",
+      "height_meters": 2.5,
+      "density": "≈0.11 anchors/m² (3m horizontal interval)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "high",
+      "wearable": false,
+      "placement": "texting, calling, swinging, and pocket"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "pedestrians",
+        "elevators",
+        "human bodies"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (On-device/Local)",
+    "coordination": "Decentralized",
+    "scalability": "Optimized particle count (700 particles)",
+    "recalibration": "not specified",
+    "environment_model": "2D Horizontal plane"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "Inertial measurements"
+    ],
+    "estimation": [
+      "Particle Filter",
+      "Bi-directional LSTM (RNN)",
+      "Trilateration",
+      "WKNN Fingerprinting"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "MPE 1.01m - 1.32m (usage-dependent)",
+    "latency": "≈15 seconds per 1000s of data (processing on computer baseline)",
+    "energy_profile": "not specified",
+    "scalability_nodes": 700,
+    "cost": "Low-cost sensors and beacons",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "Sensitive to multipath and shadowing"
+  },
+  "limitations": {
+    "limitation_name": "Inertial system drift and BLE signal fluctuation",
+    "intensity": "Moderate to High"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Office building",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "moderate",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smartphone-based LBS",
+      "Indoor pedestrian navigation",
+      "Indoor tracking"
+    ]
+  }
+}

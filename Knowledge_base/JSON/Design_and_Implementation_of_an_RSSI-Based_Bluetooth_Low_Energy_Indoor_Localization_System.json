@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "paper_title": "Design and Implementation of an RSSI-Based Bluetooth Low Energy Indoor Localization System",
+    "authors": [
+      "Silvano Cortesi",
+      "Marc Dreher",
+      "Michele Magno"
+    ],
+    "year": 2021,
+    "venue": "not specified",
+    "domain": "Indoor Localization",
+    "application": "Healthcare / Medical tracking for staff, patients, and assets"
+  },
+  "scenario": {
+    "environment": "Hospital / Medical building (tested in a classroom)",
+    "use_case": "Nurse calling, medical equipment tracking, and patient monitoring",
+    "scale": "Room-level (7.2 m x 7.2 m)",
+    "mobility": "Mobile (for tracking targets)",
+    "node_density": "5 beacons in 51.84 m²",
+    "materials": [
+      "wood",
+      "plastic",
+      "furniture",
+      "chairs",
+      "desks"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE) 5.0",
+      "iBeacon"
+    ],
+    "sensors": [
+      "Received Signal Strength Indicator (RSSI)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Low (battery-powered beacons)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Four in corners, one in center",
+      "height_meters": 1.8,
+      "density": "5 anchors / 51.84 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": true,
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Attached to mobile receiver (WLAN module)",
+      "coverage_area_m2": 51.84
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "chairs",
+        "tables"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Edge computing (on-device processing)",
+    "coordination": "Decentralized (receiver processes its own position)",
+    "scalability": "High energy efficiency and low complexity",
+    "recalibration": "Offline training/fingerprinting required",
+    "environment_model": "Fingerprint-based (Grid of training points)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "k-Nearest Neighbors (kNN)",
+      "weighted k-Nearest Neighbors (wkNN)",
+      "Chebyshev norm",
+      "Euclidean norm"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE 5.0"
+    ],
+    "network": [
+      "iBeacon"
+    ],
+    "application": [
+      "GAP",
+      "GATT"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.72 m (average error)",
+    "latency": "not specified",
+    "energy_profile": "50 µA at 3 V (beacon), >1 year battery life with 500 mAh battery",
+    "scalability_nodes": 5,
+    "cost": "low-cost",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "realistic indoor conditions (obstructed by furniture)"
+  },
+  "limitations": {
+    "limitation_name": "Asymmetric RSSI and Training Area Constraint",
+    "intensity": "Limits detection to training-span area and adds error with central beacons"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental evaluation",
+    "environment": "Classroom with furniture (7.2 m x 7.2 m)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low",
+    "installation_effort": "Easy (battery operated, no wiring)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "moderate (tested with furniture)",
+    "node_failure_tolerance": false,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Hospitals",
+      "Nursing Facilities",
+      "Clinics",
+      "Asset Tracking"
+    ]
+  }
+}

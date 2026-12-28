@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "Enhanced Geometric Filtering Method Based Device-Free Localization With UWB Wireless Network",
+    "authors": [
+      "Ting Lei",
+      "Shengshan Pan",
+      "Qiyilan Guang",
+      "Kaiyu Wang",
+      "Yan Yu"
+    ],
+    "year": 2021,
+    "venue": "IEEE Transactions on Vehicular Technology",
+    "domain": "Indoor Localization",
+    "application": "Multi-target device-free localization and tracking"
+  },
+  "scenario": {
+    "environment": "Indoor (Lobby, Laboratory, and Office)",
+    "use_case": "Device-free passive tracking of human targets",
+    "scale": "6 m × 5.1 m (Lobby), 6.6 m × 5.4 m (Laboratory), 6.6 m × 4.2 m (Office)",
+    "mobility": "dynamic",
+    "node_density": "high",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-Wideband (UWB)"
+    ],
+    "sensors": [
+      "DWM1000 UWB wireless module"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "mesh topology",
+      "height_meters": "not mentioned",
+      "density": "≈1 anchor / 1.9 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "not applicable"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "furniture (in lab and office scenes)"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not specified",
+    "scalability": "supports multi-target (up to 3 tested)",
+    "recalibration": "real-time adaptive relaxation",
+    "environment_model": "grid-based feasible region"
+  },
+  "localization_method": {
+    "measurement": [
+      "Time-of-Flight (TOF)"
+    ],
+    "estimation": [
+      "Geometric Filtering",
+      "Clustering (DBSCAN)",
+      "First-order Markov process",
+      "Category matching strategy"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB",
+      "IEEE 802.15.4-2011"
+    ],
+    "network": [
+      "Mesh"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "mean error < 0.5 m with 16 anchors; < 0.6 m with 12 anchors",
+    "latency": "real-time",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 16,
+    "cost": "low-cost commercial modules",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Mixed LOS and NLOS"
+  },
+  "limitations": {
+    "limitation_name": "Mutual interference",
+    "intensity": "Increased error when multiple target feasible regions overlap"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "real-world indoor testbeds",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smoking or no-light scenes",
+      "Tactical operations",
+      "Privacy-sensitive indoor tracking",
+      "IoT monitoring"
+    ]
+  }
+}

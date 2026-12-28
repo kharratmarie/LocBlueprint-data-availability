@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "An Ultra-Low Power, Small Size and High Precision Indoor Localization System Based on MEMS Ultrasonic Transducer Chips",
+    "authors": [
+      "Jianyuan Wang",
+      "Menglun Zhang",
+      "Zhaoxun Wang",
+      "Sheng Sun",
+      "Yuan Ning",
+      "Xiaopeng Yang",
+      "Wei Pang"
+    ],
+    "year": 2022,
+    "venue": "IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control",
+    "domain": "Indoor Localization",
+    "application": "IoT, Internet of Vehicles, Augmented Reality (AR), Navigation, Garage parking, Industrial robotic arms"
+  },
+  "scenario": {
+    "environment": "Indoor",
+    "use_case": "High-precision 3-D indoor localization for IoT devices",
+    "scale": "Metrical (Tested up to 3.2m for ranging)",
+    "mobility": "moving objects mentioned, though tests were at fixed points",
+    "node_density": "not mentioned",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "not applicable"
+    ],
+    "sensors": [
+      "Piezoelectric Micromachined Ultrasonic Transducer (PMUT)",
+      "Ceramic ultrasonic probe"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Base station infrastructure required"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Five probes clustered on a base station at varying heights",
+      "height_meters": 2.1475,
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "integrated into device/chip-scale"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "not mentioned"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (Base station transmits; location solved by the receiver/computing node)",
+    "coordination": "Time-Division Multiple Access (TDMA)",
+    "scalability": "Scalable via extended address coding (e.g., 32 bits)",
+    "recalibration": "not mentioned",
+    "environment_model": "3-D coordinate system"
+  },
+  "localization_method": {
+    "measurement": [
+      "Time Difference of Arrival (TDoA)"
+    ],
+    "estimation": [
+      "Improved Quantum Genetic Algorithm (QGA)",
+      "Maximum Likelihood Estimation"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Bit Phase-Shift Keying (BPSK)",
+      "Time-Division Multiple Access (TDMA)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "95% of errors < 0.0346 m",
+    "latency": "10 ms transmitting time interval",
+    "energy_profile": "Power consumption < 0.1 mW",
+    "scalability_nodes": "not specified",
+    "cost": "Low cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Sensitive to multipath and Doppler effect"
+  },
+  "limitations": {
+    "limitation_name": "Doppler effect and multipath interference",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Laboratory indoor environment",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "moderate",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Internet of Things",
+      "Industrial Robotics",
+      "Smart Garage Parking",
+      "Augmented Reality"
+    ]
+  }
+}

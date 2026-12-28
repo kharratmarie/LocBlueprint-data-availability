@@ -1,0 +1,140 @@
+{
+  "metadata": {
+    "paper_title": "LoRaWAN Based Indoor Localization Using Random Neural Networks",
+    "authors": [
+      "Winfred Ingabire",
+      "Hadi Larijani",
+      "Ryan M. Gibson",
+      "Ayyaz-UI-Haq Qureshi"
+    ],
+    "year": 2022,
+    "venue": "Information",
+    "domain": "Indoor Localization",
+    "application": "Tracking and monitoring in large indoor environments like sports halls, hospitals, and car parks"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "monitoring/tracking of end devices, patients, or vehicles",
+    "scale": "multi-story building (3 floors)",
+    "mobility": "moving user",
+    "node_density": "2 gateways and 1 mobile end device across three floor areas",
+    "materials": [
+      "thick solid materials",
+      "walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "LoRaWAN",
+      "LoRa"
+    ],
+    "sensors": [
+      "atmospheric pressure",
+      "altitude",
+      "temperature",
+      "light level",
+      "accelerometer"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "gateway-based infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "one gateway in a corner on floor 0 and another on floor 2",
+      "height_meters": "not specified",
+      "density": "≈2 anchors / 1051 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "handheld"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "corners of Floor 0 and Floor 2",
+      "coverage_area_m2": 1051
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": true,
+      "obstacles": [
+        "thick solid materials"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "edge or server-side (gateways act as network servers)",
+    "coordination": "centralized",
+    "scalability": "configurable and scalable industrial gateways",
+    "recalibration": "not mentioned",
+    "environment_model": "fingerprinting"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Random Neural Networks (RNN)",
+      "Gradient Descent",
+      "regression"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "LoRa",
+      "LoRaWAN"
+    ],
+    "network": [
+      "Star topology"
+    ],
+    "application": [
+      "JSON",
+      "Node-RED"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.12 m (LOS), 13.94 m (NLOS)",
+    "latency": "not specified",
+    "energy_profile": "low-power",
+    "scalability_nodes": 1,
+    "cost": "cost-effective",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "evaluated in both LOS and NLOS"
+  },
+  "limitations": {
+    "limitation_name": "NLOS performance",
+    "intensity": "high localization error (13.94 m) due to multi-path reflections and signal loss between floors"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "real-world multi-story building (Destiny College)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "sports halls",
+      "hospital wards",
+      "shopping malls",
+      "airports",
+      "indoor car parks",
+      "industrial facilities"
+    ]
+  }
+}

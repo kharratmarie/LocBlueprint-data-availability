@@ -1,0 +1,140 @@
+{
+  "metadata": {
+    "paper_title": "A High-Accuracy Indoor Localization System and Applications Based on Tightly Coupled UWB/INS/Floor Map Integration",
+    "authors": [
+      "Changqiang Wang",
+      "Aigong Xu",
+      "Jian Kuang",
+      "Xin Sui",
+      "Yushi Hao",
+      "Xiaoji Niu"
+    ],
+    "year": 2021,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Indoor Localization",
+    "application": "High-accuracy positioning in complex indoor environments"
+  },
+  "scenario": {
+    "environment": "University laboratory building",
+    "use_case": "Indoor positioning in NLOS environments",
+    "scale": "53 m × 25 m",
+    "mobility": "mobile",
+    "node_density": "sparse",
+    "materials": [
+      "walls",
+      "glass",
+      "metal cabinets",
+      "doors"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "triaxial gyroscopes",
+      "triaxial accelerometers"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "high"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "relatively sparse distribution",
+      "height_meters": "no data",
+      "density": "8 anchors / 1325 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "mobile platform trolley"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not applicable"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "glass",
+        "metal cabinets",
+        "doors",
+        "experimenters",
+        "bypassing pedestrians"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "tightly coupled integration",
+    "scalability": "not mentioned",
+    "recalibration": "adaptive noise matrix adjustment",
+    "environment_model": "floor map library of line segments"
+  },
+  "localization_method": {
+    "measurement": [
+      "UWB ranging",
+      "INS mechanization"
+    ],
+    "estimation": [
+      "Adaptive Robust Extended Kalman Filter",
+      "line segment matching"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE 0.2743 m",
+    "latency": "not specified",
+    "energy_profile": "low power consumption",
+    "scalability_nodes": 8,
+    "cost": "economic benefits due to sparse distribution",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "designed for NLOS environments"
+  },
+  "limitations": {
+    "limitation_name": "prolonged NLOS conditions",
+    "intensity": "system can only suppress cumulative error but not completely eliminate it"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental field test",
+    "environment": "complex indoor laboratory",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor Logistics",
+      "Pedestrian Navigation",
+      "Industrial Asset Tracking"
+    ]
+  }
+}

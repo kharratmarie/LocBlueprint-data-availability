@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "paper_title": "MAPS: Indoor Localization Algorithm Based on Multiple AP Selection",
+    "authors": [
+      "Pengyu Huang",
+      "Haojie Zhao",
+      "Wei Liu",
+      "Dingde Jiang"
+    ],
+    "year": 2021,
+    "venue": "Mobile Networks and Applications",
+    "domain": "Indoor Localization",
+    "application": "Location-based services (LBS) on smart phone"
+  },
+  "scenario": {
+    "environment": "Indoor corridor",
+    "use_case": "Smartphone indoor positioning",
+    "scale": "Large-scale practical environment (177 reference locations, 0.8m x 0.8m grid)",
+    "mobility": "mobile",
+    "node_density": "High (detected >200 APs at some locations)",
+    "materials": [
+      "wall"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "WiFi"
+    ],
+    "sensors": [
+      "Smartphone WiFi sensor",
+      "Network card (laptop)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing WiFi infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "not specified",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not specified",
+    "coordination": "not mentioned",
+    "scalability": "reduces computation complexity and storage requirements via AP selection",
+    "recalibration": "not mentioned",
+    "environment_model": "grid-based fingerprint database"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "K-means clustering",
+      "Information Gain",
+      "C4.5 Decision Tree"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "WiFi",
+      "IEEE 802.11"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "90% within 2m location error",
+    "latency": "reduced localization time",
+    "energy_profile": "reduces computing burden and storage requirements",
+    "scalability_nodes": 200,
+    "cost": "low computation cost",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "AP selection ability in extremely dense environments",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "fourth-floor corridor of Xidian University main building",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Supermarkets",
+      "Campuses",
+      "Airports"
+    ]
+  }
+}

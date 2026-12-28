@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "paper_title": "Bluetooth low energy indoor positioning: A fingerprinting neural network approach",
+    "authors": [
+      "Alberto Ferrero-López",
+      "Antonio Javier Gallego",
+      "Miguel Angel Lozano"
+    ],
+    "year": 2025,
+    "venue": "Internet of Things",
+    "domain": "Indoor localization",
+    "application": "Patient monitoring systems, navigation within stores, museums, airports, asset tracking"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "indoor positioning and tracking",
+    "scale": "20.66 x 17.64 meters room",
+    "mobility": "dynamic",
+    "node_density": "12 sensors in a 364.44 m² area",
+    "materials": [
+      "walls",
+      "ceilings",
+      "obstacles"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed known positions",
+      "height_meters": "not mentioned",
+      "density": "≈1 anchor / 30 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": "not mentioned",
+      "placement": "carried BLE beacon"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "ceilings"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "window-based capture system",
+    "scalability": "not specified",
+    "recalibration": "requires offline fingerprinting phase",
+    "environment_model": "radio maps / fingerprinting"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Neural Networks",
+      "Regression",
+      "Classification",
+      "Trilateration"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "Python libraries"
+    ]
+  },
+  "performance": {
+    "accuracy": "mean error of 1.9 meters",
+    "latency": "0.9 to 1.5 milliseconds",
+    "energy_profile": "low energy (BLE technology)",
+    "scalability_nodes": 12,
+    "cost": "inexpensive",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "tested in both noisy and noise-free conditions"
+  },
+  "limitations": {
+    "limitation_name": "electromagnetic signal distortion",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "real-world indoor trajectories",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "significant (offline fingerprinting required)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart buildings",
+      "Healthcare",
+      "Retail",
+      "Industrial logistics"
+    ]
+  }
+}

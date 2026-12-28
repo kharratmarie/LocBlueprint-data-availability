@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "paper_title": "Improving Indoor Localization Using Mobile UWB Sensor and Deep Neural Networks",
+    "authors": [
+      "Leyla Nosrati",
+      "Mohammad Sadegh Fazel",
+      "Mohammad Ghavami"
+    ],
+    "year": 2022,
+    "venue": "IEEE Access",
+    "domain": "Indoor Localization",
+    "application": "Emergency rescue, fire brigade, or incident management"
+  },
+  "scenario": {
+    "environment": "Indoor (building size 20 x 20 x 2.5 m)",
+    "use_case": "Locating a target inside a building using a mobile aerial anchor outside",
+    "scale": "20 x 20 m",
+    "mobility": "Target is randomly placed (static during measurement); anchor is mobile (quadrotor)",
+    "node_density": "4 anchor positions for a 400 m² area",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "UWB sensor"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Aerial anchor points (mobile sensor outside building)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "outside of a building at four known positions",
+      "height_meters": 3,
+      "density": "1 anchor / 100 m²",
+      "fixed": false
+    },
+    "tags": {
+      "mobility": "static",
+      "wearable": "not mentioned",
+      "placement": "on the floor inside the building"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "multipath components"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "mobile UWB sensor acting as aerial anchor",
+    "scalability": "high flexibility for large areas",
+    "recalibration": "off-line training phase required",
+    "environment_model": "modified Saleh Valenzuela (SV) channel model"
+  },
+  "localization_method": {
+    "measurement": [
+      "received UWB signal time vectors",
+      "received UWB signal power vectors"
+    ],
+    "estimation": [
+      "SVM",
+      "MLP",
+      "CNN"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4a"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "MAE of about 3 cm",
+    "latency": "not specified",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 4,
+    "cost": "low-cost equipment",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "handles NLOS (non-line of sight)"
+  },
+  "limitations": {
+    "limitation_name": "multipath components and NLOS conditions",
+    "intensity": "critical challenge"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "synthetic dataset based on modified SV channel model",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low (replaces fixed infrastructure)",
+    "installation_effort": "easy-deployable",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Emergency rescue",
+      "Fire brigade",
+      "Incident management",
+      "Indoor environments without infrastructure"
+    ]
+  }
+}

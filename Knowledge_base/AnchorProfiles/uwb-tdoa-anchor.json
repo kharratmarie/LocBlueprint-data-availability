@@ -1,0 +1,23 @@
+{
+  "type": "anchor_profile",
+  "technology": "UWB",
+  "anchor_variant": "UWB TDoA Anchor",
+  "title": "UWB Time Difference of Arrival (TDoA) Anchor – 2025-2026",
+  "source": "Sewio, Zebra, Qorvo",
+  "content": "Anchor UWB optimisé pour TDoA, idéal pour suivre un grand nombre de tags simultanément.",
+  "key_facts": {
+    "cost_per_anchor_usd": "80 - 250",
+    "coverage_per_anchor_m2": "20 - 55",
+    "recommended_density": "1 anchor every 25-45 m² for high precision",
+    "accuracy_contribution": "5 - 25 cm",
+    "deployment_height_m": "2.5 - 4",
+    "power_supply": "PoE preferred",
+    "power_consumption_w": "3 - 8",
+    "synchronization_needed": "high (clock sync required)",
+    "max_tags_supported": "100 - 500+",
+    "typical_update_rate_hz": "20 - 200",
+    "installation_difficulty": "medium-high",
+    "best_for": "large warehouses, factories, hospitals with many tags",
+    "limitations": "Requires precise time synchronization between anchors"
+  }
+}

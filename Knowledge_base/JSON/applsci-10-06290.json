@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "paper_title": "UWB Indoor Localization Using Deep Learning LSTM Networks",
+    "authors": [
+      "Alwin Poulose",
+      "Dong Seog Han"
+    ],
+    "year": 2020,
+    "venue": "Applied Sciences",
+    "domain": "Indoor localization",
+    "application": "Predicting user position"
+  },
+  "scenario": {
+    "environment": "indoor industrial LOS environment",
+    "use_case": "user tracking in a predefined trajectory",
+    "scale": "experiment area (coordinates up to 20m x 20m)",
+    "mobility": "dynamic",
+    "node_density": "not specified",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "UWB tag"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "fixed infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "known coordinates to cover the experiment area",
+      "height_meters": "not mentioned",
+      "density": "3 anchors / 400 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": "not mentioned",
+      "placement": "carried by user"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "multipath effects"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "centralized",
+    "scalability": "analyzed with 3 to 5 anchors",
+    "recalibration": "not mentioned",
+    "environment_model": "IEEE 802.15.4a channel model"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOA"
+    ],
+    "estimation": [
+      "LSTM",
+      "trilateration"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4a"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "7 cm mean localization error",
+    "latency": "0.795 sec testing time for test dataset",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 5,
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "LOS environment analyzed"
+  },
+  "limitations": {
+    "limitation_name": "training time",
+    "intensity": "high (1080 seconds)"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "MATLAB simulation environment",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "indoor industrial environments",
+      "indoor navigation"
+    ]
+  }
+}

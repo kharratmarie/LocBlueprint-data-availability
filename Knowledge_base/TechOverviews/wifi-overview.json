@@ -1,0 +1,28 @@
+{
+  "type": "overview",
+  "title": "Wi-Fi (802.11mc RTT / 802.11az / CSI) for Indoor Localization – typical values 2024–2026",
+  "source": "synthesized from IEEE 802.11, Google/Apple papers, commercial deployments",
+  "content": "Wi-Fi FTM/RTT (802.11mc/az) and CSI-based methods use existing or lightly upgraded APs. Accuracy 0.5–3 m typical, best ~0.5–1.5 m. Leverages deployed infrastructure. No extra hardware for smartphones. Power higher than BLE. Coverage per AP large but accuracy degrades with distance/walls. Good for large buildings with existing Wi-Fi.",
+  "key_facts": {
+    "typical_accuracy": "0.5–3 m",
+    "best_reported_accuracy": "0.5–1.5 m (CSI / 802.11az)",
+    "operating_frequency": "2.4 GHz & 5 GHz (Wi-Fi 6/6E/7 also 6 GHz)",
+    "bandwidth": "20–160 MHz",
+    "typical_interference_sensitivity": "high (very crowded bands)",
+    "multipath_resistance": "medium (CSI helps, RTT suffers)",
+    "line_of_sight_requirement": "preferred but not strict",
+    "cost_per_tag_usd": "0–15 (mostly existing devices)",
+    "cost_per_anchor_usd": "50–150 or reuse existing APs",
+    "battery_impact": "medium to high",
+    "coverage_per_ap_m2": "100–400",
+    "deployment_density_needs": "1 AP / 50–150 m² for sub-2 m",
+    "update_rate_hz_typical": "0.1–5",
+    "latency_ms_typical": "100–600",
+    "robustness_to_obstacles": "medium-low",
+    "smartphone_compatibility": "very good (Android + iOS)",
+    "typical_hardware_components": "Wi-Fi chipset (Qualcomm, Intel), existing AP; tags = ESP32 or phone",
+    "security_aspects": "good (WPA3)",
+    "hybrid_potential": "high – fuses with IMU, BLE, magnetic",
+    "best_use_case": "large buildings, campuses, airports, malls"
+  }
+}

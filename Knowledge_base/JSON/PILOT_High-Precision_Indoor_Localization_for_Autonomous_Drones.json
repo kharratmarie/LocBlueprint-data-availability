@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "paper_title": "PILOT: High-Precision Indoor Localization for Autonomous Drones",
+    "authors": [
+      "Alireza Famili",
+      "Angelos Stavrou",
+      "Haining Wang",
+      "Jung-Min Park"
+    ],
+    "year": 2023,
+    "venue": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY",
+    "domain": "Indoor Localization",
+    "application": "Autonomous drone navigation (shipping, photography, reconnaissance, emergency response, surveillance)"
+  },
+  "scenario": {
+    "environment": "Indoor (office space/hallway)",
+    "use_case": "Autonomous drone flight in GPS-denied environments",
+    "scale": "5 m × 5 m × 3 m",
+    "mobility": "high (up to 2-5 mph)",
+    "node_density": "4 anchors / 25 m²",
+    "materials": [
+      "walls",
+      "ceiling"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "IEEE 802.15.4 (XBee S1)"
+    ],
+    "sensors": [
+      "ultrasonic transceivers (HC-SR04)",
+      "digital thermometer (for sound velocity compensation)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed infrastructure (beacons installed on walls)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Wall-mounted at varying heights to ensure LOS and coverage",
+      "height_meters": 3.0,
+      "density": "4 anchors / 25 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "On-board the drone (four-leaf clover transmitter setup + one upward-facing transceiver)"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Ground control station (laptop)",
+      "coverage_area_m2": 25
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not specified",
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "ceiling"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized (Ground Control Station running MATLAB)",
+    "coordination": "centralized",
+    "scalability": "Capability for drone swarms mentioned via frequency hopping codes",
+    "recalibration": "Dynamic sound velocity estimation using reference speaker or temperature",
+    "environment_model": "3D Euclidean space"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOA",
+      "Doppler shift"
+    ],
+    "estimation": [
+      "trilateration",
+      "Kalman filter",
+      "cross-correlation"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "FHSS (25–55 KHz)",
+      "BPSK modulation",
+      "IEEE 802.15.4"
+    ],
+    "network": [
+      "Star topology"
+    ],
+    "application": [
+      "Drone navigation control"
+    ]
+  },
+  "performance": {
+    "accuracy": "< 1.2 cm (3D localization error)",
+    "latency": "100 Hz update rate",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not specified",
+    "cost": "Low-cost (off-the-shelf components)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "required"
+  },
+  "limitations": {
+    "limitation_name": "Geometric Dilution of Precision (GDOP)",
+    "intensity": "high (impacts Z-axis accuracy specifically)"
+  },
+  "validation_context": {
+    "evaluation_type": "simulations and real-world experiments",
+    "environment": "5m x 5m x 3m hallway",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (robust against multipath and noise)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "package delivery",
+      "aerial photography",
+      "disaster recovery",
+      "nuclear power plant reconnaissance",
+      "firefighting assistance",
+      "security surveillance"
+    ]
+  }
+}

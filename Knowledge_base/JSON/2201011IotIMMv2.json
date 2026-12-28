@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "paper_title": "Extended Kalman/UFIR Filters for UWB-based Indoor Robot Localization under Time-Varying Colored Measurement Noise",
+    "authors": [
+      "Yuan Xu",
+      "Yuriy S. Shmaliy",
+      "Shuhui Bi",
+      "Xiyuan Chen",
+      "Tao Shen",
+      "Yuan Zhuang"
+    ],
+    "year": 2021,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor Localization",
+    "application": "Indoor mobile robot localization"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "robot navigation and remote monitoring",
+    "scale": "6m x 12m area",
+    "mobility": "mobile",
+    "node_density": "4 anchors per 72 m²",
+    "materials": [
+      "concrete"
+    ],
+    "interferences": [
+      "colored measurement noise",
+      "non-line-of-sight"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "UWB transceivers"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "medium",
+    "hardware_used": [
+      {
+        "device_name": "UWB localization system",
+        "role": "reference nodes and blind node",
+        "manufacturer": "Decawave",
+        "model": "DW1000",
+        "quantity": 5
+      },
+      {
+        "device_name": "mobile robot",
+        "role": "platform",
+        "manufacturer": "RoboMaster",
+        "model": "not specified",
+        "quantity": 1
+      },
+      {
+        "device_name": "PC",
+        "role": "data processing",
+        "manufacturer": "Lenovo",
+        "model": "Savior Y9000K",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "corners of the rectangular area",
+      "height_meters": "not mentioned",
+      "density": "1 anchor / 18 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "mounted on a robot platform"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "concrete column"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not mentioned",
+    "scalability": "supports arbitrary number of reference nodes",
+    "recalibration": "not mentioned",
+    "environment_model": "discrete-time state-space"
+  },
+  "localization_method": {
+    "measurement": [
+      "range"
+    ],
+    "estimation": [
+      "Extended Kalman Filter",
+      "Extended Unbiased Finite Impulse Response Filter",
+      "IMM method"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "cEKF/EFIR",
+        "purpose": "localization under colored measurement noise",
+        "how_used": "uses measurement differences and hybrid EKF/EFIR structure"
+      },
+      {
+        "filter_name": "aEKF/EFIR",
+        "purpose": "adaptive localization",
+        "how_used": "employs a filter bank with interactive multi model (IMM) method for time-varying noise"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB"
+    ],
+    "mac_layer": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.063 m - 0.064 m (Mean RMSE)",
+    "latency": "6.18 ms (average running time per index)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not specified",
+    "cost": "low-cost",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "tested in both barrier-free and barrier environments"
+  },
+  "limitations": {
+    "limitation_name": "computational complexity",
+    "intensity": "moderate (running time is higher than basic filters but within sampling limits)"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental testing",
+    "environment": "indoor mobile robot localization scene",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (adapts to time-varying noise)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "industrial automation",
+      "remote monitoring",
+      "domestic robotics",
+      "GPS-denied environments"
+    ]
+  }
+}

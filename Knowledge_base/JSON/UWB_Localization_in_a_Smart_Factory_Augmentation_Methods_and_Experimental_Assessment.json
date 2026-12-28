@@ -1,0 +1,186 @@
+{
+  "metadata": {
+    "paper_title": "UWB Localization in a Smart Factory: Augmentation Methods and Experimental Assessment",
+    "authors": [
+      "Luca Barbieri",
+      "Mattia Brambilla",
+      "Andrea Trabattoni",
+      "Stefano Mervic",
+      "Monica Nicoli"
+    ],
+    "year": 2021,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Industrial Internet-of-Things (IIoT)",
+    "application": "Precise localization of material, equipment, or operators in manufacturing processes"
+  },
+  "scenario": {
+    "environment": "Smart factory and laboratory",
+    "use_case": "Material and equipment tracking in a manufacturing plant",
+    "scale": "16 x 14 m (industrial area); 18 x 11 m (laboratory)",
+    "mobility": "Static and dynamic (moving tags)",
+    "node_density": "not specified",
+    "materials": [
+      "metallic obstacles",
+      "robots",
+      "machinery",
+      "cabinets",
+      "walls"
+    ],
+    "interferences": [
+      "dense multipath",
+      "non-line-of-sight (NLOS) propagation",
+      "shadowing",
+      "scattering",
+      "diffraction"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultrawideband (UWB)"
+    ],
+    "sensors": [
+      "accelerometer",
+      "gyroscope",
+      "magnetometer",
+      "barometer",
+      "thermometer",
+      "motion detector"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed infrastructure of anchors/access points",
+    "hardware_used": [
+      {
+        "device_name": "Decawave TREK1000",
+        "role": "Evaluation Kit (Anchors and Tags)",
+        "manufacturer": "Decawave",
+        "model": "TREK1000 (DW1000 module)",
+        "quantity": 4
+      },
+      {
+        "device_name": "Sewio RTLS TDoA kit",
+        "role": "Anchors and Tags",
+        "manufacturer": "Sewio",
+        "model": "RTLS TDoA kit",
+        "quantity": 9
+      },
+      {
+        "device_name": "Ubisense Dimension 4",
+        "role": "Sensors (Anchors) and Tags",
+        "manufacturer": "Ubisense",
+        "model": "Dimension 4",
+        "quantity": 14
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed known positions",
+      "height_meters": 3.73,
+      "density": "≈1 anchor / 56 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "mounted on tripods (lab) or cardboard boxes (factory)"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "industrial machines",
+        "metallic cabinets",
+        "walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized Bayesian filtering",
+    "coordination": "Wireless synchronization (Decawave/Sewio) or timing cables (Ubisense)",
+    "scalability": "Proposed filter is described as computationally efficient and scalable for increasing number of APs/tags",
+    "recalibration": "Calibration of stochastic models (NLOS distribution) based on environment statistics",
+    "environment_model": "LOS/NLOS coverage maps built from floor plan using ray-tracing"
+  },
+  "localization_method": {
+    "measurement": [
+      "ToA",
+      "TDoA",
+      "AoA (Azimuth)",
+      "AoA (Elevation)"
+    ],
+    "estimation": [
+      "Bayesian tracking",
+      "Particle Filter (PF)",
+      "Jump Markov System (JMS)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Particle Filter",
+        "purpose": "NLOS mitigation and joint tracking of motion dynamics and visibility conditions",
+        "how_used": "Used to evaluate the a posteriori pdf of a joint position-sight state using 1000 particles"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "IEEE 802.15.4-2011 UWB"
+    ],
+    "mac_layer": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "RTLS Studio Platform",
+      "SmartSpace platform"
+    ]
+  },
+  "performance": {
+    "accuracy": "52 cm (95th percentile location error with proposed TDoA+AoA PF)",
+    "latency": "Update rates: 3.57 Hz (Decawave), 1.48 Hz (Sewio), 7.44 Hz (Ubisense)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "commercial off-the-shelf",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Handles both LOS and NLOS via Markovian switching model"
+  },
+  "limitations": {
+    "limitation_name": "NLOS excess delay stationarity approximation",
+    "intensity": "Moderate (assumes statistics are spatially invariant)"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental industrial and laboratory tests",
+    "environment": "Real factory (Pirelli Tyre) and University Lab (IoTLab)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "low for wireless sync (Decawave/Sewio); high for cable sync (Ubisense)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Filter is resilient to dynamic conditions and sight state misclassifications",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industry 4.0",
+      "Smart Factories",
+      "Intelligent Warehouse Management",
+      "Autonomous Industrial Systems"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "paper_title": "Adaptive Indoor Localization System for Large-Scale Area",
+    "authors": [
+      "Teerapat Vongsuteera",
+      "Kultida Rojviboonchai"
+    ],
+    "year": 2021,
+    "venue": "IEEE Access",
+    "domain": "Indoor Localization",
+    "application": "Large-scale exhibition and convention centers"
+  },
+  "scenario": {
+    "environment": "Indoor and outdoor (multi-floor buildings and campus walkways)",
+    "use_case": "Large-scale campus exhibition (Chula Expo 2017)",
+    "scale": "Large-scale (37 multi-floor buildings, covering 486,000 m²)",
+    "mobility": "Pedestrian",
+    "node_density": "not specified",
+    "materials": [
+      "Steel elements (mentioned as factor for geomagnetism)",
+      "Building walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing Wi-Fi infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Pre-installed Wi-Fi access points",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": false,
+      "placement": "Handheld smartphone"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not applicable"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "Closed offices",
+        "Building walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Server-side",
+    "coordination": "Centralized",
+    "scalability": "High (multi-building, multi-floor support)",
+    "recalibration": "Automatic (daily missing-BSSID detection and database update)",
+    "environment_model": "Fingerprint database (Radio Map)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "BSSID"
+    ],
+    "estimation": [
+      "Fingerprinting",
+      "Top-N BSSID matching",
+      "Area classification",
+      "Building identification"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "Up to 100% floor accuracy; 0.12 - 0.63 meters average error distance",
+    "latency": "227 seconds for 203,308 queries",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 203308,
+    "cost": "Low (utilizes existing smartphone and Wi-Fi infrastructure)",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not mentioned"
+  },
+  "limitations": {
+    "limitation_name": "Changing environment (Missing BSSIDs)",
+    "intensity": "Moderate to High (36% of BSSIDs can disappear during event)"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world deployment and simulation",
+    "environment": "37 multi-floor buildings across a university campus",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Zero (uses existing infrastructure)",
+    "installation_effort": "Medium (requires initial fingerprint site survey)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (adaptive database updates)",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Large-scale exhibitions",
+      "Convention centers",
+      "Smart campuses",
+      "Public infrastructure"
+    ]
+  }
+}

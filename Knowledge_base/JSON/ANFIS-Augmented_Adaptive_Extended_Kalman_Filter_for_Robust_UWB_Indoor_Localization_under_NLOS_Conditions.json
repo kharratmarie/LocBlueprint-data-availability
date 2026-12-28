@@ -1,0 +1,176 @@
+{
+  "metadata": {
+    "paper_title": "ANFIS-Augmented Adaptive Extended Kalman Filter for Robust UWB Indoor Localization under NLOS Conditions",
+    "authors": [
+      "M. Fadhil Nur Hidayat",
+      "Azkario Rizky Pratama",
+      "Agus Bejo"
+    ],
+    "year": 2025,
+    "venue": "2025 5th International Conference of Science and Information Technology in Smart Administration (ICSINTESA)",
+    "domain": "Indoor Localization",
+    "application": "Autonomous navigation, asset tracking, and human positioning"
+  },
+  "scenario": {
+    "environment": "Residential, industrial, and office areas",
+    "use_case": "Tracking and localization in dynamic multipath conditions",
+    "scale": "21.96 x 11.85 m (Industrial), 15.37 x 11.50 m (Office)",
+    "mobility": "Dynamic (varying tag motion speed)",
+    "node_density": "not mentioned",
+    "materials": [
+      "brick",
+      "concrete walls",
+      "metal",
+      "wooden furniture",
+      "glass"
+    ],
+    "interferences": [
+      "Non-Line-of-Sight (NLOS)",
+      "Multipath propagation",
+      "Signal reflections",
+      "Thermal noise"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-Wideband (UWB)",
+      "IEEE 802.15.4"
+    ],
+    "sensors": [],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed infrastructure (anchors)",
+    "hardware_used": [
+      {
+        "device_name": "UWB transceiver",
+        "role": "Tag/Anchor",
+        "manufacturer": "Decawave",
+        "model": "DW1000",
+        "quantity": "not specified"
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed positions (detailed in original dataset descriptor [22])",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": "not mentioned",
+      "placement": "not mentioned"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "concrete walls",
+        "metal machinery",
+        "brick walls",
+        "wooden furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (simulated in MATLAB/Python)",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "ANFIS-based ranging error correction model"
+  },
+  "localization_method": {
+    "measurement": [
+      "Time-of-Flight",
+      "Asymmetric Double-Sided Two-Way Ranging (ADS-TWR)",
+      "RSS Difference",
+      "Signal-to-Noise Ratio (SNR)"
+    ],
+    "estimation": [
+      "Extended Kalman Filter (EKF)",
+      "Adaptive Neuro-Fuzzy Inference System (ANFIS)",
+      "Constant Velocity Model",
+      "Tiered Range Correction"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "ANFIS",
+        "purpose": "Ranging error estimation and mitigation",
+        "how_used": "Maps nonlinear relationships among signal parameters (RSS difference, SNR, range) to estimate bias."
+      },
+      {
+        "filter_name": "Modified Extended Kalman Filter",
+        "purpose": "Adaptive position tracking",
+        "how_used": "Dynamically adjusts process covariance based on tag velocity and measurement covariance based on ANFIS estimates."
+      },
+      {
+        "filter_name": "Normalized Innovation Squared (NIS) Gating",
+        "purpose": "Outlier rejection",
+        "how_used": "Detects extreme measurements and applies soft gating by increasing measurement variance."
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "IEEE 802.15.4 UWB",
+      "Channel 5 (6.489 GHz)",
+      "499 MHz BW"
+    ],
+    "mac_layer": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE of 0.32 m (severe NLOS), 0.16 m (Residential)",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "Handles both LOS and severe NLOS"
+  },
+  "limitations": {
+    "limitation_name": "NLOS bias magnitude",
+    "intensity": "0.5 m to 1 m or more"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation using experimental public dataset",
+    "environment": "Four diverse indoor environments (Residential, Industrial, Office)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (Adaptive to LOS/NLOS propagation conditions)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Autonomous navigation",
+      "Industrial asset tracking",
+      "Human positioning in smart administration",
+      "Multipath-prone indoor environments"
+    ]
+  }
+}

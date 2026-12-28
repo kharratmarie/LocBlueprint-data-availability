@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "paper_title": "Kalman Filter-Based Data Fusion of Wi-Fi RTT and PDR for Indoor Localization",
+    "authors": [
+      "Xu Liu",
+      "Baoding Zhou",
+      "Panpan Huang",
+      "Weixing Xue",
+      "Qingquan Li",
+      "Jiasong Zhu",
+      "Li Qiu"
+    ],
+    "year": 2021,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Indoor Localization",
+    "application": "Pedestrian tracking and Indoor Localization-Based Services (LBS)"
+  },
+  "scenario": {
+    "environment": "Indoor (Office building, basketball stadium, school canteen)",
+    "use_case": "Smartphone-based pedestrian localization",
+    "scale": "Up to 32 m x 21 m",
+    "mobility": "Pedestrian walking",
+    "node_density": "6 base stations / 672 m²",
+    "materials": []
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi RTT",
+      "Wi-Fi FTM",
+      "IEEE 802.11-2016"
+    ],
+    "sensors": [
+      "Accelerometer",
+      "Gyroscope",
+      "Magnetometer"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Requires Wi-Fi RTT enabled Access Points (APs)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Placed outside the test areas",
+      "height_meters": "not specified",
+      "density": "6 anchors / 672 m² (≈ 1 anchor / 112 m²)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Pedestrian",
+      "wearable": false,
+      "placement": "Handheld smartphone"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "huge cylinder",
+        "multipath interference"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "On-device (smartphone)",
+    "coordination": "Decentralized (smartphone-to-anchor interaction)",
+    "scalability": "Evaluated with 3 to 6 base stations",
+    "recalibration": "Real-time smoothing and calibration of PDR starting position",
+    "environment_model": "Geometric trilateration"
+  },
+  "localization_method": {
+    "measurement": [
+      "Wi-Fi RTT distance measurements",
+      "Step detection",
+      "Step length estimation",
+      "Heading estimation"
+    ],
+    "estimation": [
+      "Extended Kalman Filter (EKF)",
+      "Adaptive Filter",
+      "Federated Filter (FF)",
+      "Fixed-interval smoothing",
+      "Pedestrian Dead Reckoning (PDR)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11-2016",
+      "FTM protocol"
+    ],
+    "network": [
+      "Wi-Fi"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.719 m to 1.513 m average error",
+    "latency": "not specified",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 6,
+    "cost": "not specified",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Severely affected by visibility and multipath effects"
+  },
+  "limitations": {
+    "limitation_name": "Multipath interference and NLOS obstacles",
+    "intensity": "High"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental validation",
+    "environment": "Real-world indoor environments",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Adaptive filtering handles RTT outliers",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor Localization",
+      "LBS",
+      "Pedestrian Tracking",
+      "Smartphone Sensing"
+    ]
+  }
+}

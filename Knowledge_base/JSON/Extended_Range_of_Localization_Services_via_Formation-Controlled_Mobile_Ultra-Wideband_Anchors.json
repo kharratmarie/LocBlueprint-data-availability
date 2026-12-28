@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "paper_title": "Extended Range of Localization Services via Formation-Controlled Mobile Ultra-Wideband Anchors",
+    "authors": [
+      "Jinxin Liu",
+      "Guoqiang Hu"
+    ],
+    "year": 2026,
+    "venue": "IEEE TRANSACTIONS ON AUTOMATION SCIENCE AND ENGINEERING",
+    "domain": "Mobile Robot Localization",
+    "application": "Dynamic tracking of humans or assets in infrastructure-less environments like warehouses, factories, shipyards, and large-scale events."
+  },
+  "scenario": {
+    "environment": "Indoor and Outdoor",
+    "use_case": "On-demand tracking using a mobile robotic swarm as a localization infrastructure.",
+    "scale": "Extended range coverage for vast industrial or temporary environments.",
+    "mobility": "High (both target and anchors are mobile).",
+    "node_density": "not mentioned",
+    "materials": []
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-Wideband (UWB)",
+      "WiFi"
+    ],
+    "sensors": [
+      "Rotating UWB tag",
+      "Fixed UWB tag",
+      "Nonholonomic wheeled robot encoders (implied)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Infrastructure-less (ad-hoc deployment)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Angle-based formation control (regular polygon centered on the leader anchor).",
+      "height_meters": "not specified",
+      "density": "not mentioned",
+      "fixed": false
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": true,
+      "placement": "Mounted on a helmet for human targets or on the target asset; also mounted on mobile robots."
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not applicable"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "Mobile obstacles",
+        "Buildings",
+        "Canyons",
+        "Walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Distributed (each anchor can calculate target position locally).",
+    "coordination": "Leader-follower formation control.",
+    "scalability": "Limited by hardware (10-20 nodes); hierarchical clustering suggested for expansion.",
+    "recalibration": "Real-time auto-calibration using a rotating UWB tag on the leader anchor.",
+    "environment_model": "2D relative localization (with 3D height discrepancy analysis)."
+  },
+  "localization_method": {
+    "measurement": [
+      "Ranging (distance)",
+      "Inter-anchor distance"
+    ],
+    "estimation": [
+      "Least-squares solution",
+      "Moore-Penrose pseudoinverse",
+      "Recursive estimation"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11 (WiFi)",
+      "UWB"
+    ],
+    "network": [
+      "Fully connected mesh via standard WiFi"
+    ],
+    "application": [
+      "Robot Operating System (ROS) Noetic"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.1981 m (average experimental error)",
+    "latency": "50-100 Hz (hardware update frequency)",
+    "energy_profile": "not specified",
+    "scalability_nodes": 20,
+    "cost": "not specified",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "UWB hardware node limit and uniform height assumption",
+    "intensity": "Limits scaling to 10-20 nodes and requires anchor tags to be mounted at the same height."
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation and real-world experiments (indoor/outdoor)",
+    "environment": "Laboratory and structured outdoor area",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Medium (requires autonomous mobile robot platforms)",
+    "installation_effort": "Low (no fixed infrastructure needed)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (mobile anchors adapt formation to target movement and obstacles)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart warehouses",
+      "Flexible factories",
+      "Shipyards",
+      "Convention centers",
+      "Temporary large-scale events"
+    ]
+  }
+}

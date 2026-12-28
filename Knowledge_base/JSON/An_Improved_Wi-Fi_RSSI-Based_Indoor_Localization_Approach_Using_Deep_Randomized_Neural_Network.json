@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "paper_title": "An Improved Wi-Fi RSSI-Based Indoor Localization Approach Using Deep Randomized Neural Network",
+    "authors": [
+      "Valmik Tilwari",
+      "Sangheon Pack",
+      "MWP Maduranga",
+      "H.K.I.S. Lakmal"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Vehicular Technology",
+    "domain": "Indoor Localization",
+    "application": "Stationary object localization, healthcare systems"
+  },
+  "scenario": {
+    "environment": "complex indoor environment with working stations, walls, and partition separations",
+    "use_case": "stationary object localization in dynamic environments",
+    "scale": "10 m x 10 m",
+    "mobility": "stationary",
+    "node_density": "4 nodes / 100 m²",
+    "materials": [
+      "walls",
+      "partition separations",
+      "working stations",
+      "furniture"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi",
+      "IEEE 802.11"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing Wi-Fi infrastructure with dedicated ESP8266 nodes"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed known locations",
+      "height_meters": "not specified",
+      "density": "3 anchors / 100 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "stationary",
+      "wearable": "not mentioned",
+      "placement": "ground level"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": 100
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "partitions",
+        "workstations"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "cloud-based",
+    "coordination": "centralized",
+    "scalability": "not mentioned",
+    "recalibration": "adaptive filtering using IAUKF",
+    "environment_model": "fingerprint-based dataset"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Deep Randomized Neural Network",
+      "Improved Adaptive Unscented Kalman Filter"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11 (2.4GHz)"
+    ],
+    "network": [
+      "IPv4",
+      "TCP",
+      "UDP",
+      "ADSL 2+"
+    ],
+    "application": [
+      "MQTT",
+      "HTTP",
+      "WebSocket"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.79 m (95% error), 1.31 m (67% error)",
+    "latency": "1.2 seconds",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "cost-effective",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "NLOS"
+  },
+  "limitations": {
+    "limitation_name": "RSSI sensitivity to noise and fluctuations",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "real experiment testbed",
+    "environment": "indoor office room",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor positioning",
+      "Healthcare systems",
+      "Smart buildings"
+    ]
+  }
+}

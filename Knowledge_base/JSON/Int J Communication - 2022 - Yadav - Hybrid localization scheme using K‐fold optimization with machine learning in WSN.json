@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "Hybrid localization scheme using K-fold optimization with machine learning in WSN",
+    "authors": [
+      "Preeti Yadav",
+      "Subhash Chandra Sharma",
+      "Vinay Rishiwal"
+    ],
+    "year": 2022,
+    "venue": "International Journal of Communication Systems",
+    "domain": "Wireless Sensor Networks",
+    "application": "Node identifying and tracking for monitoring regions"
+  },
+  "scenario": {
+    "environment": "2D squared area",
+    "use_case": "Node localization and optimal path selection for data transmission",
+    "scale": "large-scale",
+    "mobility": "not specified",
+    "node_density": "not mentioned",
+    "materials": []
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "RF",
+      "ZigBee"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Ad-hoc sensor network with anchor nodes"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "arbitrary or manual installation",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "not mentioned",
+      "wearable": "not mentioned",
+      "placement": "not mentioned"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "base station / sink node",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "natural barriers",
+        "man-made barriers"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "distributed",
+    "coordination": "supervised learning and K-fold path concept",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "2D geometric model (coordinates)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "RTT",
+      "TOA",
+      "TDOA"
+    ],
+    "estimation": [
+      "Supervised Machine Learning",
+      "K-fold Optimization",
+      "Triangulation"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "ZigBee"
+    ],
+    "network": [
+      "Multi-hop",
+      "Ad hoc"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "reduced distance error compared to existing methods",
+    "latency": "Path 1 RTT: 1.0785s; Path 2 RTT: 0.1765s",
+    "energy_profile": "improved energy efficiency using threshold decision making",
+    "scalability_nodes": "not mentioned",
+    "cost": "not specified",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "not mentioned"
+  },
+  "limitations": {
+    "limitation_name": "RSSI signal attenuation due to shadowing",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "Matlab platform",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Healthcare",
+      "Surveillance",
+      "Astronomy",
+      "Military",
+      "Agriculture"
+    ]
+  }
+}

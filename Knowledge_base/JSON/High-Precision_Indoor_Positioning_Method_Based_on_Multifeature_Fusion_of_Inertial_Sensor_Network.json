@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "paper_title": "Indoor Method Based on High-Precision Positioning Multifeature Fusion of Inertial Sensor Network",
+    "authors": [
+      "Ning Yu",
+      "Xiaofeng Ma",
+      "Xuanhe Chen",
+      "Renjian Feng",
+      "Yinfeng Wu"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Localization",
+    "application": "Pedestrian indoor positioning, emergency rescue, heat map analysis"
+  },
+  "scenario": {
+    "environment": "Indoor (University building, shopping malls)",
+    "use_case": "Emergency rescue, pedestrian navigation, personnel safety",
+    "scale": "Large scale (1270 m route)",
+    "mobility": "Pedestrian (walking, running, climbing/descending stairs, variable speed)",
+    "node_density": "not mentioned",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "not applicable"
+    ],
+    "sensors": [
+      "Inertial Measurement Unit (IMU)",
+      "Accelerometer",
+      "Gyroscope"
+    ],
+    "anchors_required": false,
+    "infrastructure_level": "None (infrastructure-free)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": false,
+      "placement_strategy": "not applicable",
+      "height_meters": "not applicable",
+      "density": "not applicable",
+      "fixed": "not applicable"
+    },
+    "tags": {
+      "mobility": "high",
+      "wearable": true,
+      "placement": "Foot (instep), ipsilateral shank, waist"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not applicable"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "Stairs",
+        "Corners"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Distributed signal processing",
+    "coordination": "Synchronized data collection across body-area nodes",
+    "scalability": "not mentioned",
+    "recalibration": "Periodic historical error removal using natural landmarks",
+    "environment_model": "Electronic map with characteristic landmarks"
+  },
+  "localization_method": {
+    "measurement": [
+      "Acceleration",
+      "Angular rate"
+    ],
+    "estimation": [
+      "Pedestrian Dead Reckoning (PDR)",
+      "Strapdown Inertial Navigation System (SINS)",
+      "Extended Kalman Filter (EKF)",
+      "Zero-Velocity Update (ZUPT)",
+      "Ball hinge model fusion",
+      "Newton iterative method",
+      "Weighted fusion"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "3.3 m average positioning error, 0.26% relative error",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 3,
+    "cost": "Low cost (MEMS-level sensors)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "not applicable"
+  },
+  "limitations": {
+    "limitation_name": "Yaw angle drift",
+    "intensity": "Medium (addressed by multi-node fusion)"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experiments",
+    "environment": "University building corridors and stairs",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not applicable",
+    "installation_effort": "low (wearable only)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Emergency rescue",
+      "Indoor pedestrian navigation",
+      "Personnel tracking in GPS-denied environments"
+    ]
+  }
+}

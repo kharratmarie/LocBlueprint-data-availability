@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "paper_title": "ULoc: Low-Power, Scalable and cm-Accurate UWB-Tag Localization and Tracking for Indoor Applications",
+    "authors": [
+      "Minghui Zhao",
+      "Tyler Chang",
+      "Aditya Arun",
+      "Roshan Ayyalasomayajula",
+      "Chi Zhang",
+      "Dinesh Bharadia"
+    ],
+    "year": 2021,
+    "venue": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT)",
+    "domain": "Wireless Sensor Networks",
+    "application": "Asset and personnel tracking in hospitals, logistics, and construction industries; indoor navigation."
+  },
+  "scenario": {
+    "environment": "Indoor (office and warehouse settings)",
+    "use_case": "3D tracking of handheld or robot-mounted tags",
+    "scale": "Up to 20 ft x 20 ft x 13 ft",
+    "mobility": "Static and mobile (human motion up to 2 m/s)",
+    "node_density": "Tested with up to 4 co-located tags; simulated for 100 tags",
+    "materials": [
+      "monitors",
+      "desks",
+      "chairs",
+      "metal reflectors",
+      "cabinets",
+      "LCD displays"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-Wideband (UWB)"
+    ],
+    "sensors": [
+      "Decawave DW1000 transceiver"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated (custom multi-antenna anchor boards)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "L-shaped antenna array at fixed locations",
+      "height_meters": "not specified",
+      "density": "4 anchors / 37 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": true,
+      "placement": "Handheld or attached to objects (e.g., VR controller)"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Raspberry Pi attached to each anchor",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "furniture",
+        "human hands",
+        "metal reflectors",
+        "screens"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Infrastructure-driven (edge processing on Raspberry Pi and central server)",
+    "coordination": "Centralized infrastructure",
+    "scalability": "High (scales linearly with tags, independent of anchor count due to broadcast protocol)",
+    "recalibration": "One-time wireless phase calibration (setup-time temperature stabilization)",
+    "environment_model": "3D coordinate system"
+  },
+  "localization_method": {
+    "measurement": [
+      "3D-AoA (Azimuth and Polar)",
+      "Channel Impulse Response (CIR)",
+      "First Path Index (FPI)"
+    ],
+    "estimation": [
+      "2D FFT",
+      "Triangulation",
+      "Non-Gaussian temporal tracking"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4 (UWB)",
+      "TDMA"
+    ],
+    "network": [
+      "Wi-Fi"
+    ],
+    "application": [
+      "Blink protocol (Single packet transmission)"
+    ]
+  },
+  "performance": {
+    "accuracy": "3.6 cm (stationary median), 10 cm (mobile median)",
+    "latency": "1 ms per tag location",
+    "energy_profile": "31 µJ per location estimate (tag side)",
+    "scalability_nodes": 100,
+    "cost": "not specified",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Robust to NLoS and multipath through FPI detection and temporal tracking"
+  },
+  "limitations": {
+    "limitation_name": "Ground reflections",
+    "intensity": "Increases error significantly at heights below 1.3 meters"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Three real-world indoor environments (Office, Open Space, Warehouse)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Medium (uses 8 UWB transceivers per anchor)",
+    "installation_effort": "Medium (requires precise placement and calibration)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (robust to dynamic multipath)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial IoT",
+      "Smart Hospitals",
+      "Warehouse Logistics",
+      "Construction Asset Tracking",
+      "Indoor Navigation"
+    ]
+  }
+}

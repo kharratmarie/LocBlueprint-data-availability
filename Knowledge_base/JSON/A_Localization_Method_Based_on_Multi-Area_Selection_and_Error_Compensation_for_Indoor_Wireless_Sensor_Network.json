@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "paper_title": "A Localization Method Based on Multi-Area Selection and Error Compensation for Indoor Wireless Sensor Network",
+    "authors": [
+      "Yingzhou Wang",
+      "Shuguang Xu",
+      "Shun Cheng",
+      "Xiuyu Zhang",
+      "Miaolei Zhou"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Industrial Electronics",
+    "domain": "Wireless Sensor Networks (WSN)",
+    "application": "smart city infrastructure, mobile device localization, industrial manufacturing"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "high-precision indoor localization in large monitoring areas",
+    "scale": "5 m × 5 m",
+    "mobility": "not mentioned",
+    "node_density": "81 precorrection points / 25 m²",
+    "materials": []
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "DW1000",
+      "ultrawideband (UWB) localization equipment"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "high"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "four corners of the scene",
+      "height_meters": "not specified",
+      "density": "4 anchors / 25 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "not mentioned",
+      "wearable": "not mentioned",
+      "placement": "grid intersections"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": []
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not mentioned",
+    "scalability": "area division strategy (converting large areas into multiple independent areas)",
+    "recalibration": "offline training using precorrection points",
+    "environment_model": "multi-area independent distribution model"
+  },
+  "localization_method": {
+    "measurement": [
+      "ranging",
+      "UWB distance measurement"
+    ],
+    "estimation": [
+      "LightGBM",
+      "Deep Neural Networks (DNN)",
+      "African Vulture Optimization Algorithm (AVOA)",
+      "Least Squares (LS)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4a (implied by DW1000)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.034 m (RMSE)",
+    "latency": "0.132 s",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "no 3-D localization",
+    "intensity": "medium"
+  },
+  "validation_context": {
+    "evaluation_type": "practical experiments",
+    "environment": "5 m × 5 m indoor grid",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "high",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "robust to height variations (centimeter level accuracy maintained)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart city infrastructure",
+      "Industrial manufacturing",
+      "Mobile device localization",
+      "Indoor IoT positioning"
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "metadata": {
+    "paper_title": "Design a novel algorithm for enhancing UWB positioning accuracy in GPS denied environments",
+    "authors": [
+      "Yuansheng Huang",
+      "Bo Cao",
+      "Ao Wang"
+    ],
+    "year": 2024,
+    "venue": "Scientific Reports",
+    "domain": "Indoor Localization",
+    "application": "Mobile device and robot indoor positioning"
+  },
+  "scenario": {
+    "environment": "Indoor office",
+    "use_case": "Autonomous navigation for mobile devices",
+    "scale": "8 m x 8 m",
+    "mobility": "Static and dynamic",
+    "node_density": "4 anchors / 64 m²",
+    "materials": [
+      "concrete",
+      "metallic structures"
+    ],
+    "interferences": [
+      "multipath fading",
+      "signal attenuation",
+      "shadowing",
+      "non-Gaussian noise",
+      "measurement outliers",
+      "unknown process noise"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-wide band (UWB)"
+    ],
+    "sensors": [
+      "UWB sensor"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated",
+    "hardware_used": [
+      {
+        "device_name": "UWB P440 module",
+        "role": "Anchor Node (AN)",
+        "manufacturer": "not specified",
+        "model": "P440",
+        "quantity": 4
+      },
+      {
+        "device_name": "UWB P440 module",
+        "role": "Target Node (TN)",
+        "manufacturer": "not specified",
+        "model": "P440",
+        "quantity": 1
+      },
+      {
+        "device_name": "Mobile robot",
+        "role": "Target Node Carrier",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      },
+      {
+        "device_name": "Laser rangefinder",
+        "role": "Ground truth measurement",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      },
+      {
+        "device_name": "Computer",
+        "role": "Data processing and iteration",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Tripod-mounted in office corners",
+      "height_meters": 1.318,
+      "density": "1 anchor / 16 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "Attached to mobile device/robot"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 64
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "not mentioned"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (via serial port to computer)",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "not mentioned"
+  },
+  "localization_method": {
+    "measurement": [
+      "Two-Way Time of Flight (TW-TOF)",
+      "Ranging"
+    ],
+    "estimation": [
+      "Least Squares (LS)",
+      "Taylor Series Algorithm"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "MCCUKF",
+        "purpose": "Ranging distance smoothing",
+        "how_used": "Integrates Maximum Correntropy Criterion (MCC) with Unscented Kalman Filter (UKF) to handle outliers and unknown process noise."
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "Average RMSE 0.069 m",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "LOS condition required/used"
+  },
+  "limitations": {
+    "limitation_name": "Process and measurement noise uncertainty",
+    "intensity": "High"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Indoor office site (8 m x 8 m)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "Low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Autonomous navigation",
+      "Indoor positioning",
+      "Internet of Things",
+      "Mobile robotics",
+      "GPS-denied environments"
+    ]
+  }
+}

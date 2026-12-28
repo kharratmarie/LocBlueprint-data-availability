@@ -1,0 +1,153 @@
+{
+  "metadata": {
+    "paper_title": "Fusion of IMU and Probabilistic Model for Indoor Localization Based on Bayesian Framework",
+    "authors": [
+      "Xinzhao Zhou",
+      "Li Chen",
+      "Yunfei Chen",
+      "Huarui Yin",
+      "Xiaohui Chen",
+      "Weidong Wang"
+    ],
+    "year": 2025,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor Localization",
+    "application": "Mobile robots and asset tracking"
+  },
+  "scenario": {
+    "environment": "Indoor laboratory with complex NLOS conditions",
+    "use_case": "Navigation information and position estimation for unmanned systems",
+    "scale": "12.5 m × 12.5 m",
+    "mobility": "Mobile robot (autonomous car)",
+    "node_density": "4 anchors / 156.25 m²",
+    "materials": [
+      "tables",
+      "chairs",
+      "cabinets",
+      "walls",
+      "glass",
+      "experimental instruments"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB",
+      "Ultrawideband"
+    ],
+    "sensors": [
+      "IMU",
+      "three-axis gyroscope",
+      "three-axis accelerometer",
+      "three-axis compass"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated (UWB anchors required)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed outside rectangular test areas",
+      "height_meters": 1.6,
+      "density": "4 anchors / 156.25 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Center of mobile robot at 0.15 m height"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "tables",
+        "chairs",
+        "cabinets",
+        "walls",
+        "glass",
+        "experimental instruments"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (data uploaded to host computer)",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "IMU noise parameters obtained via Allan variance before each experiment",
+    "environment_model": "Gaussian Mixture Model (GMM) probabilistic model"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOF",
+      "AOA",
+      "CIR",
+      "PDOA",
+      "three-axis angular velocity",
+      "three-axis acceleration"
+    ],
+    "estimation": [
+      "Particle Filter (PF-SI)",
+      "Error State Kalman Filter (ESKF-SI)",
+      "Maximum Likelihood Estimation (MLE)",
+      "Bayesian filter"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4 UWB",
+      "DS-TWR"
+    ],
+    "network": [
+      "Wireless serial port module"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE < 0.25 m",
+    "latency": "7.9 ms to 12.8 ms",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 4,
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Designed for complex NLOS scenarios"
+  },
+  "limitations": {
+    "limitation_name": "Computational complexity and reliance on labeled training data",
+    "intensity": "not specified"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Real indoor laboratory",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (verified via layout change scenarios S2–S6)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "mobile robots",
+      "asset tracking",
+      "unmanned systems",
+      "Internet of Things (IoT)"
+    ]
+  }
+}

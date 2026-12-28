@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "paper_title": "Kalman Filter-Based High-Accuracy Indoor Positioning With NLoS Error Mitigation and Multi-Motion Model Switching",
+    "authors": [
+      "Haohui Lv",
+      "Mingjie Liu",
+      "Ping Liu",
+      "Kyunghi Chang",
+      "Minglu Li",
+      "Changhao Piao"
+    ],
+    "year": 2025,
+    "venue": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY",
+    "domain": "Indoor Positioning Systems (IPS)",
+    "application": "Vehicular indoor positioning and autonomous driving"
+  },
+  "scenario": {
+    "environment": "Complex indoor environment with NLoS conditions",
+    "use_case": "High-accuracy vehicle positioning in Internet of Vehicles (IoV) applications",
+    "scale": "Laboratory scale (70 m × 35 m in simulation)",
+    "mobility": "Mobile",
+    "node_density": "not mentioned",
+    "materials": [
+      "not mentioned"
+    ],
+    "interferences": [
+      "Non-Line-of-Sight (NLoS) errors",
+      "Multipath propagation",
+      "Gaussian white noise",
+      "Colored noise"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "UWB",
+      "Accelerometer"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Static UWB base station network",
+    "hardware_used": [
+      {
+        "device_name": "HR-RTLS1 module",
+        "role": "Base station and tag",
+        "manufacturer": "not specified",
+        "model": "DWM1000 based",
+        "quantity": 5
+      },
+      {
+        "device_name": "Main control chip",
+        "role": "Processor",
+        "manufacturer": "STMicroelectronics",
+        "model": "STM32F103",
+        "quantity": 5
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Perimeter placement at a fixed height",
+      "height_meters": 2,
+      "density": "4 anchors / 50 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": false,
+      "placement": "Attached to experimental vehicle"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not applicable"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "obstructions inducing NLoS",
+        "walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized via serial communication",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "2D Cartesian framework"
+  },
+  "localization_method": {
+    "measurement": [
+      "SDS-TWR",
+      "TOF"
+    ],
+    "estimation": [
+      "Adaptive Kalman Filter with Improved Gain Adjustment",
+      "Strong Tracking Cubature Kalman Filter",
+      "State Transfer Matrix Self-Adaptation",
+      "Interacting Multiple Model"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "AKF-IGA",
+        "purpose": "NLoS error mitigation",
+        "how_used": "Dynamically adjusts measurement variance to optimize gain under NLoS conditions"
+      },
+      {
+        "filter_name": "STCKF-STMSA",
+        "purpose": "Adaptive vehicular motion modeling",
+        "how_used": "Enables seamless transitions across CV, CA, and CT motion models using self-adaptive state transfer matrices"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB nanosecond non-sinusoidal narrow pulse"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "Average x-axis error: 0.14m - 0.16m, Average y-axis error: 0.08m - 0.11m",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "not applicable"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Specifically designed to mitigate Non-Line-of-Sight conditions"
+  },
+  "limitations": {
+    "limitation_name": "NLoS signal propagation",
+    "intensity": "Significantly compromises ranging accuracy without mitigation"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation and real-world experiments",
+    "environment": "Laboratory indoor environment",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (Adaptive to varying NLoS conditions)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Autonomous driving",
+      "Automatic parking systems",
+      "Internet of Vehicles (IoV)",
+      "Location-aware sensor networks"
+    ]
+  }
+}

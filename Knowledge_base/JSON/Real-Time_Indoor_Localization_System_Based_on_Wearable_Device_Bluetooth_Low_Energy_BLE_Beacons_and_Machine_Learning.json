@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "paper_title": "Real-Time Indoor Localization System Based on Wearable Device, Bluetooth Low Energy (BLE) Beacons, and Machine Learning",
+    "authors": [
+      "Baejah",
+      "Nur Ahmadi",
+      "Rahmat Mulyawan",
+      "Trio Adiono"
+    ],
+    "year": 2024,
+    "venue": "IEEE Access",
+    "domain": "Indoor Localization",
+    "application": "Real-time monitoring of elderly and dementia patients"
+  },
+  "scenario": {
+    "environment": "Campus building (10 rooms)",
+    "use_case": "Healthcare/Elderly care",
+    "scale": "Building level (10 rooms)",
+    "mobility": "Human participants (15 students)",
+    "node_density": "1 anchor per room",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Low (Battery-powered ceiling-mounted beacons)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Strategically positioned at ceiling points (one per room)",
+      "height_meters": "no data",
+      "density": "1 anchor / room",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": true,
+      "placement": "Worn by participants"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "physical obstructions",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (ESP32 for data cleaning/transmission and Raspberry Pi 4 for ML inference)",
+    "coordination": "MQTT protocol communication between wearable and Raspberry Pi",
+    "scalability": "BLE provides a scalable alternative to RFID/UWB",
+    "recalibration": "not mentioned",
+    "environment_model": "Machine learning classification (Room-level fingerprinting)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "XGBoost",
+      "LightGBM",
+      "Random Forest",
+      "K-Nearest Neighbor (KNN)",
+      "Support Vector Machine (SVM)",
+      "Multilayer Perceptron (MLP)"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE"
+    ],
+    "network": [
+      "MQTT"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.91 (average accuracy, precision, recall, and F1-score for XGBoost)",
+    "latency": "1,346.27 ms (end-to-end execution time)",
+    "energy_profile": "Energy efficient (low power consumption technology)",
+    "scalability_nodes": 10,
+    "cost": "Low cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "Class imbalance and similarity in RSSI patterns in contiguous spaces",
+    "intensity": "Moderate (specifically affecting classes D, E, and I)"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental/Real-world data collection",
+    "environment": "Campus building rooms",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low (BLE beacons)",
+    "installation_effort": "Low (Ceiling mounted)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Handled through machine learning algorithms",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Healthcare",
+      "Elderly Care",
+      "Smart Homes"
+    ]
+  }
+}

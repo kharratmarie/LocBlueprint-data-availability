@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "paper_title": "An Improved Integrated Indoor Positioning Algorithm Based on PDR and Wi-Fi Under Map Constraints",
+    "authors": [
+      "Yiruo Lin",
+      "Kegen Yu"
+    ],
+    "year": 2024,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Indoor Positioning",
+    "application": "Smartphone-based indoor positioning"
+  },
+  "scenario": {
+    "environment": "Office building",
+    "use_case": "Pedestrian navigation",
+    "scale": "128.4 m x 55.5 m",
+    "mobility": "Pedestrian walking",
+    "node_density": "1 reference point every 2.4 m x 1.2 m",
+    "materials": [
+      "building walls",
+      "roofs"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "Accelerometer",
+      "Magnetometer",
+      "Gyroscope",
+      "Wi-Fi sensor"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing (pre-installed Wi-Fi routers)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "pre-existing",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "pedestrian",
+      "wearable": false,
+      "placement": "hand-held"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "walls",
+        "corners"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "smartphone-based",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "corner-based heading correction",
+    "environment_model": "2D map with wall lines and corners"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "angular velocity",
+      "acceleration",
+      "magnetic strength"
+    ],
+    "estimation": [
+      "Pedestrian Dead Reckoning (PDR)",
+      "Weighted K-Nearest Neighbor (WKNN)",
+      "Particle Filter (PF)",
+      "Backpropagation (BP) neural network",
+      "Kalman Filter (KF)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE: 1.12 m (Site 1), 1.23 m (Site 2)",
+    "latency": "Corner detection delay: 0.01–0.59 s",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "low cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "Wi-Fi signal fluctuations and MEMS heading drift",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "Office building floors",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "high (manual fingerprinting survey)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor pedestrian navigation",
+      "Location-based services in office buildings",
+      "Smartphone-based tracking"
+    ]
+  }
+}

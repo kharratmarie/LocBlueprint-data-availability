@@ -1,0 +1,198 @@
+{
+  "metadata": {
+    "paper_title": "Kalman-Filter-Based Integration of IMU and UWB for High-Accuracy Indoor Positioning and Navigation",
+    "authors": [
+      "Daquan Feng",
+      "Chunqi Wang",
+      "Chunlong He",
+      "Yuan Zhuang",
+      "Xiang-Gen Xia"
+    ],
+    "year": 2020,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor Localization and Navigation",
+    "application": "Smart manufacturing, smart home, indoor mobile robots"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "Positioning and navigation for indoor mobile robots",
+    "scale": "Laboratory scale (approx. 10m x 10m area)",
+    "mobility": "mobile",
+    "node_density": "3 to 5 anchors per 100 m² (simulated)",
+    "materials": [
+      "opaque objects"
+    ],
+    "interferences": [
+      "multipath effect",
+      "clock drift",
+      "non-line-of-sight (NLOS) conditions",
+      "magnetic interference"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "Inertial Measurement Unit (IMU)",
+      "3-axis accelerometer",
+      "3-axis gyroscope"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated",
+    "hardware_used": [
+      {
+        "device_name": "Main control chip",
+        "role": "Processing",
+        "manufacturer": "STMicroelectronics",
+        "model": "STM32F103T8U6",
+        "quantity": 1
+      },
+      {
+        "device_name": "UWB Module",
+        "role": "Communication/Ranging",
+        "manufacturer": "Decawave",
+        "model": "DWM1000",
+        "quantity": 3
+      },
+      {
+        "device_name": "UWB Module",
+        "role": "Communication/Ranging",
+        "manufacturer": "YCHIOT",
+        "model": "MAX2000",
+        "quantity": 1
+      },
+      {
+        "device_name": "Accelerometer",
+        "role": "Sensing",
+        "manufacturer": "STMicroelectronics",
+        "model": "LIS3DH",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Geometric distributions (Triangle, Square, X models discussed with DOP)",
+      "height_meters": "not mentioned",
+      "density": "3–5 anchors / 100 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Mounted on carrier/mobile robot"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not specified",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "opaque objects"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Edge (real-time computation on general embedded devices)",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "Linear equation fitting for distance calibration",
+    "environment_model": "2D Cartesian coordinate system (East-North-Down)"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOF",
+      "Distance",
+      "Angle"
+    ],
+    "estimation": [
+      "Extended Kalman Filter (EKF)",
+      "Unscented Kalman Filter (UKF)",
+      "Least Squares (LS)",
+      "Weighted Least Squares (WLS)",
+      "Direct Positioning Algorithm (DPA)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Extended Kalman Filter (EKF)",
+        "purpose": "Fusion of IMU state and UWB distance measurements",
+        "how_used": "Integrates IMU-based motion state with UWB-based trilateration distance observations"
+      },
+      {
+        "filter_name": "Unscented Kalman Filter (UKF)",
+        "purpose": "Fusion with single anchor support",
+        "how_used": "Used for single base station positioning using distance and angle measurements to avoid Jacobian calculation"
+      },
+      {
+        "filter_name": "Approximate Uniform Acceleration Motion (AUAM)",
+        "purpose": "Reducing positioning data jitter",
+        "how_used": "Combines position/velocity from UWB with acceleration from IMU"
+      },
+      {
+        "filter_name": "Approximate Uniform Motion (AUM)",
+        "purpose": "Reducing positioning data jitter",
+        "how_used": "Integrates position and differential velocity information"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB (nanosecond pulses)"
+    ],
+    "mac_layer": [
+      "Enhanced Asymmetric Double-Sided Two-Way Ranging (EADS-TWR)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE x-axis 5.50–7.79 cm, y-axis 5.03–6.32 cm",
+    "latency": "Real-time updates; UWB at 50Hz, IMU at 100Hz",
+    "energy_profile": "low-cost (implied for IoT)",
+    "scalability_nodes": "not mentioned",
+    "cost": "low-cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Only suitable for line-of-sight (LOS) conditions"
+  },
+  "limitations": {
+    "limitation_name": "NLOS sensitivity",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation and Experimental Verification",
+    "environment": "Laboratory with ground grid",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "reduced (option for single base station deployment)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart manufacturing",
+      "Smart home",
+      "Mobile robotics",
+      "Location-aware sensor networks"
+    ]
+  }
+}

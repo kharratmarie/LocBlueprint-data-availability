@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "paper_title": "RSSI Based Localization and Tracking in a Spatial Network System using Wireless Sensor Networks",
+    "authors": [
+      "Amutha Balakrishnan",
+      "Kadiyala Ramana",
+      "Karthick Nanmaran",
+      "Manikandan Ramachandran",
+      "Vidhyacharan Bhaskar",
+      "Suresh Kallam"
+    ],
+    "year": 2022,
+    "venue": "Wireless Personal Communications",
+    "domain": "Wireless Sensor Networks (WSN)",
+    "application": "Blind human localization and tracking"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "tracking a dynamically moving object in a networked transportation system",
+    "scale": "30 meters",
+    "mobility": "dynamic",
+    "node_density": "2-3 reference nodes per test area",
+    "materials": [
+      "walls",
+      "intermittent floors"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "ZigBee",
+      "IEEE 802.15.4"
+    ],
+    "sensors": [
+      "RSSI",
+      "LQI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "strategic locations with Line of Sight (LOS)",
+      "height_meters": "not specified",
+      "density": "≈ 2 anchors / 30 meters",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": true,
+      "placement": "belt to be worn by the user"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "walls",
+        "intermittent floors"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "distributed",
+    "coordination": "star topology",
+    "scalability": "O(n)",
+    "recalibration": "site-specific calibration/lookup table",
+    "environment_model": "log-distance path loss model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "RTT",
+      "PRR"
+    ],
+    "estimation": [
+      "Extended Kalman Filter",
+      "trilateration",
+      "lookup table",
+      "linear intersection"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4"
+    ],
+    "network": [
+      "star topology",
+      "geographic routing"
+    ],
+    "application": [
+      "location-aware protocols"
+    ]
+  },
+  "performance": {
+    "accuracy": "1.08 m (1-10m range), 1.65 m (1-20m range), 2.4 m (1-30m range)",
+    "latency": "2–10 ms",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not specified",
+    "cost": "low-cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "supported (both LOS and NLOS analyzed)"
+  },
+  "limitations": {
+    "limitation_name": "environmental interference",
+    "intensity": "significant"
+  },
+  "validation_context": {
+    "evaluation_type": "empirical measurements",
+    "environment": "Tech Park building and residential house",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "low",
+    "node_failure_tolerance": false,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Blind person navigation",
+      "Indoor pedestrian tracking",
+      "Networked transportation systems"
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "paper_title": "CSI-Fingerprinting Indoor Localization via Attention-Augmented Residual Convolutional Neural Network",
+    "authors": [
+      "Bowen Zhang",
+      "Houssem Sifaou",
+      "Geoffrey Ye Li"
+    ],
+    "year": 2023,
+    "venue": "IEEE Transactions on Wireless Communications",
+    "domain": "Indoor Localization",
+    "application": "Navigation, smart robots, Internet of Things"
+  },
+  "scenario": {
+    "environment": "Indoor (Boardroom and Laboratory)",
+    "use_case": "Tracking moving targets with multi-sensor fusion",
+    "scale": "Experimental (4 grids of 1.25 m x 1.25 m)",
+    "mobility": "mobile",
+    "node_density": "one base station for multiple terminals",
+    "materials": [],
+    "interferences": [
+      "environmental noise",
+      "multipath fading",
+      "Non-Line-of-Sight (NLOS) conditions"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "MIMO-OFDM",
+      "5G Massive MIMO"
+    ],
+    "sensors": [
+      "CSI",
+      "IMU",
+      "Accelerometer",
+      "Gyroscope",
+      "Magnetometer"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated (Massive MIMO Base Station)",
+    "hardware_used": [
+      {
+        "device_name": "5G Massive MIMO testbed",
+        "role": "Base Station (Anchor)",
+        "manufacturer": "National Instruments",
+        "model": "not specified",
+        "quantity": 1
+      },
+      {
+        "device_name": "Mobile Terminal",
+        "role": "Tag",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "not specified",
+      "height_meters": "no data",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls (NLOS scenarios)",
+        "indoor furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (Centralized at BS for positioning, Distributed at MT for tracking)",
+    "coordination": "Base station provides initial position; mobile terminal refines trajectory",
+    "scalability": "Universal tracking system designed to be environment-independent",
+    "recalibration": "Offline fingerprinting data collection",
+    "environment_model": "CSI Fingerprint Database"
+  },
+  "localization_method": {
+    "measurement": [
+      "Channel State Information (CSI)",
+      "IMU sensory data (step length, orientation)"
+    ],
+    "estimation": [
+      "Attention-Augmented Residual CNN (AAResCNN)",
+      "Deep Trajectory Prior (Denoising FCN)",
+      "Plug-and-Play (PnP) framework",
+      "Alternating Direction Method of Multipliers (ADMM)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Gaussian Denoiser",
+        "purpose": "Trajectory refinement",
+        "how_used": "FCN-based denoiser trained on trajectory priors to remove positioning noise"
+      },
+      {
+        "filter_name": "Kalman Filter",
+        "purpose": "Baseline comparison",
+        "how_used": "Used as a traditional tracking performance benchmark"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "MIMO-OFDM"
+    ],
+    "mac_layer": [],
+    "network": [],
+    "application": []
+  },
+  "performance": {
+    "accuracy": "0.057 to 0.543 (MSE in m² depending on testbed topology)",
+    "latency": "3.76 to 7.82 ms (inference time)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Works in both LOS and NLOS"
+  },
+  "limitations": {
+    "limitation_name": "Data collection effort",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental with public datasets (KU Leuven Boardroom/Lab)",
+    "environment": "Indoor",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "high (manual fingerprinting)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (tracking system is environment-agnostic)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart buildings",
+      "Industrial IoT",
+      "Indoor navigation"
+    ]
+  }
+}

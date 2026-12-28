@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "paper_title": "Efficient three‑dimensional indoor dark light visible light positioning with received signal strength technique",
+    "authors": [
+      "Sally S. Saleh",
+      "Hassan Nadir Kheirallah",
+      "Moustafa H. Aly"
+    ],
+    "year": 2024,
+    "venue": "Optical and Quantum Electronics",
+    "domain": "Visible Light Communication (VLC)",
+    "application": "Indoor Positioning System (IPS)"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "positioning in dark or low-light environments where visible illumination is not required",
+    "scale": "5 m x 5 m x 3 m room",
+    "mobility": "not specified",
+    "node_density": "4 anchors / 25 m²",
+    "materials": [
+      "Reflective walls (coefficient 0.8)"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Dark Light Visible Light Communication (DL-VLC)",
+      "Visible Light Communication (VLC)"
+    ],
+    "sensors": [
+      "Photodiode (PD)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "High (Specific ceiling LED layout)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Midpoint of each quadrant on the ceiling",
+      "height_meters": 3,
+      "density": "4 anchors / 25 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "not specified",
+      "wearable": "not mentioned",
+      "placement": "not mentioned"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "not mentioned"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not specified",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "Lambertian radiation model"
+  },
+  "localization_method": {
+    "measurement": [
+      "Received Signal Strength (RSS)"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Best Match Condition",
+      "Grid search algorithm"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Pulse-Position Modulation (PPM)",
+      "Visible Light Communication (VLC)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "3.2 cm to 6.47 cm",
+    "latency": "small timeframe",
+    "energy_profile": "Energy-efficient (0.014% duty cycle, 1.4 mW transmitted power)",
+    "scalability_nodes": 4,
+    "cost": "low cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Line-of-Sight (LoS)"
+  },
+  "limitations": {
+    "limitation_name": "Proximity to transmitter",
+    "intensity": "Accuracy decreases significantly when the receiver height exceeds 2.4 m due to sharp incidence angles"
+  },
+  "validation_context": {
+    "evaluation_type": "numerical simulation",
+    "environment": "5 m x 5 m x 3 m room model in MATLAB",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "easy installation procedure",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Airport passenger assistance",
+      "Supermarket consumer guidance",
+      "Indoor parking facilities",
+      "Hospital and healthcare settings"
+    ]
+  }
+}

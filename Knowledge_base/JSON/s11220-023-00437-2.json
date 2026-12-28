@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "paper_title": "Enhancement of an RSSI‑Based Min–Max Localization Method with Forbidden Zone Consideration for Indoor Corridor Environments",
+    "authors": [
+      "Apidet Booranawong",
+      "Peeradon Thammachote",
+      "Vasin Chaoboworn",
+      "Hiroshi Saito"
+    ],
+    "year": 2023,
+    "venue": "Sensing and Imaging",
+    "domain": "Wireless Sensor Networks (WSNs)",
+    "application": "Indoor target tracking and localization"
+  },
+  "scenario": {
+    "environment": "indoor corridor",
+    "use_case": "Target tracking in building corridors with forbidden (dangerous or empty) zones",
+    "scale": "22.0 m × 9.3 m",
+    "mobility": "static and mobile",
+    "node_density": "4 anchors / 204.6 m²",
+    "materials": [
+      "concrete walls",
+      "concrete pillars",
+      "ceilings",
+      "mirrors",
+      "tables",
+      "furniture"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "ZigBee",
+      "2.4 GHz IEEE 802.15.4"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "four corners of the test field",
+      "height_meters": 1.0,
+      "density": "4 anchors / 204.6 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "static and mobile",
+      "wearable": "not mentioned",
+      "placement": "Fixed on tripods at 1 m height (stationary) or moving along corridors (mobile)"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "connected to the computer via serial port",
+      "coverage_area_m2": 204.6
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "concrete walls",
+        "concrete pillars",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "master-slave (computer informs target to request beacon from reference nodes)",
+    "scalability": "not mentioned",
+    "recalibration": "offline phase to determine path-loss exponent and reference RSSI",
+    "environment_model": "log-distance path-loss model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "min-max",
+      "bounding-box",
+      "nearest zone determination",
+      "estimated position adjustment"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4",
+      "CSMA/CA"
+    ],
+    "network": [
+      "ZigBee"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.885 m average error",
+    "latency": "not mentioned",
+    "energy_profile": "low-power",
+    "scalability_nodes": 8,
+    "cost": "low hardware cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "both LoS and NLoS"
+  },
+  "limitations": {
+    "limitation_name": "RSSI fluctuation",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "real-world indoor building",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "healthcare centers",
+      "hospitals",
+      "construction sites",
+      "tunnels",
+      "warehouses",
+      "shopping malls",
+      "smart homes",
+      "robotics"
+    ]
+  }
+}

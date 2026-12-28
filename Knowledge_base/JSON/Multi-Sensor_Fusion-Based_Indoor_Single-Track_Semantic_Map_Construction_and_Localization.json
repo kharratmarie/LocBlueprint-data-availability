@@ -1,0 +1,140 @@
+{
+  "metadata": {
+    "paper_title": "Multi-Sensor Fusion-Based Indoor Single-Track Semantic Map Construction and Localization",
+    "authors": [
+      "Wennan Chai",
+      "Chao Li",
+      "Qingdang Li"
+    ],
+    "year": 2023,
+    "venue": "IEEE SENSORS JOURNAL",
+    "domain": "Indoor localization and mapping",
+    "application": "Indoor location-based services (navigation, rescue, parking)"
+  },
+  "scenario": {
+    "environment": "office building and shopping mall",
+    "use_case": "indoor navigation, personnel rescue, scene description",
+    "scale": "trajectories of ~140 meters",
+    "mobility": "pedestrian walking",
+    "node_density": "sparse (single-track)",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "monocular camera",
+      "accelerometer",
+      "gyroscope",
+      "IMU"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "existing Wi-Fi infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "existing infrastructure (Wi-Fi access points)",
+      "height_meters": "not specified",
+      "density": "not specified",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "handheld smartphone"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "chairs",
+        "people",
+        "dynamic objects"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "local (smartphone-based and experimental desktop processing)",
+    "coordination": "centralized",
+    "scalability": "crowdsourcing-based mapping mentioned as future work",
+    "recalibration": "sliding window-based Wi-Fi fusion and PDR velocity constraints for scale correction",
+    "environment_model": "lightweight single-track semantic map (waypoints, semantic landmarks, Wi-Fi landmarks)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS",
+      "Visual feature tracking",
+      "IMU measurements",
+      "PDR velocity"
+    ],
+    "estimation": [
+      "PDR-aided VI-SLAM",
+      "YOLO V4 object detection",
+      "R-DBSCAN clustering",
+      "Weighted Euclidean distance",
+      "Sequence distance",
+      "Nonlinear state estimation"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Wi-Fi"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "ROS"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.42 m (office) to 0.56 m (mall)",
+    "latency": "not specified",
+    "energy_profile": "not specified",
+    "scalability_nodes": "not specified",
+    "cost": "low-cost",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "Wi-Fi signal instability and scale drift in VI-SLAM",
+    "intensity": "mitigated by sliding window fusion and PDR aiding"
+  },
+  "validation_context": {
+    "evaluation_type": "real-world experiments",
+    "environment": "office building and shopping mall",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low (existing infrastructure)",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "robust to illumination changes and dynamic objects",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor Navigation",
+      "Rescue Operations",
+      "Intelligent Parking",
+      "Location-Based Services"
+    ]
+  }
+}

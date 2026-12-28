@@ -1,0 +1,128 @@
+{
+  "metadata": {
+    "paper_title": "Reducing Search Area in Indoor Localization Applications",
+    "authors": [
+      "Hossein Ghaffarian"
+    ],
+    "year": 2021,
+    "venue": "Wireless Personal Communications",
+    "domain": "Indoor Localization",
+    "application": "safety, security, and energy-saving applications"
+  },
+  "scenario": {
+    "environment": "indoor multi-floor university building",
+    "use_case": "localization on mobile devices with limited battery and memory",
+    "scale": "large buildings (3-4 floors)",
+    "mobility": "not specified",
+    "node_density": "not specified",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "WiFi",
+      "WLAN"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "existing infrastructure (WLAN APs)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "existing network layout",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "handheld mobile devices"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not applicable",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": true,
+      "obstacles": [
+        "not mentioned"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "local or centralized",
+    "coordination": "not specified",
+    "scalability": "high (addressed through fingerprint data reduction)",
+    "recalibration": "not mentioned",
+    "environment_model": "fingerprinting (radio map)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS"
+    ],
+    "estimation": [
+      "WKNN",
+      "Regression Tree",
+      "Classification Tree"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "average estimation error rises less than 20% when removing half of common APs",
+    "latency": "average run-time between 0.1s and 0.4s per record for horizontal reduction",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "horizontal reduction estimation error",
+    "intensity": "average error rises exponentially (250%–300%) with reduced radius"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation with real-world datasets",
+    "environment": "university building (Tampere University of Technology datasets)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Safety",
+      "Security",
+      "Energy-saving",
+      "Indoor navigation"
+    ]
+  }
+}

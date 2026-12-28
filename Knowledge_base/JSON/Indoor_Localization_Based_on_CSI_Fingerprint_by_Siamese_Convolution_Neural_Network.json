@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "paper_title": "Indoor Localization Based on CSI Fingerprint by Siamese Convolution Neural Network",
+    "authors": [
+      "Qiao Li",
+      "Xuewen Liao",
+      "Minmin Liu",
+      "Shahrokh Valaee"
+    ],
+    "year": 2021,
+    "venue": "IEEE Transactions on Vehicular Technology",
+    "domain": "Indoor Localization",
+    "application": "Location-based services (navigation, robotics, autonomous vehicles, internet of vehicles)"
+  },
+  "scenario": {
+    "environment": "underground parking space and shopping mall",
+    "use_case": "indoor target tracking",
+    "scale": "21 m x 6 m to 50 m x 35 m",
+    "mobility": "mobile target",
+    "node_density": "not mentioned",
+    "materials": []
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "5G cellular network"
+    ],
+    "sensors": [
+      "CSI (Channel State Information)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "5G Radio Access Network (RAN)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed positions at the coverage area",
+      "height_meters": "no data",
+      "density": "≈1 anchor / 31.5 m² to 1 anchor / 437.5 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "mobile cart"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": []
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "grid-based fingerprint database"
+  },
+  "localization_method": {
+    "measurement": [
+      "CSI amplitude"
+    ],
+    "estimation": [
+      "Siamese Convolutional Neural Network",
+      "similarity matching",
+      "feature extraction"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "5G air interface",
+      "OFDM"
+    ],
+    "network": [],
+    "application": []
+  },
+  "performance": {
+    "accuracy": "mean error 1.17 m, 84.7% error < 2 m",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "low labor cost for data collection",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not required"
+  },
+  "limitations": {
+    "limitation_name": "Channel fluctuation and noise",
+    "intensity": "not mentioned"
+  },
+  "validation_context": {
+    "evaluation_type": "field tests",
+    "environment": "underground parking space and shopping mall",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "low labor effort (only one CSI sample per location for database construction)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor positioning",
+      "5G cellular networks",
+      "IoT tracking",
+      "Navigation",
+      "Robotics",
+      "Internet of Vehicles"
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "metadata": {
+    "paper_title": "An improved multi-filter fusion indoor localization algorithm based on INS and UWB",
+    "authors": [
+      "Long Cheng",
+      "Chen Cui",
+      "Zhijian Zhao",
+      "Yuanyuan Shi"
+    ],
+    "year": 2024,
+    "venue": "Earth Science Informatics",
+    "domain": "Indoor Localization",
+    "application": "Indoor location-based services, intelligent vehicle positioning"
+  },
+  "scenario": {
+    "environment": "Indoor classroom",
+    "use_case": "Intelligent vehicle navigation",
+    "scale": "13 m x 10 m (experiment), 60 m x 60 m (simulation)",
+    "mobility": "Mobile",
+    "node_density": "not specified",
+    "materials": [
+      "not specified"
+    ],
+    "interferences": [
+      "Non-line-of-sight (NLOS) transmissions",
+      "Reflections",
+      "Diffraction",
+      "Multipath"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "Gyroscope",
+      "Accelerometer"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "High (fixed beacon nodes required)",
+    "hardware_used": [
+      {
+        "device_name": "UWB device",
+        "role": "Beacon Node and Target Node",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 6
+      },
+      {
+        "device_name": "Inertial Navigation System (INS) device",
+        "role": "Positioning calculation",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      },
+      {
+        "device_name": "Intelligent vehicle",
+        "role": "Target carrier",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Randomly placed",
+      "height_meters": 0.2,
+      "density": "≈ 1 anchor / 26 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": false,
+      "placement": "Mounted on intelligent vehicle"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "Students",
+        "Classroom furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid fusion (local and sensor-level)",
+    "coordination": "Centralized",
+    "scalability": "not mentioned",
+    "recalibration": "Periodic correction (every 0.2 s) of INS by UWB measurements",
+    "environment_model": "2D/3D Coordinate system"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOA (Time of Arrival)",
+      "Acceleration",
+      "Angular velocity"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Dead reckoning",
+      "Extended Kalman Filter (EKF)",
+      "Unbiased Finite Impulse Response (UFIR) filter",
+      "Multi-Kernel Maximum Correntropy Kalman Filter (MKMCKF)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Improved Fuzzy C-means clustering",
+        "purpose": "NLOS error mitigation",
+        "how_used": "Preprocesses UWB distance measurements to replace NLOS-interfered values with LOS cluster centers"
+      },
+      {
+        "filter_name": "Unbiased Finite Impulse Response (UFIR)",
+        "purpose": "Correction variable estimation",
+        "how_used": "Auxiliary filter used when EKF error detection threshold (0.25m) is exceeded"
+      },
+      {
+        "filter_name": "Multi-Kernel Maximum Correntropy Kalman Filter (MKMCKF)",
+        "purpose": "Fusion robustness",
+        "how_used": "Processes the unbiased estimation to obtain the final correction variable for INS"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB"
+    ],
+    "mac_layer": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.5550 m (RMSE at 90% CDF)",
+    "latency": "UWB: 5 Hz, INS: 50 Hz",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 0,
+    "cost": "not mentioned",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Designed to function in NLOS environments"
+  },
+  "limitations": {
+    "limitation_name": "Error accumulation",
+    "intensity": "Cumulative over time/distance in INS without UWB correction"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation and Experimental validation",
+    "environment": "Classroom and 60x60m simulated area",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (tolerates NLOS probability up to 0.7)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor autonomous vehicle navigation",
+      "Warehouse automation",
+      "Indoor logistics"
+    ]
+  }
+}

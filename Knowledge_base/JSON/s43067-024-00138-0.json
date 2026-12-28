@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "paper_title": "Improved‑RSSI‑based indoor localization by using pseudo‑linear solution with machine learning algorithms",
+    "authors": [
+      "M. W. P. Maduranga",
+      "Valmik Tilwari",
+      "Ruvan Abeysekera"
+    ],
+    "year": 2024,
+    "venue": "Journal of Electrical Systems and Information Technology",
+    "domain": "Indoor Localization",
+    "application": "Location-Based Services (LBS)"
+  },
+  "scenario": {
+    "environment": "Electronics engineering laboratory",
+    "use_case": "Locating people in shopping complexes, locating mobile robots on factory floors, attendance management in smart campuses",
+    "scale": "8.02 square meters",
+    "mobility": "Mobile",
+    "node_density": "34 known locations in 8.02 m²",
+    "materials": [
+      "walls",
+      "furniture"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi",
+      "IEEE 802.11 b/g/n"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Medium (requires fixed reference nodes and IoT cloud architecture)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed on the wall",
+      "height_meters": 0.61,
+      "density": "3-5 anchors / 8.02 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": false,
+      "placement": "Kept on marked places"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Remote storage server via CloudMQTT broker",
+      "coverage_area_m2": 8.02
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Cloud-based data collection with PC-based machine learning training",
+    "coordination": "MQTT (Pub-Sub model)",
+    "scalability": "Tested with increase from 3 to 5 anchor nodes",
+    "recalibration": "not mentioned",
+    "environment_model": "Pseudo-linear solution (PLS) and log-normal shadowing path-loss model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Linear Regression",
+      "Polynomial Regression",
+      "Support Vector Regression",
+      "Random Forest Regression",
+      "Decision Tree Regression",
+      "Pseudo-linear solution (Weighted Least Squares)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11 b/g/n"
+    ],
+    "network": [
+      "IPv4",
+      "TCP",
+      "UDP"
+    ],
+    "application": [
+      "MQTT",
+      "HTTP"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE values between 20 and 80 (unit not specified, likely cm or normalized)",
+    "latency": "not mentioned",
+    "energy_profile": "ESP-12E uses lithium polymer battery; ESP-01 uses 3.3V DC power via ADP7158 linear regulator",
+    "scalability_nodes": 5,
+    "cost": "Reuses existing Wi-Fi/WSN infrastructure",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Designed to mitigate Non-Line of Sight (NLOS) and multipath fading"
+  },
+  "limitations": {
+    "limitation_name": "RSSI fluctuation",
+    "intensity": "High (requires PLS linearization and ML filtering)"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental testbed",
+    "environment": "Electronics engineering laboratory",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low (ESP-01 based reference nodes)",
+    "installation_effort": "Low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Shopping complexes",
+      "Factory floors",
+      "Smart campuses",
+      "Indoor IoT positioning"
+    ]
+  }
+}

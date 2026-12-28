@@ -1,0 +1,23 @@
+{
+  "type": "anchor_profile",
+  "technology": "BLE",
+  "anchor_variant": "RSSI Basic Beacon",
+  "title": "BLE RSSI Basic Anchor / Beacon – Low Cost – 2025-2026",
+  "source": "Nordic, TI, commercial beacons",
+  "content": "Beacon BLE classique utilisant uniquement RSSI. Très économique mais précision limitée.",
+  "key_facts": {
+    "cost_per_anchor_usd": "8 - 18",
+    "coverage_per_anchor_m2": "30 - 80",
+    "recommended_density": "1 anchor every 40-70 m²",
+    "accuracy_contribution": "2 - 5 m",
+    "deployment_height_m": "1.5 - 3",
+    "power_supply": "USB or battery",
+    "power_consumption_w": "0.1 - 0.5",
+    "synchronization_needed": "no",
+    "max_tags_supported": "unlimited (broadcast)",
+    "typical_update_rate_hz": "0.5 - 2",
+    "installation_difficulty": "very low",
+    "best_for": "room-level tracking, low budget projects",
+    "limitations": "Poor accuracy in multipath environments"
+  }
+}

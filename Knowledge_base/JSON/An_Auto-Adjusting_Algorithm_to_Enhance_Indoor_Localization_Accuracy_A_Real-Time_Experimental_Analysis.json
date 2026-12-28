@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "paper_title": "An Auto-Adjusting Algorithm to Enhance Indoor Localization Accuracy: A Real-Time Experimental Analysis",
+    "authors": [
+      "Othman A. Alfahad",
+      "Mohammed Emam",
+      "Mohsen Bakouri",
+      "Husham Saied",
+      "Emad Malaekah",
+      "Ahmed Al Rashdi"
+    ],
+    "year": 2025,
+    "venue": "IEEE Access",
+    "domain": "Indoor Localization",
+    "application": "Tracking lost items and individuals (elderly, patients with Alzheimer’s, dementia, or autism)"
+  },
+  "scenario": {
+    "environment": "Indoor healthcare building (five rooms)",
+    "use_case": "Real-time patient and asset tracking",
+    "scale": "10 x 10 m grid",
+    "mobility": "Mobile wearable primary unit and fixed secondary nodes",
+    "node_density": "5 nodes / 100 m²",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)",
+      "Bluetooth 4.0"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Low (Raspberry Pi 4 and HC-05 BLE modules)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Pentagonal network configuration (vertices of a pentagon)",
+      "height_meters": "not specified",
+      "density": "5 anchors / 100 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "wearable",
+      "wearable": true,
+      "placement": "Wearable central unit (mini-Raspberry Pi)"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Integrated into the wearable primary unit",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "medium to dense obstacles",
+        "reflective surfaces"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Edge (on-device processing via Raspberry Pi 4)",
+    "coordination": "Primary-Secondary (Primary/Controller acts as central, BLE modules as peripherals)",
+    "scalability": "Scalable for larger indoor spaces",
+    "recalibration": "Auto-adjusting algorithm (dynamic calibration of coefficients based on RSSI classes)",
+    "environment_model": "Logarithmic distance path-loss model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Logarithmic path-loss model",
+      "Proximity Principle",
+      "Auto-adjusting coefficient algorithm",
+      "Least squares algorithm"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE (Bluetooth 4.0)"
+    ],
+    "network": [
+      "Serial Port Protocol (SPP)",
+      "Bluetooth Inquiry"
+    ],
+    "application": [
+      "Python 3",
+      "Selenium",
+      "Java JDK",
+      "Web-based application interface"
+    ]
+  },
+  "performance": {
+    "accuracy": "8% Mean Absolute Percentage Error (MAPE), 2.01 meters maximum localization error",
+    "latency": "Fast response time",
+    "energy_profile": "499 hours battery life with a 230 mAh coin cell battery",
+    "scalability_nodes": 5,
+    "cost": "Low-cost solution",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Sensitive to multipath interference and dense obstacles"
+  },
+  "limitations": {
+    "limitation_name": "RSSI signal variability",
+    "intensity": "medium"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-time experimental analysis",
+    "environment": "Healthcare building (100 m² area, 5 rooms)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low (affordable HC-05 modules)",
+    "installation_effort": "Low (no additional electronic circuits or infrastructure modifications required)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (dynamic recalibration for environmental factors)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Healthcare",
+      "Retail",
+      "Logistics",
+      "Smart buildings"
+    ]
+  }
+}

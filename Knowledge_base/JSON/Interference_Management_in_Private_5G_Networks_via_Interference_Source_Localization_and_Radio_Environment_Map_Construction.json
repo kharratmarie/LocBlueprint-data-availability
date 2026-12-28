@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "paper_title": "Interference Management in Private 5G Networks via Interference Source Localization and Radio Environment Map Construction",
+    "authors": [
+      "Kyung-Won Kim",
+      "Eun Sook Jin",
+      "Kyung-Yul Cheon",
+      "Hewon Cho",
+      "Hyeyeon Kwon",
+      "Seungkeun Park"
+    ],
+    "year": 2025,
+    "venue": "IEEE Access",
+    "domain": "Private 5G Networks",
+    "application": "Interference detection, source localization, and radio environment mapping"
+  },
+  "scenario": {
+    "environment": "Mixed indoor-outdoor campus/urban environment",
+    "use_case": "Regulatory compliance and interference coordination between neighboring private 5G networks",
+    "scale": "Urban/Campus area with three P5G deployment sites",
+    "mobility": "Mobile (vehicle-based drive-test and walking pace)",
+    "node_density": "Sparse and spatially irregular sampling",
+    "materials": [
+      "glass",
+      "thin structures",
+      "building walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "5G NR (4.7 GHz band)",
+      "LTE (for data transmission)"
+    ],
+    "sensors": [
+      "RF module",
+      "Digital module",
+      "GPS module",
+      "LTE modem"
+    ],
+    "anchors_required": false,
+    "infrastructure_level": "No dedicated infrastructure required for measurements"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Indoor base stations (locations initially unknown)",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "High (up to 50 km/h) and walking pace",
+      "wearable": false,
+      "placement": "Omnidirectional antenna mounted on a vehicle or carried by hand"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Data analysis server (remote)",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": true,
+      "obstacles": [
+        "Buildings",
+        "Walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (data analysis server)",
+    "coordination": "not mentioned",
+    "scalability": "Scalable to large urban deployments and dynamic environments",
+    "recalibration": "Dynamic calculation based on accumulating measurement data",
+    "environment_model": "Radio Environment Map (REM) using Log-distance path loss and Kriging interpolation"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSRP",
+      "PCI",
+      "PLMN ID",
+      "SSB Index"
+    ],
+    "estimation": [
+      "Gradient descent",
+      "Least squares fitting",
+      "Ordinary Kriging"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "5G NR",
+      "LTE"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "Custom measurement and analysis system"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE of 6.87 dB for REM construction; Source localization identified initial leakage point (glass wall)",
+    "latency": "Data collection every 5 seconds",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 421,
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Non-line-of-sight (signal leakage from indoor to outdoor)"
+  },
+  "limitations": {
+    "limitation_name": "Spatially irregular/sparse sampling",
+    "intensity": "High (inherent to drive-test campaigns)"
+  },
+  "validation_context": {
+    "evaluation_type": "Field measurements",
+    "environment": "Real-world P5G deployment area",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not applicable",
+    "installation_effort": "Low effort for mobile measurement system",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (measurement-based mapping)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Private 5G networks",
+      "Smart Factories",
+      "Spectrum Management",
+      "Industrial IoT"
+    ]
+  }
+}

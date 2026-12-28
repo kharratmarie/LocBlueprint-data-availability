@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "paper_title": "Secure and Reliable Indoor Localization Based on Multitask Collaborative Learning for Large-Scale Buildings",
+    "authors": [
+      "Chun Wang",
+      "Juan Luo",
+      "Xuan Liu",
+      "Xiangjian He"
+    ],
+    "year": 2022,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor localization",
+    "application": "Emergency rescue, public safety, smart shopping mall, shopping guide"
+  },
+  "scenario": {
+    "environment": "Large-scale smart building complex covering multiple multistory buildings",
+    "use_case": "Multibuilding and multifloor target localization",
+    "scale": "20,000 m² site covering three buildings (4 to 5 floors each)",
+    "mobility": "human and mobile intelligent targets",
+    "node_density": "11,250 fingerprint samples across 20,000 m²",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "Smartphone Wi-Fi receiver"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing Wi-Fi infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "not specified",
+      "height_meters": "not mentioned",
+      "density": "511 anchors / 20,000 m² (≈1 anchor / 39 m²)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "handheld smartphone"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "centralized server",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "offices",
+        "laboratories",
+        "classrooms",
+        "meeting rooms",
+        "restrooms",
+        "corridors"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not mentioned",
+    "scalability": "Designed for large-scale multibuilding/multifloor scenarios",
+    "recalibration": "not mentioned",
+    "environment_model": "RSS Fingerprint Database"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS"
+    ],
+    "estimation": [
+      "Multitask joint learning",
+      "p-t-SNE (parametric t-distributed stochastic neighbor embedding)",
+      "Multiscale feature fusion (building-aware attention and concatenate)",
+      "Multiclass classification (Softmax)",
+      "Multilayer Perceptron (MLP) regression"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "802.11"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "99.9% building accuracy, 99.4% floor accuracy, 1.8 m average positioning error",
+    "latency": "not specified",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 511,
+    "cost": "low deployment cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not mentioned"
+  },
+  "limitations": {
+    "limitation_name": "hazardous disaster impact",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "real-world experiments",
+    "environment": "20,000 m² site with three multifloor buildings",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Emergency rescue",
+      "Public safety",
+      "Smart shopping malls",
+      "Indoor navigation",
+      "Intelligent cyber-physical systems"
+    ]
+  }
+}

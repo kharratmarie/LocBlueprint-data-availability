@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "paper_title": "A Truly 3D Visible Light Positioning System Using Low Resolution High Speed Camera, LIDAR, and IMU Sensors",
+    "authors": [
+      "Krishnendu Bera",
+      "Rajendran Parthiban",
+      "Nemai Karmakar"
+    ],
+    "year": 2023,
+    "venue": "IEEE Access",
+    "domain": "Visible Light Positioning",
+    "application": "Indoor positioning for warehouses, shopping malls, hospitals, industrial autonomous robots, and IoT applications"
+  },
+  "scenario": {
+    "environment": "Laboratory indoor environments",
+    "use_case": "3-dimensional (3D) indoor positioning with unknown ceiling height and single LED transmitter",
+    "scale": "2.5 m × 1.5 m × 3 m and 2.5 m × 1 m × 2 m",
+    "mobility": "Static and walking mobility",
+    "node_density": "Single LED transmitter",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Visible Light Communication (VLC)"
+    ],
+    "sensors": [
+      "Low resolution high speed camera",
+      "LIDAR (Benewake TFmini-S)",
+      "Gravity sensor",
+      "Accelerometer",
+      "Gyroscope"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing LED lighting infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Ceiling mounted or tabletop stand",
+      "height_meters": 1.8,
+      "density": "≈1 anchor / 3.75 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": false,
+      "placement": "Handheld smartphone"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "User body",
+        "Indoor objects",
+        "Partial light blockage"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Offline (MATLAB)",
+    "coordination": "Loosely coupled sensor fusion",
+    "scalability": "Single LED based estimation",
+    "recalibration": "not mentioned",
+    "environment_model": "3D Cartesian and Spherical coordinate systems"
+  },
+  "localization_method": {
+    "measurement": [
+      "Angle of Arrival (AOA)",
+      "Time of Flight (TOF) via LIDAR"
+    ],
+    "estimation": [
+      "Centroid detection",
+      "Tilt compensation",
+      "Coordinate conversion (Spherical to Cartesian)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "On-Off-Keying (OOK)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "6.8 cm (average 3D error)",
+    "latency": "54 ms",
+    "energy_profile": "LIDAR power consumption: 120 mW at 1000 Hz",
+    "scalability_nodes": 1,
+    "cost": "Low-cost LIDAR sensor (< 50 US Dollars)",
+    "cost_value": 50
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Direct LOS preferred; coarse location possible via reflected lights"
+  },
+  "limitations": {
+    "limitation_name": "LIDAR accuracy dependency on tilt angle",
+    "intensity": "Height error increases with the tilt angle"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Indoor laboratory rooms",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low",
+    "installation_effort": "Low",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (robust against partial blockage and unknown ceiling height)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Warehouses",
+      "Shopping malls",
+      "Hospitals",
+      "Industrial autonomous robots",
+      "IoT"
+    ]
+  }
+}

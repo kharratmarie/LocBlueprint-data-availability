@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "paper_title": "ULOC: Learning to Localize in Complex Large-Scale Environments with Ultra-Wideband Ranges",
+    "authors": [
+      "Thien-Minh Nguyen",
+      "Yizhuo Yang",
+      "Tien-Dat Nguyen",
+      "Shenghai Yuan",
+      "Lihua Xie"
+    ],
+    "year": 2024,
+    "venue": "not mentioned",
+    "domain": "Indoor and Outdoor Localization",
+    "application": "Vehicle localization in large-scale environments like seaports and airports"
+  },
+  "scenario": {
+    "environment": "Large-scale campus area",
+    "use_case": "Vehicle localization in complex environments using UWB and prior maps",
+    "scale": "400m x 200m",
+    "mobility": "mobile",
+    "node_density": "10 anchors over 80,000 m²",
+    "materials": [],
+    "interferences": [
+      "non-line-of-sight (NLOS)",
+      "multipath",
+      "blockage",
+      "unknown scaling factors",
+      "observation losses"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-Wideband (UWB)"
+    ],
+    "sensors": [
+      "LiDAR",
+      "IMU"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Prior map combined with sparse UWB anchors",
+    "hardware_used": [
+      {
+        "device_name": "UWB Tag",
+        "role": "Mobile tag on vehicle",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 2
+      },
+      {
+        "device_name": "UWB Anchor",
+        "role": "Reference point",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 10
+      },
+      {
+        "device_name": "LiDAR",
+        "role": "Onboard Self-Localization (OSL)",
+        "manufacturer": "Ouster",
+        "model": "not specified",
+        "quantity": 1
+      },
+      {
+        "device_name": "IMU",
+        "role": "Onboard Self-Localization (OSL)",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Deployed in the environment without knowledge of their actual position",
+      "height_meters": "not mentioned",
+      "density": "10 anchors / 80,000 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Mounted on a vehicle (two tags for orientation context)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "buildings",
+        "campus infrastructure"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Learning-based framework (MAMBA network)",
+    "coordination": "Hybrid Onboard Self-Localization and UWB",
+    "scalability": "High, designed for large-scale environments",
+    "recalibration": "Implicitly learned through the network",
+    "environment_model": "Prior map based on LiDAR and IMU data"
+  },
+  "localization_method": {
+    "measurement": [
+      "Ranging (distance)",
+      "UWB ranging sequences"
+    ],
+    "estimation": [
+      "MAMBA-based State Space Model",
+      "Deep Learning",
+      "Pose Regression"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "SLICT",
+        "purpose": "onboard self-localization and prior map building",
+        "how_used": "Provides ground truth/labels for the learning model"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "Ultra-Wideband (UWB)"
+    ],
+    "mac_layer": [],
+    "network": [],
+    "application": []
+  },
+  "performance": {
+    "accuracy": "3.06 cm (small-scale), 1.59 m - 2.90 m (large-scale RMSE)",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 10,
+    "cost": "not mentioned",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Handles Non-Line-Of-Sight (NLOS)"
+  },
+  "limitations": {
+    "limitation_name": "Dependence on prior map accuracy",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Large-scale campus area and small-scale laboratory setup",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low (sparse deployment)",
+    "installation_effort": "low (no survey of anchor coordinates required)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "tolerant to observation losses and multipath",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Logistics",
+      "Seaports",
+      "Airports",
+      "Robot Swarming",
+      "Autonomous Traffic Control"
+    ]
+  }
+}

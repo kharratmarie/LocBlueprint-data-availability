@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "paper_title": "An Efficient Wi-Fi–Vision Map Construction and Self-Maintenance Method for Indoor Localization",
+    "authors": [
+      "Chenjun Tang",
+      "Wei Sun",
+      "Xing Zhang",
+      "Jin Zheng",
+      "Kailong Li",
+      "Jian Liu"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Localization",
+    "application": "Indoor navigation, robotic manipulation, and health monitoring"
+  },
+  "scenario": {
+    "environment": "Large indoor research institute (Academic building)",
+    "use_case": "Self-maintaining indoor localization for mobile robotics",
+    "scale": "10,000 m²",
+    "mobility": "Mobile robot (TurtleBot 3) moving at 0.2 m/s",
+    "node_density": "20 APs / 10,000 m²",
+    "materials": [
+      "doors",
+      "walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi (RSS)"
+    ],
+    "sensors": [
+      "Network card (Wi-Fi)",
+      "Camera",
+      "Laser radar (for ground truth)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing Wi-Fi AP infrastructure + server for processing"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Distributed throughout the 2nd floor of the Graduate School building",
+      "height_meters": "not mentioned",
+      "density": "20 APs / 10,000 m² (≈1 anchor / 500 m²)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Mounted on TurtleBot 3 mobile robot"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Remote server (DELL R740)",
+      "coverage_area_m2": 10000
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "human movement",
+        "doors",
+        "walls",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (Server-side processing)",
+    "coordination": "Server-client (Robot as data collector, server as processor)",
+    "scalability": "High efficiency using limited data with LDPL model and IWOA",
+    "recalibration": "Self-maintenance using a feedback mechanism with lightweight threshold decision",
+    "environment_model": "Grid-based (0.5 x 0.5 m) radio-map integrated with vision fingerprints"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS",
+      "ORB Visual Features"
+    ],
+    "estimation": [
+      "KNN (k-Nearest Neighbor)",
+      "Capsule Bag-of-Words (BOW)",
+      "LDPL-PF"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "802.11 (Wi-Fi)"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE: 1.34 m, MAE: 1.75 m (initial), MAE: 1.25 m (post-maintenance)",
+    "latency": "not specified",
+    "energy_profile": "Robot battery consumption: 62% of 12,000-mAh battery for full area collection",
+    "scalability_nodes": "no data",
+    "cost": "Low (utilizes existing Wi-Fi and common cameras)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Handles non-line-of-sight through LDPL model and visual feature matching"
+  },
+  "limitations": {
+    "limitation_name": "Low-texture areas and visual occlusion",
+    "intensity": "Moderate to High"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental real-world deployment",
+    "environment": "University Research Institute",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low (automated collection via mobile robot)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (automatic map updates every 12 hours)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor Navigation",
+      "Robotic Manipulation",
+      "Health Monitoring",
+      "Smart Buildings"
+    ]
+  }
+}

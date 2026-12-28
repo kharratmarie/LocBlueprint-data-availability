@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "paper_title": "Toward 5G NR High-Precision Indoor Positioning via Channel Frequency Response: A New Paradigm and Dataset Generation Method",
+    "authors": [
+      "Kaixuan Gao",
+      "Huiqiang Wang",
+      "Hongwu Lv",
+      "Wenxue Liu"
+    ],
+    "year": 2022,
+    "venue": "IEEE Journal on Selected Areas in Communications",
+    "domain": "5G New Radio (NR) Integrated Sensing and Communication (ISAC)",
+    "application": "High-precision indoor and urban canyon location-based services (LBS)"
+  },
+  "scenario": {
+    "environment": "indoor office hall and outdoor urban canyon",
+    "use_case": "location estimation for mobile users",
+    "scale": "120 m × 45 m (indoor), 200 m × 200 m (outdoor)",
+    "mobility": "static for sampling, supports medium-speed moving objects",
+    "node_density": "5 gNodeBs for 5400 m² (indoor), 4 gNodeBs for 40000 m² (outdoor)",
+    "materials": [
+      "plastic",
+      "walls",
+      "concrete",
+      "high-rise buildings"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "5G NR",
+      "MIMO",
+      "OFDM"
+    ],
+    "sensors": [
+      "Uniform Rectangular Array (URA) antennas"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "carrier-grade (gNodeB)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "suspended on plastic holders",
+      "height_meters": 2.4,
+      "density": "≈1 anchor / 1080 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "static in experiments",
+      "wearable": false,
+      "placement": "mounted on a liftable cart (1.2 m height)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "buildings",
+        "multipath-rich environment"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "edge/cloud (Deep Learning on server)",
+    "coordination": "centralized (integrated communication and sensing architecture)",
+    "scalability": "100 Hz refresh rate",
+    "recalibration": "not mentioned",
+    "environment_model": "ray-tracing (3GPP TR 38.901 compliant)"
+  },
+  "localization_method": {
+    "measurement": [
+      "Channel Frequency Response (CFR)",
+      "Channel State Information (CSI)",
+      "MIMO channel matrices"
+    ],
+    "estimation": [
+      "Deep Learning (Multipath Res-Inception - MPRI)",
+      "Convolutional Neural Networks"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "3GPP R16",
+      "CSI-RS (NZP-mode)",
+      "FR1 (3.5 GHz)",
+      "FR2 (40 GHz)"
+    ],
+    "network": [
+      "5G NR"
+    ],
+    "application": [
+      "ISAC"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.28 m (indoor), 0.20 m (urban canyon)",
+    "latency": "< 0.01 seconds (refresh rate > 100 Hz)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 5,
+    "cost": "not specified",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "LOS and NLOS (supports multipath specular reflections)"
+  },
+  "limitations": {
+    "limitation_name": "hardware availability",
+    "intensity": "high (lack of commercialized 5G ISAC base stations)"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation and field measurement validation",
+    "environment": "indoor office hall (CAS Beijing) and urban canyon model",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "high",
+    "installation_effort": "low (natively supported in 5G NR infrastructure)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (robust to low SNR via data augmentation)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor LBS",
+      "Urban canyon navigation",
+      "Bicycle sharing",
+      "Unmanned workshops",
+      "Nursing care"
+    ]
+  }
+}

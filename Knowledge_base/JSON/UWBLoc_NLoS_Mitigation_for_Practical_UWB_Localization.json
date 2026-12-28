@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "paper_title": "UWBLoc: NLoS Mitigation for Practical UWB Localization",
+    "authors": [
+      "Chang Su",
+      "Fusang Zhang",
+      "Beihong Jin",
+      "Junqi Ma",
+      "Jiazhi Ni",
+      "Siheng Li",
+      "Zhi Wang"
+    ],
+    "year": 2023,
+    "venue": "20th IEEE International Conference on Ubiquitous Intelligence and Computing (UIC)",
+    "domain": "Indoor Localization",
+    "application": "Robot navigation, motion analysis, real-time trajectory tracking"
+  },
+  "scenario": {
+    "environment": "Real office scenarios with obstructions like walls and pillars",
+    "use_case": "Single-point localization and real-time trajectory tracking of a user",
+    "scale": "Scenario 1: 15 m x 15 m; Scenario 2: 20 m x 40 m",
+    "mobility": "Dynamic",
+    "node_density": "4 to 10 anchors depending on scenario area size",
+    "materials": [
+      "glass",
+      "concrete walls",
+      "pillars",
+      "human body"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-WideBand (UWB)"
+    ],
+    "sensors": [
+      "DW1000 UWB chip",
+      "4 antennas (anchor-side)",
+      "Channel Impulse Response (CIR)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Pre-deployed fixed anchors"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "not specified",
+      "height_meters": "not mentioned",
+      "density": "4 anchors / 225 m² (Scenario 1), 10 anchors / 800 m² (Scenario 2)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": true,
+      "placement": "worn by user"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "pillars",
+        "human body",
+        "glass",
+        "meeting rooms",
+        "toilets"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not specified",
+    "coordination": "not specified",
+    "scalability": "not mentioned",
+    "recalibration": "Auto-calibration for angle measurements using reliable localization results",
+    "environment_model": "Machine learning based link status identification (CatBoost)"
+  },
+  "localization_method": {
+    "measurement": [
+      "Time of Arrival (ToA)",
+      "Angle of Arrival (AoA)",
+      "Channel Impulse Response (CIR)",
+      "Ranging residuals"
+    ],
+    "estimation": [
+      "Taylor Series-based Least-Square (TS-LS)",
+      "Weighted Least-Squares (LS)",
+      "CatBoost"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB 802.15.4-2011 (implied by DW1000)",
+      "Bandwidth: 499.2 MHz",
+      "Carrier frequency: 3993.6 MHz",
+      "Data rate: 110 kbps",
+      "Pulse repetition frequency: 16 MHz"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "25.4 cm (single-point), 27.5 cm (trajectory tracking)",
+    "latency": "real-time",
+    "energy_profile": "low power consumption",
+    "scalability_nodes": "not mentioned",
+    "cost": "commodity hardware",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "NLoS mitigation for scenarios with severe occlusion"
+  },
+  "limitations": {
+    "limitation_name": "Location-dependent errors of NLoS distance measurements",
+    "intensity": "high in complex office environments"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental validation in real complex scenarios",
+    "environment": "Office scenarios (Scen 1: 225 m², Scen 2: 800 m²)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "manual deployment of anchors and tags",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (dynamic weight updating based on ranging residuals)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Robot navigation",
+      "Motion analysis",
+      "Indoor personnel tracking",
+      "IoT asset localization"
+    ]
+  }
+}

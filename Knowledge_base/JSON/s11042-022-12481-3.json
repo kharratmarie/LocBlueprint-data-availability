@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "paper_title": "Indoor localization system using deep learning based scene recognition",
+    "authors": [
+      "Boney A. Labinghisa",
+      "Dong Myung Lee"
+    ],
+    "year": 2022,
+    "venue": "Multimedia Tools and Applications",
+    "domain": "Indoor localization",
+    "application": "Indoor navigation for complex buildings (universities, shopping malls, stadiums)"
+  },
+  "scenario": {
+    "environment": "University building (indoor)",
+    "use_case": "Pedestrian navigation",
+    "scale": "Multi-floor (1st and 2nd floor, Building No. 15)",
+    "mobility": "Mobile users",
+    "node_density": "Reference points (RPs) spaced 1.5 m apart",
+    "materials": [
+      "Partitions",
+      "Walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "Smartphone camera",
+      "Wi-Fi sensor"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing (WLAN networks, customer hotspots, routers)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Existing infrastructure",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Pedestrian/Handheld",
+      "wearable": false,
+      "placement": "Handheld (smartphone)"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "Partitions",
+        "Multiple floors"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (Image classification via ResNet50 and RSSI processing via KNN)",
+    "coordination": "not mentioned",
+    "scalability": "Selective clustering for different regions",
+    "recalibration": "Offline phase involving war walking for fingerprinting",
+    "environment_model": "Clustered Fingerprint Map (FM) based on scene identification"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "Visual features (Scene images)"
+    ],
+    "estimation": [
+      "KNN (K-Nearest Neighbors)",
+      "CNN (Convolutional Neural Network - ResNet50)",
+      "Euclidean distance"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Wi-Fi (IEEE 802.11)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "1.31 m average error distance (clustered), 1.75 m overall",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "Cost-effective (utilizes handheld devices and existing infrastructure)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Non-line-of-sight (NLOS) due to partitions causing signal path loss"
+  },
+  "limitations": {
+    "limitation_name": "Incomplete scene capture",
+    "intensity": "Images not capturing the whole scene can lead to misclassification (e.g., auditorium identified as classroom)"
+  },
+  "validation_context": {
+    "evaluation_type": "Field experiment",
+    "environment": "Tongmyong University Engineering Building",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low (utilizes existing APs)",
+    "installation_effort": "moderate (requires offline fingerprinting/war walking)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Shopping malls",
+      "Gymnasiums",
+      "Indoor stadiums",
+      "Transportation hubs",
+      "Theaters",
+      "Restaurants",
+      "Universities"
+    ]
+  }
+}

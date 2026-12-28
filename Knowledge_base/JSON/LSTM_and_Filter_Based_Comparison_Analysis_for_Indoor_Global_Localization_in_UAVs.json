@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "paper_title": "LSTM and Filter Based Comparison Analysis for Indoor Global Localization in UAVs",
+    "authors": [
+      "Abdullah Yusefi",
+      "Akif Durdu",
+      "Muhammet Fatih Aslan",
+      "Cemil Sungur"
+    ],
+    "year": 2021,
+    "venue": "IEEE Access",
+    "domain": "Mobile Robotics",
+    "application": "Indoor Global Localization for UAVs"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "autonomous drone navigation, tracking, and facility inspection",
+    "scale": "20 x 15 meters laboratory",
+    "mobility": "dynamic",
+    "node_density": "not applicable",
+    "materials": [
+      "chairs",
+      "tables",
+      "computers",
+      "ground robots",
+      "aerial robots"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "wireless"
+    ],
+    "sensors": [
+      "monocular RGB camera",
+      "Inertial Measurement Unit (IMU)",
+      "accelerometer",
+      "gyroscope"
+    ],
+    "anchors_required": false,
+    "infrastructure_level": "minimal"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": false,
+      "placement_strategy": "not applicable",
+      "height_meters": "not applicable",
+      "density": "not applicable",
+      "fixed": "not applicable"
+    },
+    "tags": {
+      "mobility": "high mobility",
+      "wearable": false,
+      "placement": "onboard the UAV (DJI Tello)"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "remote processing unit",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "furniture",
+        "laboratory equipment",
+        "robots"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "offloaded to remote processing unit",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "known scene with prior knowledge"
+  },
+  "localization_method": {
+    "measurement": [
+      "visual features",
+      "linear acceleration",
+      "angular velocity"
+    ],
+    "estimation": [
+      "Convolutional Neural Network (CNN)",
+      "Bi-directional Long Short-Term Memory (LSTM)",
+      "Mahony Filter",
+      "Madgwick Filter",
+      "Extended Kalman Filter (EKF)",
+      "Unscented Kalman Filter (UKF)",
+      "Pose Regression"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "Robot Operating System (ROS)"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE translation: 0.08m to 0.44m",
+    "latency": "16.14ms to 32.54ms per frame",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not specified",
+    "cost": "low-cost hardware",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "not mentioned"
+  },
+  "limitations": {
+    "limitation_name": "Generalization and Overfitting",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "simulation (Gazebo), public dataset (EuRoC), and real-world laboratory",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not applicable",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "moderate (handles blur and lighting changes)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "UAV localization",
+      "indoor mobile robotics",
+      "autonomous navigation",
+      "facility inspection"
+    ]
+  }
+}

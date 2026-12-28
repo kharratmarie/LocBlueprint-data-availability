@@ -1,0 +1,181 @@
+{
+  "metadata": {
+    "paper_title": "KD-EKF: Knowledge-Distilled Adaptive Covariance EKF for Robust UWB/PDR Indoor Localization",
+    "authors": [
+      "Kyeonghyun Yoo",
+      "Wooyong Jung",
+      "Namkyung Yoon",
+      "Sangmin Lee",
+      "Sanghong Kim",
+      "Hwangnam Kim"
+    ],
+    "year": "not mentioned",
+    "venue": "Elsevier (Preprint)",
+    "domain": "Indoor localization",
+    "application": "industrial safety monitoring, smart building management, logistics automation, and emergency response"
+  },
+  "scenario": {
+    "environment": "Indoor (corridors and structurally complex spaces)",
+    "use_case": "Pedestrian tracking with wearable sensors",
+    "scale": "not mentioned",
+    "mobility": "Pedestrian walking motion",
+    "node_density": "not mentioned",
+    "materials": [
+      "walls",
+      "structural obstacles"
+    ],
+    "interferences": [
+      "Non-Line-of-Sight (NLOS) conditions",
+      "signal reflections",
+      "multipath propagation",
+      "IMU bias",
+      "thermal variation"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB (Ultra-Wideband)"
+    ],
+    "sensors": [
+      "3-axis accelerometer",
+      "3-axis gyroscope"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Requires fixed UWB anchors and a centralized server",
+    "hardware_used": [
+      {
+        "device_name": "Mobile tag",
+        "role": "Wearable tracking unit",
+        "manufacturer": "not specified",
+        "model": "DWM1000 + MPU6050 + Raspberry Pi 4B",
+        "quantity": "not specified"
+      },
+      {
+        "device_name": "UWB Anchor",
+        "role": "Reference point",
+        "manufacturer": "Qorvo",
+        "model": "DWM1000",
+        "quantity": "not specified"
+      },
+      {
+        "device_name": "Server",
+        "role": "High-level position prediction and sensor fusion",
+        "manufacturer": "AMD / NVIDIA",
+        "model": "Ryzen Threadripper PRO 5955WX + RTX 4080",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed at predefined reference points",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "High",
+      "wearable": true,
+      "placement": "chest-mounted"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "corridor structures",
+        "centrally obstructed regions"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Distributed (pre-processing on Raspberry Pi 4B, LLM inference and EKF fusion on GPU-equipped server)",
+    "coordination": "Centralized at the server level",
+    "scalability": "not mentioned",
+    "recalibration": "Online dynamic measurement covariance scaling based on prediction residuals",
+    "environment_model": "Trajectory-aware sequential model based on historical UWB/PDR data"
+  },
+  "localization_method": {
+    "measurement": [
+      "DS-TWR (Double-Sided Two-Way Ranging)",
+      "Time-of-Flight (TOF)",
+      "Vertical acceleration peaks",
+      "Gyroscope integration"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Gauss-Newton linearization",
+      "Pedestrian Dead Reckoning (PDR)",
+      "Extended Kalman Filter (EKF)",
+      "LLM-based next-position regression"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Extended Kalman Filter (EKF)",
+        "purpose": "Adaptive sensor fusion",
+        "how_used": "Combines state propagated by PDR velocity with UWB position updates using dynamic measurement covariance R tuned by a student LLM."
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "IEEE 802.15.4 (implied by DWM1000)"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "Mean ATE: 0.35m - 0.36m, RMSE: 0.45m - 0.49m",
+    "latency": "129.2 ms (Student model inference)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "Handles both LOS and NLOS transitions via adaptive weighting"
+  },
+  "limitations": {
+    "limitation_name": "Teacher model computational overhead",
+    "intensity": "High (latency of 283.1 ms hinders real-time use without Knowledge Distillation)"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experimental validation",
+    "environment": "Indoor corridors with mixed LOS/NLOS segments",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "Moderate (requires infrastructure placement)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (learned reliability models adapt to different indoor layouts)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial safety monitoring",
+      "Smart building management",
+      "Logistics automation",
+      "Emergency response"
+    ]
+  }
+}

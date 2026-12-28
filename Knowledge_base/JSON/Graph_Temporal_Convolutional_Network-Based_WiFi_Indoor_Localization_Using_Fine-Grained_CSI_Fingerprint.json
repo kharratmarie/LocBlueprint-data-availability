@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "paper_title": "Graph Temporal Convolutional Network-Based WiFi Indoor Localization Using Fine-Grained CSI Fingerprint",
+    "authors": [
+      "Xin Liu",
+      "Rihan Wu",
+      "Huimin Zhang",
+      "Zhaofeng Chen",
+      "Yang Liu",
+      "Tianshuang Qiu"
+    ],
+    "year": 2025,
+    "venue": "IEEE Sensors Journal",
+    "domain": "WiFi-based indoor localization",
+    "application": "smart homes, robot navigation, health care monitoring, emergency rescue"
+  },
+  "scenario": {
+    "environment": "indoor (laboratory and corridor)",
+    "use_case": "indoor tracking and localization",
+    "scale": "10 x 8 x 3 m (simulation), 8 x 6.5 m (laboratory), 8 x 13 m (corridor)",
+    "mobility": "static",
+    "node_density": "4 access points in 52 m²",
+    "materials": [
+      "inner walls",
+      "outer walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "WiFi (IEEE 802.11n)"
+    ],
+    "sensors": [
+      "CSI (Channel State Information)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "existing commodity WiFi infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed coordinates at room boundaries/corners",
+      "height_meters": 2.0,
+      "density": "4 anchors / 52 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "stationary",
+      "wearable": false,
+      "placement": "grid pattern with 0.5m spacing"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "inner walls",
+        "outer walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized (GTCN model training and matching)",
+    "coordination": "not mentioned",
+    "scalability": "tested with 1–6 access points",
+    "recalibration": "not mentioned",
+    "environment_model": "undirected graph with APs as nodes"
+  },
+  "localization_method": {
+    "measurement": [
+      "CSI amplitude",
+      "CSI phase difference"
+    ],
+    "estimation": [
+      "Graph Convolutional Network (GCN)",
+      "Temporal Convolutional Network (TCN)",
+      "Multiscale Principal Component Analysis (MSPCA)"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11n"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.53 m RMSE (simulation), 89.3% < 1m (SNR 10dB)",
+    "latency": "1.51 ms",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 6,
+    "cost": "low cost",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not required (robust in multipath/NLoS environments)"
+  },
+  "limitations": {
+    "limitation_name": "Computational complexity of GTCN",
+    "intensity": "low"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation (ray tracing) and experimental (real scenario)",
+    "environment": "laboratory and corridor",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "not mentioned",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "robust (tested in multiple environments)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "smart homes",
+      "robot navigation",
+      "health care monitoring",
+      "emergency rescue",
+      "IoT"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "paper_title": "Tightly Coupled Visual-Inertial-UWB Indoor Localization System With Multiple Position-Unknown Anchors",
+    "authors": [
+      "Chao Hu",
+      "Ping Huang",
+      "Wei Wang"
+    ],
+    "year": 2024,
+    "venue": "IEEE ROBOTICS AND AUTOMATION LETTERS",
+    "domain": "Indoor Localization",
+    "application": "Mobile Robots"
+  },
+  "scenario": {
+    "environment": "Indoor hall",
+    "use_case": "Indoor navigation for mobile robots/equipment",
+    "scale": "11 m × 11 m hall area",
+    "mobility": "mobile",
+    "node_density": "4 anchors in an 11m x 11m area",
+    "materials": [
+      "weak texture"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB (Ultra-wideband)"
+    ],
+    "sensors": [
+      "Monocular camera (Intel RealSense D455)",
+      "6-DoF IMU",
+      "UWB receiver (DW1000)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low (anchors do not require prior position calibration)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "unknown/random locations",
+      "height_meters": "not mentioned",
+      "density": "4 anchors / 121 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": true,
+      "placement": "multi-sensor helmet"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "NLOS environments"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized (laptop-based)",
+    "coordination": "factor graph optimization",
+    "scalability": "dynamic adjustment of the number of anchors",
+    "recalibration": "online anchor position estimation using visual triangulation",
+    "environment_model": "sparse feature points (VIO) and anchor nodes"
+  },
+  "localization_method": {
+    "measurement": [
+      "Ranging (Two-Way Ranging)",
+      "Visual features (KLT sparse optical flow)",
+      "IMU pre-integration",
+      "Object detection (TPH-YOLOv5)"
+    ],
+    "estimation": [
+      "Levenberg-Marquardt optimization",
+      "Sliding window optimization",
+      "Multi-view triangulation"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "ATE RMSE 0.103m - 0.222m (real-life); 0.170m - 0.589m (VIRAL dataset)",
+    "latency": "Real-time processing (camera 30Hz, IMU 200Hz, UWB 20Hz)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 4,
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "Visual detection requires LOS for initialization; UWB ranging handled via outlier detection for NLOS"
+  },
+  "limitations": {
+    "limitation_name": "Visual-based initialization",
+    "intensity": "Requires LOS between camera and anchors during the initialization phase"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-life experiments and public dataset evaluation",
+    "environment": "Indoor hall and aerial vehicle dataset",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "low (self-calibrating)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (handles NLOS outliers)",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Mobile robotics",
+      "Search and rescue",
+      "Tunnels",
+      "Corridors",
+      "Weakly textured indoor environments"
+    ]
+  }
+}

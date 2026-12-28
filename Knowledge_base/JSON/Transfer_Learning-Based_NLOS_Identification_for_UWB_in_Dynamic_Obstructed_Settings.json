@@ -1,0 +1,172 @@
+{
+  "metadata": {
+    "paper_title": "Transfer Learning-Based NLOS Identification for UWB in Dynamic Obstructed Settings",
+    "authors": [
+      "Raphael E. Nkrow",
+      "Bruno Silva",
+      "Dutliff Boshoff",
+      "Gerhard P. Hancke"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Industrial Informatics",
+    "domain": "Indoor localization",
+    "application": "Industrial real-time location systems (RTLS), health services, contextual-aware location-based marketing"
+  },
+  "scenario": {
+    "environment": "Indoor (Laboratory and Classroom)",
+    "use_case": "NLOS identification in dynamic and changing industrial environments",
+    "scale": "Up to 30 meters",
+    "mobility": "static",
+    "node_density": "not mentioned",
+    "materials": [
+      "steel-enforced concrete walls",
+      "concrete walls",
+      "metallic cabinets",
+      "lockers",
+      "plasterboard walls"
+    ],
+    "interferences": [
+      "non-line-of-sight (NLOS) components",
+      "multipath signals",
+      "environmental noise"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [],
+    "anchors_required": true,
+    "infrastructure_level": "fixed infrastructure",
+    "hardware_used": [
+      {
+        "device_name": "UWB Module",
+        "role": "Tag and Anchor",
+        "manufacturer": "Decawave",
+        "model": "DWM1001",
+        "quantity": 2
+      },
+      {
+        "device_name": "Tripod",
+        "role": "Mounting",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 2
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed positions along corridors and inside rooms",
+      "height_meters": 1.5,
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "static",
+      "wearable": false,
+      "placement": "Mounted on tripods"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "concrete walls",
+        "metallic cabinets",
+        "plasterboard walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "offline training with online classification",
+    "coordination": "not specified",
+    "scalability": "not mentioned",
+    "recalibration": "Transfer learning reduces the need for laborious recalibration in new environments",
+    "environment_model": "Cross-domain mapping transition information matrix"
+  },
+  "localization_method": {
+    "measurement": [
+      "ToF",
+      "CIR"
+    ],
+    "estimation": [
+      "SVM",
+      "Transfer Learning",
+      "NLOS Identification"
+    ],
+    "hybrid": false,
+    "filters": [
+      {
+        "filter_name": "GAN",
+        "purpose": "Data augmentation",
+        "how_used": "Generates synthetic CIR samples representative of the target domain to reduce manual data collection effort."
+      },
+      {
+        "filter_name": "PCA",
+        "purpose": "Dimensionality reduction for visualization",
+        "how_used": "Used to visualize the structure of source and target domain features in the homogeneous space."
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "IEEE 802.15.4",
+      "UWB Channel 5 (6.5 GHz)"
+    ],
+    "mac_layer": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "98.20% (Hard to Soft NLOS), 97.80% (Soft to Hard NLOS)",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "lower cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not specified",
+    "offline_training_required": true,
+    "line_of_sight": "identifies LOS and NLOS conditions"
+  },
+  "limitations": {
+    "limitation_name": "Distribution divergence",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental validation with real-world collected CIR data",
+    "environment": "two distinct indoor environments (laboratory and classroom)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "reduced",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial localization",
+      "Real-time location systems",
+      "Health services",
+      "Contextual-aware marketing"
+    ]
+  }
+}

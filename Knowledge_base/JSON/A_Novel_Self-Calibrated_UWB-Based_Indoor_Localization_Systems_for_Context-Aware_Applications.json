@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "paper_title": "A Novel Self-Calibrated UWB-Based Indoor Localization Systems for Context-Aware Applications",
+    "authors": [
+      "Tanveer Ahmad",
+      "Muhammad Usman",
+      "Marryam Murtaza",
+      "Ian B. Benitez",
+      "Asim Anwar",
+      "Vasos Vassiliou",
+      "Azeem Irshad",
+      "Xue Jun Li",
+      "Essam A. Al-Ammar"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Consumer Electronics",
+    "domain": "Indoor Localization",
+    "application": "Context-aware applications, e-commerce, consumer electronics, supply chain, logistics"
+  },
+  "scenario": {
+    "environment": "office/factory environment",
+    "use_case": "Context-aware IoT applications",
+    "scale": "150 m x 70 m",
+    "mobility": "mobile",
+    "node_density": "dense environment",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-wide band (UWB)",
+      "IEEE 802.15.4z"
+    ],
+    "sensors": [
+      "UWB nodes",
+      "beacons",
+      "gateways"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "High"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed positions, gateways placed to avoid narrow angular differences",
+      "height_meters": "not specified",
+      "density": "≈1 anchor / 750 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobility",
+      "wearable": "not mentioned",
+      "placement": "unknown position"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "fixed at known positions",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "shadowing",
+        "multi-path fading",
+        "obstacles"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "gateways perform almost all computation",
+    "coordination": "gateway-based",
+    "scalability": "high network coverage and node capacity",
+    "recalibration": "self-calibrated via Calibration Factor (CF)",
+    "environment_model": "3D"
+  },
+  "localization_method": {
+    "measurement": [
+      "ToA",
+      "LQI"
+    ],
+    "estimation": [
+      "Extended Kalman Filtering (EKF)",
+      "Weighted Centroid Localization (WCL)",
+      "Maximum Likelihood Estimation (MLE)",
+      "Least Squares Estimation (LSE)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4z",
+      "UWB"
+    ],
+    "network": [
+      "WSN"
+    ],
+    "application": [
+      "context-aware applications"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.23 m",
+    "latency": "not mentioned",
+    "energy_profile": "low power consumption, energy-efficient for nodes",
+    "scalability_nodes": 5000,
+    "cost": "low hardware cost",
+    "cost_value": "not applicable"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "LOS and NLOS environments"
+  },
+  "limitations": {
+    "limitation_name": "LQI zero or lack of node coverage in certain regions",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "3D office/factory simulation",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (self-calibrated)",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "e-commerce",
+      "consumer electronics",
+      "supply chain",
+      "logistics",
+      "sports"
+    ]
+  }
+}

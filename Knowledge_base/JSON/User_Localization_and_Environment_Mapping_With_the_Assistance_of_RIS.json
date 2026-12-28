@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "paper_title": "User Localization and Environment Mapping With the Assistance of RIS",
+    "authors": [
+      "Jiadi Zhang",
+      "Jun Wu",
+      "Rui Wang"
+    ],
+    "year": 2024,
+    "venue": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY",
+    "domain": "Wireless Communication",
+    "application": "Augmented reality (AR), autopilot, and unmanned aerial vehicle (UAV)"
+  },
+  "scenario": {
+    "environment": "urban and indoor scenarios",
+    "use_case": "user localization and environment mapping",
+    "scale": "10 m x 10 m x 10 m",
+    "mobility": "user moving at 0.5 m/s",
+    "node_density": "1 user / 100 m²",
+    "materials": [
+      "wall plane of the buildings"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "OFDM",
+      "RIS",
+      "MIMO"
+    ],
+    "sensors": [
+      "Uniform Circular Array (UCA)",
+      "Reconfigurable Intelligent Surface (RIS)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "High"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "BS and RIS at opposite ends of the sensing space",
+      "height_meters": "not specified",
+      "density": "2 anchors / 100 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": "not mentioned",
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "scatters"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized (at Base Station)",
+    "coordination": "coordinated reflection angles via RIS sub-surfaces",
+    "scalability": "factor graph handles large-scale models efficiently",
+    "recalibration": "not mentioned",
+    "environment_model": "Factor graph with RANSC-based plane clustering"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOA",
+      "2-D DOA"
+    ],
+    "estimation": [
+      "MUSIC algorithm",
+      "Factor graph",
+      "Hadamard matrix processing",
+      "Sum-product algorithm"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "OFDM"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "Integrated Sensing and Communication (ISAC)"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE ≈ 0.1 m - 0.5 m (SNR dependent)",
+    "latency": "not mentioned",
+    "energy_profile": "relatively lower power consumption",
+    "scalability_nodes": 1,
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "RIS assists in eliminating dead corners/NLOS"
+  },
+  "limitations": {
+    "limitation_name": "Carrier Frequency Offset (CFO)",
+    "intensity": "destroys sub-carrier orthogonality and induces inter-carrier interference (ICI)"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "10 m x 10 m corridor simulation",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low power (RIS benefit)",
+    "installation_effort": "easily deployed",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (continuous mapping)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Augmented reality",
+      "Autopilot",
+      "Unmanned aerial vehicles",
+      "Industrial automation",
+      "Indoor environment mapping"
+    ]
+  }
+}

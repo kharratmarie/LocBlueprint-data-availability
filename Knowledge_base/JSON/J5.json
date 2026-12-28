@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "paper_title": "Energy-efficient on-demand indoor localization platform based on wireless sensor networks using low power wake up receiver",
+    "authors": [
+      "Amir Guidara",
+      "Faouzi Derbel",
+      "Ghofrane Fersi",
+      "Sadok Bdiri",
+      "Maher Ben Jemaa"
+    ],
+    "year": 2019,
+    "venue": "Ad Hoc Networks",
+    "domain": "Wireless Sensor Networks",
+    "application": "Indoor localization for smart buildings, logistics in warehouses, industrial control, security (museums), and emergency cases."
+  },
+  "scenario": {
+    "environment": "Indoor laboratory/office",
+    "use_case": "On-demand asset and object localization",
+    "scale": "8 x 8 m² room",
+    "mobility": "Mobile and stationary targets",
+    "node_density": "0.05 anchors/m²",
+    "materials": [
+      "walls",
+      "metal surfaces",
+      "furniture",
+      "electronic measurement devices",
+      "computing machines"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "WSN",
+      "Sub-GHz",
+      "868 MHz",
+      "Wake-up Receiver (WuRx)"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Low-cost dedicated sensor nodes"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed on the ceiling",
+      "height_meters": "not specified",
+      "density": "0.05 anchors / m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "held by or attached to the object to be localized"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not specified",
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "metal surfaces",
+        "furniture",
+        "electronic equipment"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized computing node/machine",
+    "coordination": "Base station orchestrated",
+    "scalability": "not specified",
+    "recalibration": "Manual calibration of propagation parameters",
+    "environment_model": "Log-normal shadowing propagation model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Moving Average Smoothing"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "868 MHz ISM band",
+      "Wake-up Packet (WuPt)",
+      "On-demand protocol"
+    ],
+    "network": [
+      "Wireless Sensor Network (WSN)"
+    ],
+    "application": [
+      "Indoor Localization Services (mobile, web, or desktop application)"
+    ]
+  },
+  "performance": {
+    "accuracy": "Average accuracy of 90 cm",
+    "latency": "0.28 s",
+    "energy_profile": "Sleep: 3.7 μA, Target active: 13.43 mA, Anchor active: 2.98 mA, Battery life up to 7.4 years",
+    "scalability_nodes": 100,
+    "cost": "Low-cost",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Penetrates obstacles (NLoS), though LoS is preferred for accuracy"
+  },
+  "limitations": {
+    "limitation_name": "Wake-up Receiver sensitivity",
+    "intensity": "-60dBm sensitivity limits the range compared to main radio (-110dBm)"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "Laboratory with electronic measurement devices and furniture",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "high installation flexibility due to battery power",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "requires manual recalibration for parameter updates",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "smart buildings",
+      "logistics",
+      "warehouses",
+      "industrial control",
+      "museums",
+      "emergency services"
+    ]
+  }
+}

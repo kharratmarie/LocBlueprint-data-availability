@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "paper_title": "Experimental Study of Bluetooth Indoor Positioning Using RSS and Deep Learning Algorithms",
+    "authors": [
+      "Chunxiang Wu",
+      "Ieok-Cheng Wong",
+      "Yapeng Wang",
+      "Wei Ke",
+      "Xu Yang"
+    ],
+    "year": 2024,
+    "venue": "Mathematics",
+    "domain": "Indoor localization",
+    "application": "Contextual mention of shopping malls, parking facilities, industrial warehouses, and smart elderly care"
+  },
+  "scenario": {
+    "environment": "Large office room with normal furniture",
+    "use_case": "Evaluation of positioning algorithms (KNN, WKNN, NB, NN, CNN)",
+    "scale": "12 m × 6 m",
+    "mobility": "Static (data collection at fixed points)",
+    "node_density": "8 BLE beacons in 72 m²",
+    "materials": [
+      "office desks",
+      "chairs",
+      "walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)"
+    ],
+    "sensors": [
+      "Received Signal Strength (RSS)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Low (battery-powered BLE beacons)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Beacons installed on the ceiling and around the office",
+      "height_meters": "not mentioned",
+      "density": "8 anchors / 72 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "not mentioned",
+      "wearable": false,
+      "placement": "not mentioned"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "office desks",
+        "chairs",
+        "human bodies"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (offline training, online prediction)",
+    "coordination": "Centralized",
+    "scalability": "Limited for KNN/WKNN due to distance calculations; better for NN/CNN after training",
+    "recalibration": "Required due to environmental sensitivity",
+    "environment_model": "Grid-based (1.2 m × 1.2 m blocks)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "K-Nearest Neighbor (KNN)",
+      "Weighted K-Nearest Neighbor (WKNN)",
+      "Naïve Bayes (NB)",
+      "RSS-based Neural Network (RSS-NN)",
+      "Convolutional Neural Network (CNN)"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Bluetooth Low Energy",
+      "iBeacon",
+      "Eddystone"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "Customized BLE scanner application on Android"
+    ]
+  },
+  "performance": {
+    "accuracy": "CNN: 1.22 m; WKNN: 1.28 m; KNN: ~2 m; NB: 2.37 m",
+    "latency": "not specified",
+    "energy_profile": "Low power consumption (BLE beacons)",
+    "scalability_nodes": 8,
+    "cost": "Low cost",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "non-line-of-sight (NLOS) conditions mentioned as a challenge"
+  },
+  "limitations": {
+    "limitation_name": "Environmental sensitivity",
+    "intensity": "High"
+  },
+  "validation_context": {
+    "evaluation_type": "Field tests / Experimental evaluation",
+    "environment": "Office space with obstacles",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low",
+    "installation_effort": "Low",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Low",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Enterprise management",
+      "Security surveillance",
+      "Emergency rescue",
+      "Smart elderly care",
+      "Warehouse logistics",
+      "Shopping malls",
+      "Parking facilities"
+    ]
+  }
+}

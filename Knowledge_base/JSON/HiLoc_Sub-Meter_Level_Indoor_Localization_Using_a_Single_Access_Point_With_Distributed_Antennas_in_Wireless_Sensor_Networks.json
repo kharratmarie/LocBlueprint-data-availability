@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "paper_title": "HiLoc: Sub-Meter Level Indoor Localization Using a Single Access Point With Distributed Antennas in Wireless Sensor Networks",
+    "authors": [
+      "Kaikai Liu",
+      "Zengshan Tian",
+      "Ze Li",
+      "Jiacheng Wang",
+      "Mu Zhou"
+    ],
+    "year": 2022,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Wireless Sensor Networks (WSNs)",
+    "application": "Tracking personnel, pets, and equipment in households and small businesses; hospitality services in hotels"
+  },
+  "scenario": {
+    "environment": "Indoor (meeting room, corridors, office room)",
+    "use_case": "Smart cities and smart buildings",
+    "scale": "Room-level (9m x 9m and 12.5m x 10m)",
+    "mobility": "Stationary and moving targets",
+    "node_density": "not mentioned",
+    "materials": [
+      "concrete walls",
+      "office furniture",
+      "glass partition walls",
+      "metal cabinet",
+      "computer monitor",
+      "human bodies"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "RF",
+      "OFDM",
+      "WiFi"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low (single AP with extension cables)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Distributed antennas connected via extension cables in hexagon or linear arrangements",
+      "height_meters": "not mentioned",
+      "density": "≈1 anchor / 13.5 m² to 20.8 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "moving",
+      "wearable": "not mentioned",
+      "placement": "held by volunteer (for trajectory testing)"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Single Access Point (SDR platform)",
+      "coverage_area_m2": 125
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "furniture",
+        "metal cabinets",
+        "monitors"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (on the SDR-connected PC)",
+    "coordination": "Single Access Point controlling multiple distributed antennas",
+    "scalability": "not mentioned",
+    "recalibration": "zero start-up cost (no fingerprinting)",
+    "environment_model": "not mentioned"
+  },
+  "localization_method": {
+    "measurement": [
+      "relative Time of Flight (rToF)",
+      "Channel State Information (CSI)"
+    ],
+    "estimation": [
+      "Orthogonal Matching Pursuit (OMP)",
+      "Maximum Likelihood (ML)",
+      "Space-Alternating Generalized Expectation-maximization (SAGE)",
+      "Semi-Definite Programming (SDP)",
+      "Clustering"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "OFDM"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "median localization error of 0.72m at 100MHz (best median 0.5m)",
+    "latency": "160us for 50 packets collection at 100MHz",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "low hardware cost using extension cables",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "direct path signal preferred; score function used to identify it"
+  },
+  "limitations": {
+    "limitation_name": "Non-Line-of-Sight (NLoS)",
+    "intensity": "High (fails if all direct paths are blocked)"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental prototype",
+    "environment": "real-world indoor testbeds",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "easy implementation",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "smart homes",
+      "small businesses",
+      "banks",
+      "museums",
+      "server rooms"
+    ]
+  }
+}

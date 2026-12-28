@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "paper_title": "Accurate Indoor Localization for Bluetooth Low Energy Backscatter",
+    "authors": [
+      "Zhiqing Luo",
+      "Weiming Li",
+      "Yijie Wu",
+      "Huixin Dong",
+      "Luanjian Bian",
+      "Wei Wang"
+    ],
+    "year": 2025,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor Localization",
+    "application": "Asset management and object tracking"
+  },
+  "scenario": {
+    "environment": "multipath-rich indoor environments (office, meeting room, corridor)",
+    "use_case": "lost object finding and asset tracking",
+    "scale": "room-level",
+    "mobility": "object tracking",
+    "node_density": "not mentioned",
+    "materials": [
+      "keys",
+      "medicine bottles",
+      "boxes"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)",
+      "Backscatter"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "already-deployed commodity BLE infrastructures"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "corner of the wall or along side walls",
+      "height_meters": "not mentioned",
+      "density": "4 anchors / 15–80 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "not mentioned",
+      "wearable": false,
+      "placement": "attached on items like keys, bottles, and boxes"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "various locations",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "furniture",
+        "human bodies"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not mentioned",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "3-D space (Azimuth-Elevation plane)"
+  },
+  "localization_method": {
+    "measurement": [
+      "Angle-of-Arrival (AoA)",
+      "Phase difference across antenna array"
+    ],
+    "estimation": [
+      "Maximum Likelihood (ML)",
+      "Confidence-aware localization algorithm",
+      "Triangulation",
+      "Least Square"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE v5.1",
+      "Gaussian Frequency Shift Keying (GFSK)",
+      "Constant Tone Extension (CTE)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "median error 0.49m to 0.86m",
+    "latency": "not mentioned",
+    "energy_profile": "720 µW (COTS components), 11.68 µW (IC design)",
+    "scalability_nodes": 4,
+    "cost": "low cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "operates in non-line-of-sight/multipath-rich environments"
+  },
+  "limitations": {
+    "limitation_name": "localization range",
+    "intensity": "limited to 7-9 meters"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental prototype and IC design simulation",
+    "environment": "indoor office, meeting room, narrow corridor",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low (commodity beacons)",
+    "installation_effort": "low (uses existing infrastructure)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "smart home",
+      "smart factory",
+      "asset tracking",
+      "warehouses",
+      "libraries"
+    ]
+  }
+}

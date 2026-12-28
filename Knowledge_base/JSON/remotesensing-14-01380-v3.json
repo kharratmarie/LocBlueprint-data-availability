@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "paper_title": "Improved-UWB/LiDAR-SLAM Tightly Coupled Positioning System with NLOS Identification Using a LiDAR Point Cloud in GNSS-Denied Environments",
+    "authors": [
+      "Zhijian Chen",
+      "Aigong Xu",
+      "Xin Sui",
+      "Changqiang Wang",
+      "Siyu Wang",
+      "Jiaxin Gao",
+      "Zhengxu Shi"
+    ],
+    "year": 2022,
+    "venue": "Remote Sensing",
+    "domain": "Indoor Positioning",
+    "application": "Autonomous driving, reverse car-searching in parking lots, warehousing logistics"
+  },
+  "scenario": {
+    "environment": "Indoor (Underground parking lots)",
+    "use_case": "Vehicle/mobile platform positioning in GNSS-denied environments",
+    "scale": "40 m × 40 m area",
+    "mobility": "Dynamic (mobile platform with moving pedestrians and vehicles)",
+    "node_density": "not mentioned",
+    "materials": [
+      "Wall columns",
+      "Vehicles",
+      "Concrete"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "Velodyne VLP-16 3-D LiDAR",
+      "Time Domain UWB PulsON440",
+      "Leica TS50 automatic tracking total station"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Partial (UWB anchors required, LiDAR on-board)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed positions in a rectangular layout",
+      "height_meters": "not mentioned",
+      "density": "4 anchors / 1600 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "High (dynamic mobile platform)",
+      "wearable": false,
+      "placement": "Mounted on an integrated experimental platform (plumb line with LiDAR)"
+    },
+    "gateways": {
+      "existence": "no data",
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": false,
+      "obstacles": [
+        "Wall columns",
+        "Parked vehicles",
+        "Pedestrians"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "On-board (Intel i7-10875H CPU @ 2.30 GHz)",
+    "coordination": "Tightly coupled integration",
+    "scalability": "not mentioned",
+    "recalibration": "not specified",
+    "environment_model": "3-D LiDAR point cloud map (LeGO-LOAM)"
+  },
+  "localization_method": {
+    "measurement": [
+      "TW-TOF",
+      "LiDAR scan-to-map matching",
+      "Plücker coordinates for collision detection"
+    ],
+    "estimation": [
+      "Robust Extended Kalman Filter (REKF)",
+      "LeGO-LOAM",
+      "Levenberg-Marquardt (L-M) method"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "ROS (Robot Operating System)"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE of 0.094 m (plane), 0.066 m (X), 0.067 m (Y)",
+    "latency": "Average runtime 602.657 ms (LiDAR-SLAM: 560.849 ms, NI: 41.099 ms, TC: 0.017 ms)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Real-time NLOS identification and exclusion"
+  },
+  "limitations": {
+    "limitation_name": "Computational complexity of LiDAR-SLAM",
+    "intensity": "High"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experimental validation",
+    "environment": "Underground shopping mall and hospital parking lots",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "Moderate (requires spatial calibration and anchor deployment)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (dynamic obstacle detection using point clouds)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Autonomous driving",
+      "Intelligent transportation",
+      "Warehousing logistics",
+      "Smart parking"
+    ]
+  }
+}

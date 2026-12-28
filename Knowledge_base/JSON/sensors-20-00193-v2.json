@@ -1,0 +1,199 @@
+{
+  "metadata": {
+    "paper_title": "A Robust PDR / UWB Integrated Indoor Localization Approach for Pedestrians in Harsh Environments",
+    "authors": [
+      "Haibin Tong",
+      "Ning Xin",
+      "Xianli Su",
+      "Tengfeng Chen",
+      "Jingjing Wu"
+    ],
+    "year": 2020,
+    "venue": "Sensors",
+    "domain": "Indoor localization",
+    "application": "Pedestrian localization in industrial and construction environments"
+  },
+  "scenario": {
+    "environment": "Harsh indoor environments with NLoS and multipath interference",
+    "use_case": "Pedestrian tracking and safety monitoring in industrial/construction sites",
+    "scale": "Small park (experimental area), UWB range up to 212 meters",
+    "mobility": "Pedestrian",
+    "node_density": "3 beacon nodes in the experimental area",
+    "materials": [
+      "trees",
+      "architectural models"
+    ],
+    "interferences": [
+      "Non-Line-of-Sight (NLoS) propagation",
+      "multipath refraction",
+      "electromagnetic fields from large devices"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB",
+      "LoRa",
+      "WiFi"
+    ],
+    "sensors": [
+      "3-axis accelerometer",
+      "3-axis gyroscope",
+      "3-axis magnetometer",
+      "Inertial Measurement Unit (IMU)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated infrastructure (Beacon Nodes and Middleware)",
+    "hardware_used": [
+      {
+        "device_name": "Tag Node (TN)",
+        "role": "mobile target",
+        "manufacturer": "not specified",
+        "model": "MPU9250 (IMU), DW1000 (UWB)",
+        "quantity": 1
+      },
+      {
+        "device_name": "Beacon Node (BN)",
+        "role": "anchor",
+        "manufacturer": "not specified",
+        "model": "DW1000 (UWB)",
+        "quantity": 3
+      },
+      {
+        "device_name": "Middleware",
+        "role": "gateway",
+        "manufacturer": "not specified",
+        "model": "LoRa/WiFi enabled",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed at known coordinates surrounding the localization area",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "high",
+      "wearable": true,
+      "placement": "arm, hat, trouser, or jacket's pocket"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "between BNs and server",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "trees",
+        "models"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "distributed (PDR on TN, fusion and final processing on server)",
+    "coordination": "TN initiates UWB communication with BN via DS-TWR",
+    "scalability": "not mentioned",
+    "recalibration": "adaptive (UWB training PDR parameters online)",
+    "environment_model": "2D Cartesian coordinates"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOF",
+      "RSS",
+      "acceleration",
+      "angular velocity",
+      "magnetic field"
+    ],
+    "estimation": [
+      "Least Squares Method (LSM)",
+      "Pedestrian Dead Reckoning (PDR)",
+      "Step Detection",
+      "Stride Length Estimation",
+      "Heading Determination"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Kalman filter",
+        "purpose": "smoothing",
+        "how_used": "Used to smooth the location results of UWB-based positioning"
+      },
+      {
+        "filter_name": "K-means clustering",
+        "purpose": "state classification",
+        "how_used": "Used to distinguish between walking and standing states based on acceleration magnitude"
+      },
+      {
+        "filter_name": "AHRS",
+        "purpose": "orientation estimation",
+        "how_used": "Calculates yaw, pitch, and roll from IMU data"
+      },
+      {
+        "filter_name": "Weighted average algorithm",
+        "purpose": "sensor fusion",
+        "how_used": "Fuses UWB and PDR coordinates using weights adjusted by UWB communication status"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB (IEEE 802.15.4a)",
+      "LoRa",
+      "WiFi"
+    ],
+    "mac_layer": [
+      "polling (LoRa communication)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.71 meters (average error in Case 2), 1.3 meters / 100 meters (offset error in Case 1)",
+    "latency": "1 Hz (UWB update rate), 20 Hz (IMU sampling rate)",
+    "energy_profile": "high power consumption mentioned for Tag Node due to processing and bandwidth",
+    "scalability_nodes": "not mentioned",
+    "cost": "low-cost MEMS IMU",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "designed to handle both LoS and NLoS conditions"
+  },
+  "limitations": {
+    "limitation_name": "Tag Node power consumption",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental hardware implementation",
+    "environment": "outdoor park with specific NLoS/LoS zones",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low-cost",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial safety",
+      "Construction site localization",
+      "Harsh indoor environments",
+      "Pedestrian navigation"
+    ]
+  }
+}

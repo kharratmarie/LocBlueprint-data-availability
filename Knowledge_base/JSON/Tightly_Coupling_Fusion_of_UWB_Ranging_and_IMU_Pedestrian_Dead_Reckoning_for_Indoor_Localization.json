@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "paper_title": "Tightly Coupling Fusion of UWB Ranging and IMU Pedestrian Dead Reckoning for Indoor Localization",
+    "authors": [
+      "Rashid Ali",
+      "Ran Liu",
+      "Anand Nayyar",
+      "Basit Qureshi",
+      "Zhiqiang Cao"
+    ],
+    "year": 2021,
+    "venue": "IEEE Access",
+    "domain": "Indoor Localization",
+    "application": "Pedestrian navigation (libraries, parking lots, warehouses, shopping malls, hospitals, fire emergency)"
+  },
+  "scenario": {
+    "environment": "Indoor (robotics laboratory corridor)",
+    "use_case": "Pedestrian tracking and positioning",
+    "scale": "300 x 150 x 50 cm",
+    "mobility": "Pedestrian walking (linear, circular, acceleration, deceleration, uniform motion)",
+    "node_density": "≈0.88 anchors/m²",
+    "materials": [
+      "metallic structures",
+      "motors"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "3-axis accelerometer",
+      "3-axis gyroscope",
+      "MEMS-IMU"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed anchors with a mobile tag"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Placed near the gait trajectory",
+      "height_meters": 0.48,
+      "density": "4 anchors / 4.5 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": true,
+      "placement": "Top of the right foot / shoe-mounted"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "Human bodies",
+        "NLOS situations"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "On-device (STM32F407 microcomputer platform)",
+    "coordination": "Tightly coupled fusion",
+    "scalability": "not mentioned",
+    "recalibration": "not specified",
+    "environment_model": "2D navigation plane"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOF",
+      "TWR",
+      "SDS-TWR",
+      "Pseudo-range",
+      "Angular velocity",
+      "Acceleration"
+    ],
+    "estimation": [
+      "Extended Kalman filter (EKF)",
+      "Adaptive Kalman filter (AKF)",
+      "Least-squares (LS)",
+      "Zero-velocity updates (ZUPT)",
+      "Pedestrian dead reckoning (PDR)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB (MAX2000/DWM1000)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "11 cm",
+    "latency": "not specified",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "Low-cost (MEMS and DWM1000)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Handles both LOS and NLOS"
+  },
+  "limitations": {
+    "limitation_name": "Height direction positioning",
+    "intensity": "Poor performance"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental validation and simulation",
+    "environment": "Laboratory corridor",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low-cost",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (mitigates NLOS via AKF)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Libraries",
+      "Parking lots",
+      "Warehouses",
+      "Shopping malls",
+      "Patient tracking in hospitals",
+      "Fire emergency in a building"
+    ]
+  }
+}

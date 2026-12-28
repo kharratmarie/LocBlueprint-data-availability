@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "paper_title": "A Dynamic UKF-Based UWB/Wheel Odometry Tightly Coupled Approach for Indoor Positioning",
+    "authors": [
+      "Ang Liu",
+      "Jianguo Wang",
+      "Shiwei Lin",
+      "Xiaoying Kong"
+    ],
+    "year": 2024,
+    "venue": "Electronics",
+    "domain": "Indoor Positioning Systems (IPS)",
+    "application": "Wheeled robots and Automatic Guided Vehicles (AGVs)"
+  },
+  "scenario": {
+    "environment": "Indoor corridor",
+    "use_case": "Positioning of wheeled robots in harsh NLOS environments",
+    "scale": "Approx. 17m x 4m area",
+    "mobility": "Mobile",
+    "node_density": "not mentioned",
+    "materials": [
+      "Carpet",
+      "Walls",
+      "Furniture"
+    ],
+    "interferences": [
+      "Non-line-of-sight (NLOS)",
+      "Human shading",
+      "Multipath propagation",
+      "Geometric distribution effects"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "Wheel odometer",
+      "UWB"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Medium",
+    "hardware_used": [
+      {
+        "device_name": "UWB module",
+        "role": "Anchor and Tag",
+        "manufacturer": "Decawave",
+        "model": "DW1000",
+        "quantity": 5
+      },
+      {
+        "device_name": "Mobile Robot",
+        "role": "Positioning target and odometer source",
+        "manufacturer": "not specified",
+        "model": "Turtlebot2",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed at specific coordinates",
+      "height_meters": 1.87,
+      "density": "4 anchors / 68 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": false,
+      "placement": "Mounted on top of the robot"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "Walls",
+        "Cabinet",
+        "Pedestrians"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Tightly coupled integration",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "2D plane"
+  },
+  "localization_method": {
+    "measurement": [
+      "Two-way ranging (TWR)",
+      "Time of Flight (TOF)",
+      "Odometry position"
+    ],
+    "estimation": [
+      "Dynamic Unscented Kalman Filter (DUKF)",
+      "Least squares method"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Unscented Kalman Filter (UKF)",
+        "purpose": "Sensor fusion",
+        "how_used": "Fuses UWB ranging data and wheeled odometer data with dynamic noise adjustment"
+      },
+      {
+        "filter_name": "Sliding window algorithm",
+        "purpose": "NLOS identification",
+        "how_used": "Detects outliers in the difference between odometer-calculated distances and UWB measurements"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "nanosecond-level pulse signals"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE: 7.5 cm, Mean error: 8.5 cm",
+    "latency": "UWB sampling frequency 3 Hz, Odometer frequency 20 Hz",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 0,
+    "cost": "Low-cost",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Harsh NLOS (supports positioning with only one LOS anchor)"
+  },
+  "limitations": {
+    "limitation_name": "Minimum LOS Anchor Requirement",
+    "intensity": "Requires at least one LOS UWB anchor point to maintain accuracy"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Real indoor corridor with wall obstructions and human interference",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low",
+    "installation_effort": "not specified",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor robotics",
+      "Automatic Guided Vehicles (AGV)",
+      "Smart devices",
+      "Internet of Things (IoT)"
+    ]
+  }
+}

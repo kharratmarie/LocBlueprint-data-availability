@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "paper_title": "Precise, Low-Cost, and Large-Scale Indoor Positioning System Based on Audio Dual-Chirp Signals",
+    "authors": [
+      "Zuoya Liu",
+      "Ruizhi Chen",
+      "Feng Ye",
+      "Lixiong Huang",
+      "Guangyi Guo",
+      "Shihao Xu",
+      "Danni Chen",
+      "Liang Chen"
+    ],
+    "year": 2023,
+    "venue": "IEEE Transactions on Vehicular Technology",
+    "domain": "Indoor Localization",
+    "application": "Mobile device positioning and tracking (trailers, badges, helmets), navigation, precision marketing"
+  },
+  "scenario": {
+    "environment": "Indoor (Office, Badminton court, Airport, Mall)",
+    "use_case": "Tracking moving targets",
+    "scale": "Large-scale (> 1000 m²)",
+    "mobility": "Dynamic (pedestrians/targets moving up to 5 m/s)",
+    "node_density": "Sparse",
+    "materials": [
+      "Desks",
+      "Heavy walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "RF (CC1101)",
+      "Bluetooth (NRF52832)"
+    ],
+    "sensors": [
+      "MEMS Microphone (MSM261S4030H0)",
+      "RF receiver"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated hardware (transmitters)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Sidewall or ceiling corners",
+      "height_meters": 3.6,
+      "density": "4 anchors / 1012 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Dynamic",
+      "wearable": true,
+      "placement": "Hand-held or placed on target (e.g., chest height ~1.2m)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "Desks",
+        "Walls",
+        "Human body"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Edge-based (on receiver)",
+    "coordination": "Centralized (Master-Slave synchronization)",
+    "scalability": "Unlimited receivers",
+    "recalibration": "Long-term effective after initial installation",
+    "environment_model": "2D Cartesian coordinate system"
+  },
+  "localization_method": {
+    "measurement": [
+      "ToF (Time of Flight)",
+      "RF-Acoustic synchronization"
+    ],
+    "estimation": [
+      "Extended Kalman Filter (EKF)",
+      "Generalized Cross-Correlation (GCC)",
+      "First Extremum-based Matched Filter (FEMF)"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "TDMA"
+    ],
+    "network": [
+      "Wireless RF synchronization"
+    ],
+    "application": [
+      "BLE (Bluetooth Low Energy)"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.38 m (office) to 0.67 m (dynamic large scale court)",
+    "latency": "4 Hz update rate (250 ms)",
+    "energy_profile": "Low power (3.7V Li-battery for transmitters)",
+    "scalability_nodes": 4,
+    "cost": "Low-cost ($39.99 for 4 transmitters and 1 receiver)",
+    "cost_value": 39.99
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Strongly preferred (NLOS affects accuracy)"
+  },
+  "limitations": {
+    "limitation_name": "NLOS and human body shielding",
+    "intensity": "High"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental prototype",
+    "environment": "Badminton court and small office",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "$7.03 per transmitter",
+    "installation_effort": "Low (Easy deployment on walls/ceilings)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (robust to audio noise/reverberation)",
+    "node_failure_tolerance": false,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Airports",
+      "High-speed rail stations",
+      "Exhibition halls",
+      "Shopping malls",
+      "Sports centers"
+    ]
+  }
+}

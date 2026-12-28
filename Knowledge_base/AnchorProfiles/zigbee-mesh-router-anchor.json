@@ -1,0 +1,23 @@
+{
+  "type": "anchor_profile",
+  "technology": "ZigBee",
+  "anchor_variant": "ZigBee Mesh Router",
+  "title": "ZigBee / 802.15.4 Mesh Router Anchor – 2025-2026",
+  "source": "TI, Silicon Labs",
+  "content": "Router ZigBee utilisé comme anchor dans un réseau mesh. Excellente scalabilité et très faible consommation.",
+  "key_facts": {
+    "cost_per_anchor_usd": "12 - 45",
+    "coverage_per_anchor_m2": "50 - 200",
+    "recommended_density": "1 router every 50-150 m² (mesh extends)",
+    "accuracy_contribution": "1 - 5 m",
+    "deployment_height_m": "1.5 - 3",
+    "power_supply": "USB or DC",
+    "power_consumption_w": "0.2 - 1.2",
+    "synchronization_needed": "low",
+    "max_tags_supported": "200 - 1000+",
+    "typical_update_rate_hz": "0.1 - 2",
+    "installation_difficulty": "low",
+    "best_for": "industrial sites, smart buildings, large scale",
+    "limitations": "Limited accuracy"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "metadata": {
+    "paper_title": "NLOS Identification Based UWB and PDR Hybrid Positioning System",
+    "authors": [
+      "Dae-Ho Kim",
+      "Jae-Young Pyun"
+    ],
+    "year": 2021,
+    "venue": "IEEE Access",
+    "domain": "Indoor Positioning",
+    "application": "Indoor location-based services (LBS)"
+  },
+  "scenario": {
+    "environment": "General indoor environment (laboratory and corridor)",
+    "use_case": "Pedestrian indoor positioning",
+    "scale": "Approx. 12m x 5m indoor area",
+    "mobility": "Pedestrian walking",
+    "node_density": "4 anchors in ~52 m²",
+    "materials": [
+      "concrete walls",
+      "furniture",
+      "compartments"
+    ],
+    "interferences": [
+      "Non-Line-of-Sight (NLOS) conditions",
+      "Multipath propagation",
+      "Signal attenuation"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB (Ultra-wideband)",
+      "Bluetooth"
+    ],
+    "sensors": [
+      "Accelerometer",
+      "Gyroscope",
+      "Magnetometer"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Pre-deployed UWB anchors",
+    "hardware_used": [
+      {
+        "device_name": "Tag device",
+        "role": "Positioning target",
+        "manufacturer": "Custom developed (Chosun University)",
+        "model": "Integrated UWB/IMU/MCU module",
+        "quantity": 1
+      },
+      {
+        "device_name": "UWB Anchor",
+        "role": "Fixed reference point",
+        "manufacturer": "Decawave",
+        "model": "EVB1000",
+        "quantity": 4
+      },
+      {
+        "device_name": "UWB Module",
+        "role": "Wireless communication and ranging",
+        "manufacturer": "Decawave",
+        "model": "DWM1000",
+        "quantity": 5
+      },
+      {
+        "device_name": "IMU Module",
+        "role": "Inertial measurement",
+        "manufacturer": "E2BOX",
+        "model": "EBIMU-9DOF",
+        "quantity": 1
+      },
+      {
+        "device_name": "Microcontroller",
+        "role": "Main control/fusion processing",
+        "manufacturer": "STMicroelectronics",
+        "model": "STM32F407",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Pre-installed waypoints",
+      "height_meters": 1.8,
+      "density": "4 anchors / 52 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "pedestrian movement",
+      "wearable": true,
+      "placement": "Held at chest height (1.4m)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "concrete walls",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "On-device (main controller on tag)",
+    "coordination": "Two-Way Ranging (TWR) for UWB",
+    "scalability": "Lightweight implementation",
+    "recalibration": "PDR drift is calibrated by UWB",
+    "environment_model": "2D Cartesian coordinate system"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOA (Time of Arrival)",
+      "Acceleration",
+      "Angular Velocity",
+      "Magnetic intensity"
+    ],
+    "estimation": [
+      "Least Squares (LS)",
+      "Trilateration",
+      "Kalman Filter (KF)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Kalman Filter (NI-KF)",
+        "purpose": "Sensor fusion of UWB and PDR",
+        "how_used": "Integrates PDR for prediction and UWB for correction with dynamic measurement noise covariance based on NLOS identification"
+      },
+      {
+        "filter_name": "NLOS Identification",
+        "purpose": "Identify channel conditions",
+        "how_used": "Analyzes CIR (FSL and RSL) to classify signal as LOS or NLOS and adjust KF weights"
+      },
+      {
+        "filter_name": "Peak Detection",
+        "purpose": "Step detection for PDR",
+        "how_used": "Analyzes acceleration peaks to count pedestrian steps"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "IEEE 802.15.4-2011 (UWB)",
+      "IEEE 802.15.8-2017"
+    ],
+    "mac_layer": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE 0.25 m (Weak NLOS), 0.4266 m (Hard NLOS)",
+    "latency": "280 ms (TWR duration)",
+    "energy_profile": "Low power via practical DS-TWR message exchange",
+    "scalability_nodes": 4,
+    "cost": "not specified",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Designed to handle both LOS and NLOS"
+  },
+  "limitations": {
+    "limitation_name": "PDR Drift / UWB Fluctuation",
+    "intensity": "Accumulated error over time (PDR) and significant error in through-the-wall environments (UWB)"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world testbed experiments",
+    "environment": "Laboratory and corridor with furniture and concrete walls",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "High (UWB infrastructure)",
+    "installation_effort": "Medium (requires pre-deployed fixed anchors)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (specifically addresses NLOS changes)",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor object search",
+      "Entertainment",
+      "Advertising",
+      "Marketing",
+      "General LBS"
+    ]
+  }
+}

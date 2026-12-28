@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "paper_title": "Resilient tightly coupled INS/UWB integration method for indoor UAV navigation under challenging scenarios",
+    "authors": [
+      "Qian Meng",
+      "Yang Song",
+      "Sheng-ying Li",
+      "Yuan Zhuang"
+    ],
+    "year": 2023,
+    "venue": "Defence Technology",
+    "domain": "Indoor UAV Navigation",
+    "application": "Simultaneous localization and mapping (SLAM), wireless communication, context awareness, defense and rescue, underground mining, warehouse management, reconnaissance and surveillance"
+  },
+  "scenario": {
+    "environment": "Indoor building environment with challenging obstacles",
+    "use_case": "Indoor high-precision UAV navigation under signal block and reflection scenarios",
+    "scale": "not mentioned",
+    "mobility": "High (flying UAV platform)",
+    "node_density": "not mentioned",
+    "materials": [
+      "walls",
+      "furniture",
+      "blackboards",
+      "televisions"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "Accelerometer",
+      "Gyroscope",
+      "IMU (Xsens Mti-10)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed infrastructure (anchors)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Optimal Vertical Dilution of Precision (VDOP)",
+      "height_meters": -1,
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "Mounted on UAV platform"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": -1
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "furniture",
+        "blackboards",
+        "televisions"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Tightly coupled integration",
+    "coordination": "not mentioned",
+    "scalability": "IMU pre-integration reduces computational burden",
+    "recalibration": "Resilient stochastic adjustment via deep learning",
+    "environment_model": "Factor graph optimization"
+  },
+  "localization_method": {
+    "measurement": [
+      "Range",
+      "RSSI (fp_rssi, rx_rssi)"
+    ],
+    "estimation": [
+      "Factor Graph Optimization (FGO)",
+      "Convolutional Neural Networks (CNNs)",
+      "IMU Pre-integration",
+      "Levenberg-Marquardt algorithm"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB (3.7 - 6.7 GHz)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "Robot Operating System (ROS)"
+    ]
+  },
+  "performance": {
+    "accuracy": "Overall error mean: 0.038 m; standard deviation: 0.017 m",
+    "latency": "IMU latency < 2 ms",
+    "energy_profile": "low-power consumption",
+    "scalability_nodes": -1,
+    "cost": "low cost",
+    "cost_value": -1
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "Non-line-of-sight (NLOS) and multipath effect presence"
+  },
+  "limitations": {
+    "limitation_name": "UWB signal block and reflection",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental flight tests",
+    "environment": "Actual indoor building scenario with artificial obstacles",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Defense",
+      "Rescue",
+      "Underground mining",
+      "Warehouse management",
+      "UAV indoor navigation"
+    ]
+  }
+}

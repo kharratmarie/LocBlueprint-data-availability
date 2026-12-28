@@ -1,0 +1,28 @@
+{
+  "type": "overview",
+  "title": "ZigBee / IEEE 802.15.4 (non-UWB) for Indoor Localization – typical values 2024–2026",
+  "source": "synthesized from TI, Silicon Labs, industrial WSN literature",
+  "content": "IEEE 802.15.4 (ZigBee, Thread, 6LoWPAN variants) is widely used in industrial/building sensor networks. RSSI-based localization: 1–5 m typical. Supports large mesh networks (hundreds/thousands of nodes). Extremely low power — battery life 2–10 years at low duty cycle. Node cost $4–15, coordinator/router $15–50. Good penetration and reliability in industrial settings. Accuracy limited compared to UWB/BLE AoA. Often used in hybrid systems or where mesh + long battery life is critical (factories, smart buildings, agriculture).",
+  "key_facts": {
+    "typical_accuracy": "1–5 m",
+    "best_reported_accuracy": "~0.8–2 m (with filtering)",
+    "operating_frequency": "2.4 GHz & Sub-GHz (868/915 MHz)",
+    "bandwidth": "2 MHz (2.4 GHz), narrower Sub-GHz",
+    "typical_interference_sensitivity": "high (2.4 GHz – Wi-Fi/BLE), low (Sub-GHz)",
+    "multipath_resistance": "medium (Sub-GHz better)",
+    "line_of_sight_requirement": "low–medium",
+    "cost_per_node_usd": "4–15",
+    "cost_per_router_usd": "15–50",
+    "battery_life_years_low_rate": "2–10",
+    "network_size": "hundreds to thousands of nodes",
+    "coverage_per_node_m2": "50–200 (mesh extends)",
+    "deployment_density_needs": "1 router / 50–150 m²",
+    "update_rate_hz_typical": "0.1–2",
+    "latency_ms_typical": "100–1000",
+    "robustness_to_obstacles": "medium-high (Sub-GHz)",
+    "typical_hardware_components": "802.15.4 SoC (TI CC2652, Silicon Labs EFR32), coin/button cell",
+    "security_aspects": "good (AES-128, network key)",
+    "hybrid_potential": "medium-high – fuses with BLE, UWB, LoRaWAN",
+    "best_use_case": "industrial WSN, long-life battery deployments, smart buildings"
+  }
+}

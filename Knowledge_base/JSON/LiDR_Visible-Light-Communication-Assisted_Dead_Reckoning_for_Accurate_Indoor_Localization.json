@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "paper_title": "LiDR: Visible-Light-Communication-Assisted Dead Reckoning for Accurate Indoor Localization",
+    "authors": [
+      "Babar Hussain",
+      "Yiru Wang",
+      "Runzhou Chen",
+      "Hoi Chuen Cheng",
+      "C. Patrick Yue"
+    ],
+    "year": 2022,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor Localization",
+    "application": "Pedestrian indoor navigation"
+  },
+  "scenario": {
+    "environment": "Large-scale indoor venues such as airports, shopping malls, hospitals, and warehouses",
+    "use_case": "Smartphone-based pedestrian navigation",
+    "scale": "450 m² laboratory and 150 m walking track",
+    "mobility": "Pedestrian walking",
+    "node_density": "1 anchor every 5–15 meters",
+    "materials": [
+      "Metallic structures",
+      "Electrical appliances"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Visible Light Communication (VLC)",
+      "Optical Camera Communication (OCC)"
+    ],
+    "sensors": [
+      "CMOS Image Sensor",
+      "Accelerometer",
+      "Gyroscope",
+      "Magnetometer"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated (LED lights with VLC capability)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Ceiling-mounted grid",
+      "height_meters": 2.7,
+      "density": "1 anchor every 15 meters",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Pedestrian walking",
+      "wearable": false,
+      "placement": "Hand-held (active navigation mode)"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Cloud-based backend server",
+      "coverage_area_m2": 450
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "Human body (head blocking FoV)",
+        "Metallic objects",
+        "Line-of-sight blockage"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (edge-based smartphone processing and cloud-based parameter storage)",
+    "coordination": "Cloud-assisted",
+    "scalability": "High (addresses device heterogeneity and user diversity without pre-training)",
+    "recalibration": "Dynamic (VLP recalibrates PDR parameters)",
+    "environment_model": "Digital map"
+  },
+  "localization_method": {
+    "measurement": [
+      "Angle of Arrival (AoA)",
+      "Image projection geometry",
+      "Inertial sensing (Step detection)",
+      "Light shape geometry"
+    ],
+    "estimation": [
+      "Pedestrian Dead Reckoning (PDR)",
+      "Visible Light Positioning (VLP)",
+      "Weinberg model"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Optical Camera Communication (OCC)",
+      "Rolling shutter effect"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "Android API",
+      "Cloud-based remote server API"
+    ]
+  },
+  "performance": {
+    "accuracy": "< 0.7 m",
+    "latency": "16 ms processing time per frame",
+    "energy_profile": "not specified",
+    "scalability_nodes": 1,
+    "cost": "Low-cost implementation",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Required for VLC positioning"
+  },
+  "limitations": {
+    "limitation_name": "Line-of-sight blockage and circular light sources",
+    "intensity": "VLP fails during blockage; heading correction fails for circular lights"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-time experimental evaluation",
+    "environment": "Laboratory and walking track",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low",
+    "installation_effort": "Low (integrated into standard LED drivers)",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Airports",
+      "Train stations",
+      "Shopping malls",
+      "Hospitals",
+      "Warehouses",
+      "Smart buildings"
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "paper_title": "Accuracy Analysis of the Indoor Location System Based on Bluetooth Low-Energy RSSI Measurements",
+    "authors": [
+      "Dariusz Janczak",
+      "Wojciech Walendziuk",
+      "Maciej Sadowski",
+      "Andrzej Zankiewicz",
+      "Krzysztof Konopko",
+      "Adam Idzkowski"
+    ],
+    "year": 2022,
+    "venue": "Energies",
+    "domain": "Indoor localization",
+    "application": "Building evacuation management system"
+  },
+  "scenario": {
+    "environment": "Indoor (University building corridor and lobby)",
+    "use_case": "Evacuation guidance and tracking",
+    "scale": "Local (approximately 30-40 meter area)",
+    "mobility": "Mobile (evacuating person)",
+    "node_density": "7 nodes spaced at 6–12 m intervals",
+    "materials": [
+      "Metal elevator shaft",
+      "Metal handrail",
+      "Building walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Low-budget using ESP32 modules"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Along corridors and lobby walls",
+      "height_meters": 2.7,
+      "density": "1 anchor every 6–12 meters",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": true,
+      "placement": "Wristband worn on hand"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "Metal structures",
+        "Elevator shaft",
+        "Metal railing"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized on PC (AMD Ryzen 5)",
+    "coordination": "not specified",
+    "scalability": "Extensive real-time system possible due to low computational load",
+    "recalibration": "not mentioned",
+    "environment_model": "Log-normal path loss model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Proximity detection (nearest locator node)",
+      "Moving window averaging filter"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Bluetooth Low Energy (BLE)"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "CSV batch processing",
+      "Real-time estimation procedure"
+    ]
+  },
+  "performance": {
+    "accuracy": "Mean error approx. 3.5 m; <10 m error with 97.4% probability",
+    "latency": "Processing time approx. 35 µs; Sampling period 1 s",
+    "energy_profile": "Low power (BLE and ESP32)",
+    "scalability_nodes": "no data",
+    "cost": "Low cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Sensitive to perpendicular corridor blocking; tolerates partial shading"
+  },
+  "limitations": {
+    "limitation_name": "RSSI stochastic fluctuations",
+    "intensity": "Coarse positioning accuracy"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental tests in real indoor environment",
+    "environment": "Third floor of a university building",
+    "baseline_comparison": false
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low (low-budget electronic modules)",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Filtering reduces variance from multipath and interference",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Evacuation management",
+      "Industry 4.0",
+      "Warehouse tracking",
+      "Healthcare facilities"
+    ]
+  }
+}

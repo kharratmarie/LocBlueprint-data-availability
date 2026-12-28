@@ -1,0 +1,182 @@
+{
+  "metadata": {
+    "paper_title": "RSSI and Machine Learning-Based Indoor Localization Systems for Smart Cities",
+    "authors": [
+      "R. M. M. R. Rathnayake",
+      "Madduma Wellalage Pasan Maduranga",
+      "Valmik Tilwari",
+      "Maheshi B. Dissanayake"
+    ],
+    "year": 2023,
+    "venue": "Eng",
+    "domain": "Indoor Localization and Navigation",
+    "application": "Smart cities, IoT, Location-Based Services (LBS)"
+  },
+  "scenario": {
+    "environment": "Indoor environments",
+    "use_case": "Asset monitoring, inventory control, healthcare, emergency response, autonomous robots, seamless navigation, and supermarket cart movement",
+    "scale": "Smart city scale / Building level",
+    "mobility": "Fast-moving objects and individuals, autonomous robots, and pedestrian movement",
+    "node_density": "not specified",
+    "materials": [
+      "Construction materials",
+      "Walls",
+      "Thick vegetation",
+      "Metals",
+      "Metallic objects"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi",
+      "ZigBee",
+      "RFID",
+      "Bluetooth Low Energy (BLE)",
+      "Ultra-Wide Band (UWB)",
+      "Long-Range Radio (LoRa)",
+      "Sigfox",
+      "Near-Field Communication (NFC)",
+      "Cellular Networks (3G, LTE, 5G)"
+    ],
+    "sensors": [
+      "RSSI",
+      "Infrared (IR)",
+      "LiDAR",
+      "Cameras",
+      "Wearables",
+      "Bluetooth Beacons",
+      "RFID tags",
+      "NFC tags"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Varies from existing infrastructure (Wi-Fi/Bluetooth) to dedicated deployments (UWB/RFID)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Best possible locations to maximize connectivity, data collection, and coverage",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": true,
+      "placement": "Attached to users, individuals, autonomous robots, or supermarket carts"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": true,
+      "obstacles": [
+        "Walls",
+        "Buildings",
+        "Tunnels",
+        "Bridges",
+        "Moving objects",
+        "Furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Cloud-based services and local node processing",
+    "coordination": "Centralized via base stations or gateways (e.g., Sigfox Cloud)",
+    "scalability": "Scalable for large datasets using machine learning algorithms",
+    "recalibration": "Ongoing calibration and monitoring for CSI; fingerprinting requires initial calibration",
+    "environment_model": "Fingerprinting-based reference maps, triangulation models, and channel state information models"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "POA",
+      "PDOA",
+      "RSRP",
+      "RSRQ",
+      "CSI",
+      "TOA",
+      "TDOA",
+      "RTT",
+      "ADOA",
+      "DOA",
+      "AOA"
+    ],
+    "estimation": [
+      "k-Nearest Neighbor (kNN)",
+      "Support Vector Machine (SVM)",
+      "Decision Tree",
+      "Extra Tree",
+      "Random Forest",
+      "Neural Network (NN)",
+      "Feed-Forward Neural Network (FFNN)",
+      "Fingerprinting",
+      "Triangulation"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11",
+      "IEEE 802.15.4",
+      "IEEE 802.11a/b/g/n/ac/ax",
+      "ISM frequency space"
+    ],
+    "network": [
+      "Point-to-point",
+      "Point-to-multipoint",
+      "Mesh",
+      "Broadcasting",
+      "Cellular"
+    ],
+    "application": [
+      "Location-Based Services (LBS)",
+      "Automatic Identification and Data Capture (AIDC)"
+    ]
+  },
+  "performance": {
+    "accuracy": "Sub-meter (BLE/UWB)",
+    "latency": "Low latency (UWB/ADOA)",
+    "energy_profile": "Low-power consumption for BLE, Zigbee, Sigfox, and LoRa",
+    "scalability_nodes": "not specified",
+    "cost": "Varies (Low-cost for BLE/Wi-Fi/RSSI, high-cost for UWB hardware)",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "Required for POA, IR, and AOA; not strictly required for UWB, TDOA, or RSSI"
+  },
+  "limitations": {
+    "limitation_name": "Signal interference and environmental variability",
+    "intensity": "High"
+  },
+  "validation_context": {
+    "evaluation_type": "Comprehensive review and performance comparison",
+    "environment": "General indoor scenarios",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Varies (BLE Beacons are inexpensive; UWB/RFID infrastructure is expensive)",
+    "installation_effort": "Simple for RSSI/Wi-Fi; high for TDOA/UWB synchronization",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Moderate (ML helps adapt, but RSSI remains sensitive)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "true"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Healthcare",
+      "Asset Tracking",
+      "Emergency Response",
+      "Autonomous Robots",
+      "Inventory Control",
+      "Smart Buildings",
+      "Smart Cities"
+    ]
+  }
+}

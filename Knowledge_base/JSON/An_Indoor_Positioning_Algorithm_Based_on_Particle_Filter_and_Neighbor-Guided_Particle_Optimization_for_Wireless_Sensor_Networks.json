@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "paper_title": "An Indoor Positioning Algorithm Based on Particle Filter and Neighbor-Guided Particle Optimization for Wireless Sensor Networks",
+    "authors": [
+      "Ning Zhou",
+      "Qianyu Liu",
+      "Yuchen Yang",
+      "Dun Wu",
+      "Guang Gao",
+      "Shaogang Lei",
+      "Sen Yang"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Positioning",
+    "application": "People tracking in airports, goods tracking in intelligent warehouses, machine guidance in smart factories"
+  },
+  "scenario": {
+    "environment": "Atrium and Laboratory/Office",
+    "use_case": "Target tracking and pedestrian positioning",
+    "scale": "9.6 m × 6.4 m",
+    "mobility": "Dynamic (random-walk motion model)",
+    "node_density": "6 sensors in 61.44 m² (Atrium), 4 sensors (Lab)",
+    "materials": [
+      "smooth tiles",
+      "building roofs",
+      "walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "UWB tag",
+      "UWB sensors",
+      "Total station (for validation)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Dedicated infrastructure (anchors on walls)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed on walls",
+      "height_meters": "not specified",
+      "density": "≈1 anchor / 10 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Dynamic",
+      "wearable": true,
+      "placement": "Trolley (Test B), Hat (Test C)"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "southwest/northwest side obstacles",
+        "ground multipath"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (MATLAB on PC)",
+    "coordination": "not mentioned",
+    "scalability": "Affordable computation load for real-time applications",
+    "recalibration": "Exponential function-based distance-dependent systematic error model",
+    "environment_model": "3-D state vector (position and velocity)"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOA",
+      "AOA",
+      "Azimuth",
+      "Elevation"
+    ],
+    "estimation": [
+      "Particle Filter",
+      "Adaptive Neighbor-Guided Particle Optimization",
+      "Bayesian Estimation"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB"
+    ],
+    "network": [
+      "Wireless Sensor Networks (WSNs)"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "MRSE: 0.2045m (3-D); DRMSE: 0.1371m (2-D)",
+    "latency": "0.2585s - 0.2889s per position estimate",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 2000,
+    "cost": "affordable computation load",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "Evaluated in NLOS and multipath environments"
+  },
+  "limitations": {
+    "limitation_name": "Particle impoverishment",
+    "intensity": "High (addressed by proposed ANPO strategy)"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation and Experimental Validation",
+    "environment": "Atrium of Sir Peter Mansfield Building and Photogrammetry Lab (UNNC)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Resilient to NLOS and multipath errors via optimization strategy",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Airports",
+      "Intelligent warehouses",
+      "Smart factories",
+      "Indoor target tracking"
+    ]
+  }
+}

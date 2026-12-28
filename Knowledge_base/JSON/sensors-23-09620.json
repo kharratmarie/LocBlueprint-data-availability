@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "Indoor Localization System Based on RSSI-APIT Algorithm",
+    "authors": [
+      "Xiaoyan Shen",
+      "Boyang Xu",
+      "Hongming Shen"
+    ],
+    "year": 2023,
+    "venue": "Sensors",
+    "domain": "Wireless Sensor Networks (WSN)",
+    "application": "Security industry, mine personnel rescue, movement analysis in public places"
+  },
+  "scenario": {
+    "environment": "Indoor (complex scenarios including square areas and corridors)",
+    "use_case": "Larceny prevention, mine rescue, and resource allocation in malls/offices",
+    "scale": "100 m²",
+    "mobility": "mobile",
+    "node_density": "0.2 anchors / m²",
+    "materials": [
+      "walls",
+      "corners"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth"
+    ],
+    "sensors": [
+      "RSSI",
+      "Bluetooth chip"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Bluetooth-based sensor network"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Uniform and random distribution in square and corridor (L and C shape) layouts",
+      "height_meters": "no data",
+      "density": "0.2 anchors / m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "walls",
+        "corners"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not specified",
+    "coordination": "Wireless Sensor Network",
+    "scalability": "Enhanced by reducing the frequency of anchor calls",
+    "recalibration": "Offline training phase using an artificial neural network",
+    "environment_model": "Log-Normal signal attenuation model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "RSSI-APIT algorithm",
+      "Gaussian filtering",
+      "Back Propagation Neural Network (ANN)",
+      "Intra-triangle point test method"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Bluetooth"
+    ],
+    "network": [
+      "WSN (Wireless Sensor Network)"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "within 1.55 m",
+    "latency": "not mentioned",
+    "energy_profile": "Reduced overall operating cost by decreasing anchor calls",
+    "scalability_nodes": 30,
+    "cost": "reduction in operating cost and hardware expenses",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "Multipath effect and signal volatility",
+    "intensity": "high in complex corridor environments"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation using MATLAB",
+    "environment": "Simulated square area and corridor layouts",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low/medium (dependent on anchor count)",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "low (adaptability is poor for scenarios requiring anchor movement)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Security",
+      "Mine personnel rescue",
+      "Public space management",
+      "Shopping malls",
+      "Offices"
+    ]
+  }
+}

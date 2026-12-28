@@ -1,0 +1,28 @@
+{
+  "type": "overview",
+  "title": "Ultra-Wideband (UWB) for Indoor Localization – typical values 2024–2026",
+  "source": "synthesized from Qorvo, NXP, FiRa Consortium, Apple/Samsung ecosystem reports, market analyses 2025–2026",
+  "content": "UWB (IEEE 802.15.4z / FiRa) offers the highest commercial RF accuracy. Two-Way Ranging (TWR), TDoA, PDoA → 10–40 cm typical, <20 cm best. Extremely robust to multipath and NLOS (people/walls). High update rates possible. Tag cost $8–25, anchors $50–250. Coverage per anchor 20–60 m². Higher power than BLE → battery months to 1–2 years. Dominant for sub-meter needs (car keyless entry, industrial robots, secure access, hospital tracking).",
+  "key_facts": {
+    "typical_accuracy": "10–40 cm",
+    "best_reported_accuracy": "<10–20 cm",
+    "operating_frequency": "3.1–10.6 GHz (channel 5,9 most common)",
+    "bandwidth": "500 MHz+",
+    "typical_interference_sensitivity": "very low (wideband + pulse nature)",
+    "multipath_resistance": "very high",
+    "line_of_sight_requirement": "low (excellent NLOS)",
+    "cost_per_tag_usd": "8–25",
+    "cost_per_anchor_usd": "50–250",
+    "battery_life": "months to 1–2 years",
+    "coverage_per_anchor_m2": "20–60",
+    "deployment_density_needs": "1 anchor / 25–50 m² for <30 cm",
+    "update_rate_hz_possible": "10–200",
+    "latency_ms_typical": "<50",
+    "robustness_to_obstacles": "very high",
+    "smartphone_compatibility": "good (Apple, Samsung flagship)",
+    "typical_hardware_components": "UWB chipset (Qorvo DW3000, NXP SR150), ceramic antenna, small battery tag; anchors = PoE UWB module",
+    "security_aspects": "excellent (scrambled timestamp sequence, distance bounding)",
+    "hybrid_potential": "high – fuses with IMU, BLE, Wi-Fi",
+    "best_use_case": "high-precision asset tracking, secure access, robotics, healthcare"
+  }
+}

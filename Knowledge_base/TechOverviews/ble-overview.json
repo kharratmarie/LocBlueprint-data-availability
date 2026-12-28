@@ -1,0 +1,28 @@
+{
+  "type": "overview",
+  "title": "Bluetooth Low Energy (BLE) for Indoor Localization – typical values 2024–2026",
+  "source": "synthesized from Nordic Semiconductor, Texas Instruments, Bluetooth SIG, recent surveys & product data",
+  "content": "BLE (Bluetooth 5.1–5.4 with AoA/AoD, Bluetooth 6.0 with Channel Sounding) is the dominant low-cost / low-power technology for room- to building-scale positioning. RSSI-based: 1–5 m. AoA / Channel Sounding: 0.5–2.5 m real-world. Extremely low power (coin-cell 1–5 years at low duty cycle). Tag cost $3–12 (volume). Anchor cost $10–40. Coverage per anchor 15–50 m² (depends on walls/NLOS). Good smartphone integration. Suffers multipath in dense metallic environments but filtering/ML helps. Bluetooth 6.0 Channel Sounding significantly improves ranging accuracy and robustness.",
+  "key_facts": {
+    "typical_accuracy": "1–5 m (RSSI), 0.5–2.5 m (AoA / Channel Sounding)",
+    "best_reported_accuracy": "~0.3–0.8 m (optimized AoA + fusion)",
+    "operating_frequency": "2.4 GHz ISM band",
+    "bandwidth": "1–2 MHz (classic), up to 80 MHz (Channel Sounding)",
+    "typical_interference_sensitivity": "high (crowded 2.4 GHz – Wi-Fi, microwave, Bluetooth Classic)",
+    "multipath_resistance": "medium-low (RSSI), medium-high (AoA / Channel Sounding)",
+    "line_of_sight_requirement": "not strict (AoA works in moderate NLOS)",
+    "cost_per_tag_usd": "3–12",
+    "cost_per_anchor_usd": "10–40",
+    "battery_life_years_low_rate": "1–5 (coin cell)",
+    "coverage_per_anchor_m2": "15–50",
+    "deployment_density_needs": "1 anchor / 20–40 m² for sub-2 m",
+    "update_rate_hz_typical": "0.5–10",
+    "latency_ms_typical": "50–300",
+    "robustness_to_obstacles": "medium (needs good filtering)",
+    "smartphone_compatibility": "excellent (all modern iOS/Android)",
+    "typical_hardware_components": "BLE SoC (nRF52840, ESP32), coin cell, small PCB tag; anchors = Raspberry Pi / ESP32 + BLE module",
+    "security_aspects": "good (LE Secure Connections, encrypted ranging in BT 6.0)",
+    "hybrid_potential": "very high – fuses well with IMU/PDR, Wi-Fi, UWB",
+    "best_use_case": "asset tracking, hospitals, retail, museums, smartphone navigation"
+  }
+}

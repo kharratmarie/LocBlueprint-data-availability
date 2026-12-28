@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "paper_title": "Bluetooth Low Energy based Technology for Small UAS Indoor Positioning",
+    "authors": [
+      "Gennaro Ariante",
+      "Salvatore Ponte",
+      "Giuseppe Del Core"
+    ],
+    "year": 2022,
+    "venue": "2022 IEEE 8th International Workshop on Metrology for AeroSpace (MetroAeroSpace)",
+    "domain": "Indoor localization for Unmanned Aircraft Systems",
+    "application": "UAS/UAV Indoor Positioning"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "UAV indoor navigation and safe landing area determination",
+    "scale": "room scale (up to 5 meters range tested)",
+    "mobility": "dynamic",
+    "node_density": "3 beacons in a 3x3m area",
+    "materials": [
+      "walls",
+      "obstacles"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy",
+      "BLE"
+    ],
+    "sensors": [
+      "Arduino Nano 33 BLE (embedded 9-axis inertial sensor)",
+      "nRF51822 chip"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low-cost standalone beacons"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "triangular/grid based (coordinates provided)",
+      "height_meters": 0,
+      "density": "3 anchors / 9 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "onboard the UAV"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "multipath-causing obstacles"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "off-board post-processing",
+    "coordination": "centralized",
+    "scalability": "not mentioned",
+    "recalibration": "manual calibration of environmental factor (n) and path loss parameters",
+    "environment_model": "Logarithmic attenuation model (Log-distance path loss model)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Trilateration",
+      "1-D Kalman Filtering"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Bluetooth 4.0",
+      "2.4 GHz"
+    ],
+    "network": [
+      "Star"
+    ],
+    "application": [
+      "Eddystone"
+    ]
+  },
+  "performance": {
+    "accuracy": "< 20 cm (with Kalman Filtering)",
+    "latency": "not mentioned",
+    "energy_profile": "ultra-low power consumption",
+    "scalability_nodes": "no data",
+    "cost": "low-cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "environmental multipath fluctuations",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental simulation",
+    "environment": "laboratory",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "medium (requires n-factor recalibration)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Logistics",
+      "Healthcare",
+      "Manufacturing",
+      "Search and Rescue",
+      "Disaster assessment"
+    ]
+  }
+}

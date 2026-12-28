@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "paper_title": "Cross-Layer Design and Performance Analysis for Ultra-Reliable Factory of the Future Based on 5G Mobile Networks",
+    "authors": [
+      "Athirah Mohd Ramly",
+      "Nor Fadzilah Abdullah",
+      "Rosdiadee Nordin"
+    ],
+    "year": 2021,
+    "venue": "IEEE Access",
+    "domain": "5G Mobile Networks",
+    "application": "Industrial IoT and Factory Automation"
+  },
+  "scenario": {
+    "environment": "indoor factory hall",
+    "use_case": "real-time closed loop communication for robotics and machine-type communication",
+    "scale": "large (1000 m x 64 m x 12 m)",
+    "mobility": "mobile (0 km/h to 10 km/h)",
+    "node_density": "sparse (25/lane/km), moderate (50/lane/km), dense (100/lane/km)",
+    "materials": [
+      "metals",
+      "highly reflective content"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "5G",
+      "mmWave",
+      "NOMA",
+      "OFDM",
+      "SCMA",
+      "Polar-Coded SCMA"
+    ],
+    "sensors": [
+      "robotics",
+      "industrial sensors",
+      "actuators"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "high (5G gNodeB)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "center of the factory hall",
+      "height_meters": 10,
+      "density": "1 anchor / 64,000 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "on assembly lines or mobile robots"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "center of factory hall",
+      "coverage_area_m2": 64000
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "machinery",
+        "conveyor belts",
+        "assembly lines"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "semi-persistent scheduling (SPS)",
+    "scalability": "high (supports up to dense network density scenarios)",
+    "recalibration": "not mentioned",
+    "environment_model": "3GPP TR 38.913 factory propagation model"
+  },
+  "localization_method": {
+    "measurement": [
+      "not applicable"
+    ],
+    "estimation": [
+      "not applicable"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "NOMA",
+      "OFDM",
+      "SCMA",
+      "Polar Coding",
+      "Semi-Persistent Scheduling"
+    ],
+    "network": [
+      "5G Core"
+    ],
+    "application": [
+      "Industrial Automation Class C",
+      "URLLC"
+    ]
+  },
+  "performance": {
+    "accuracy": "not mentioned",
+    "latency": "1 ms",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 600,
+    "cost": "not mentioned",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "obstructed line-of-sight (OBS)"
+  },
+  "limitations": {
+    "limitation_name": "high-band sensitivity to interference",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "modeled indoor factory (1000m x 64m hall)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "high",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "moderate (designed for dynamic factory settings)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Factory Automation",
+      "Smart Manufacturing",
+      "Industrial Robotics",
+      "Logistics",
+      "Storage Management"
+    ]
+  }
+}

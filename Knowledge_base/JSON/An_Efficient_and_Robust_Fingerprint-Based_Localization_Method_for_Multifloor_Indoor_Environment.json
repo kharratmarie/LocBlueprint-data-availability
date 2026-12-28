@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "paper_title": "An Efficient and Robust Fingerprint-Based Localization Method for Multifloor Indoor Environment",
+    "authors": [
+      "Yunming Zhao",
+      "Wei Gong",
+      "Li Li",
+      "Baoxian Zhang",
+      "Cheng Li"
+    ],
+    "year": 2024,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Intelligent Internet of Things (IIoT)",
+    "application": "LBS applications including recommendation services, emergency rescue, and autonomous driving"
+  },
+  "scenario": {
+    "environment": "multifloor indoor building",
+    "use_case": "indoor location-based services",
+    "scale": "large-scale (up to 108,703 m²)",
+    "mobility": "diversified mobility of crowds",
+    "node_density": "not mentioned",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "existing"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "existing infrastructure",
+      "height_meters": "not specified",
+      "density": "≈1 anchor / 23 m² (TUT dataset) to 1 anchor / 209 m² (UJI dataset)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "not mentioned"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": true,
+      "obstacles": [
+        "walls",
+        "mezzanines"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not mentioned",
+    "scalability": "high (suitable for large-scale multibuilding environments)",
+    "recalibration": "not mentioned",
+    "environment_model": "fingerprint-based"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Gradient Boosting Neural Network (GrowNet)",
+      "Long Short-Term Memory (LSTM)",
+      "Ensemble Learning"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "802.11"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "6.89 m (TUT dataset), 5.68 m to 10.33 m (UJI dataset)",
+    "latency": "0.17 s (testing time for 1111 records)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "low",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "mixed NLOS and LOS"
+  },
+  "limitations": {
+    "limitation_name": "temporal variation and high feature sparsity",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental validation",
+    "environment": "real-world multifloor buildings (Tampere University and Jaume I University)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "robust to temporal fluctuations and sparse samples",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial IoT",
+      "Emergency services",
+      "Smart buildings",
+      "Autonomous systems"
+    ]
+  }
+}

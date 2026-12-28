@@ -1,0 +1,226 @@
+{
+  "metadata": {
+    "paper_title": "Precision Positioning for Smart Logistics Using Ultra-Wideband Technology-Based Indoor Navigation: A Review",
+    "authors": [
+      "Mahmoud Elsanhoury",
+      "Petteri Mäkelä",
+      "Janne Koljonen",
+      "Petri Välisuo",
+      "AHM Shamsuzzoha",
+      "Timo Mantere",
+      "Mohammed Elmusrati",
+      "Heidi Kuusniemi"
+    ],
+    "year": 2022,
+    "venue": "IEEE Access",
+    "domain": "Indoor Positioning Systems (IPS)",
+    "application": "Smart Logistics and Manufacturing"
+  },
+  "scenario": {
+    "environment": "Indoor (warehouses, factory floors, hospitals, ship-building sites)",
+    "use_case": "Tracking and positioning of people, assets, machinery, and automated guided vehicles (AGVs)",
+    "scale": "Large-sized indoor spaces and geographically dispersed areas",
+    "mobility": "Stationary and moving items",
+    "node_density": "Dense environments",
+    "materials": [
+      "Concrete",
+      "Metallic structures",
+      "Indoor obstructions"
+    ],
+    "interferences": [
+      "Non-line-of-sight (NLOS)",
+      "Multipath fading",
+      "Shadowing",
+      "Signal interference in dense environments",
+      "Coexistence with GPS, 3G, and WiMAX"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-Wideband (UWB)",
+      "Wi-Fi",
+      "Bluetooth Low Energy (BLE)",
+      "RFID",
+      "5G",
+      "GNSS"
+    ],
+    "sensors": [
+      "Inertial Measurement Unit (IMU)",
+      "Inertial Navigation System (INS)",
+      "LiDAR",
+      "Gyroscopes",
+      "Accelerometers",
+      "Visual sensors (Camera)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed infrastructure (anchors/sensors and location servers)",
+    "hardware_used": [
+      {
+        "device_name": "DW1000",
+        "role": "UWB Chip",
+        "manufacturer": "Decawave (Qorvo)",
+        "model": "DW1000",
+        "quantity": -1
+      },
+      {
+        "device_name": "DWM1001",
+        "role": "UWB Module",
+        "manufacturer": "Decawave (Qorvo)",
+        "model": "DWM1001",
+        "quantity": -1
+      },
+      {
+        "device_name": "Trimension",
+        "role": "UWB Chip",
+        "manufacturer": "NXP",
+        "model": "Trimension",
+        "quantity": -1
+      },
+      {
+        "device_name": "U1",
+        "role": "UWB Chip",
+        "manufacturer": "Apple",
+        "model": "U1",
+        "quantity": -1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed at known locations",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Moving and stationary",
+      "wearable": true,
+      "placement": "Attached to assets, pallets, vehicles, or worn by workers"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not specified",
+      "obstacles": [
+        "Concrete structures",
+        "Metallic structures",
+        "Transferable obstacles"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (Centralized location servers and local self-positioning models)",
+    "coordination": "TDOA requires anchor synchronization; TW-TOA requires message exchange scheduling",
+    "scalability": "TDOA supports high density (>6000 tags/sec); TW-TOA limited by collisions",
+    "recalibration": "Auto-positioning features for relative anchor distance measurement",
+    "environment_model": "2D/3D coordinate systems, digital maps, and error distribution maps"
+  },
+  "localization_method": {
+    "measurement": [
+      "Time of Arrival (TOA)",
+      "Time Difference of Arrival (TDOA)",
+      "Angle of Arrival (AOA)",
+      "Two-Way Ranging (TWR)",
+      "Received Signal Strength (RSS)",
+      "Time of Flight (TOF)"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Triangulation",
+      "Least Squares (LS)",
+      "Weighted Least Squares (WLS)",
+      "Maximum Likelihood (ML)",
+      "Fingerprinting"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Extended Kalman Filter (EKF)",
+        "purpose": "State estimation in nonlinear dynamic systems",
+        "how_used": "Fusing IMU/UWB and GPS/UWB measurements"
+      },
+      {
+        "filter_name": "Unscented Kalman Filter (UKF)",
+        "purpose": "Nonlinear estimation using sigma-points",
+        "how_used": "Fusing inertial and UWB sensor data"
+      },
+      {
+        "filter_name": "Particle Filter (PF)",
+        "purpose": "Handling non-Gaussian noise and multi-modal distributions",
+        "how_used": "Recursive Bayesian state estimation for tracking"
+      },
+      {
+        "filter_name": "Sage-Husa Fuzzy Adaptive Filter (SHFAF)",
+        "purpose": "Outlier detection and noise covariance estimation",
+        "how_used": "Adaptive adjustment in NLOS conditions"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "IEEE 802.15.4z",
+      "Impulse Radio (IR-UWB)",
+      "Direct Sequence (DS-UWB)",
+      "Multiband (MB-UWB)"
+    ],
+    "mac_layer": [
+      "Time Division Multiple Access (TDMA)",
+      "ALOHA-based scheduling"
+    ],
+    "network": [
+      "Wireless Personal Area Networks (WPAN)",
+      "ITS-G5"
+    ],
+    "application": [
+      "Nearby Interaction (Apple)",
+      "FiRa Alliance Standards"
+    ]
+  },
+  "performance": {
+    "accuracy": "5 to 30 cm",
+    "latency": "Real-time positioning",
+    "energy_profile": "Low power transmission (sub-noise floor), but high processing power consumption for wide-band signals",
+    "scalability_nodes": 6000,
+    "cost": "Relatively expensive compared to RFID but becoming more affordable",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "Preferable, but UWB is robust to NLOS; mitigation techniques are used for bias correction"
+  },
+  "limitations": {
+    "limitation_name": "Outdoor regulatory restrictions",
+    "intensity": "High (Fixed outdoor transmitters are often prohibited by FCC/ETSI)"
+  },
+  "validation_context": {
+    "evaluation_type": "Review including simulations and experimental assessments",
+    "environment": "Laboratory setups, industrial warehouses, and coal mines",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Medium",
+    "installation_effort": "High for wired synchronization, Medium for wireless",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High due to multipath resolution",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart Logistics",
+      "Intelligent Manufacturing",
+      "Autonomous Last-mile Delivery",
+      "Warehouse Management",
+      "Healthcare Tracking",
+      "Mining Safety"
+    ]
+  }
+}

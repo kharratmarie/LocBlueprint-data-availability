@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "paper_title": "Machine Learning Based Visible Light Indoor Positioning With Single-LED and Single Rotatable Photo Detector",
+    "authors": [
+      "Ren Liu",
+      "Zhonghua Liang",
+      "Kuo Yang",
+      "Wei Li"
+    ],
+    "year": 2022,
+    "venue": "IEEE Photonics Journal",
+    "domain": "Visible Light Positioning (VLP)",
+    "application": "Indoor localization for IoT services, nursing homes, and small warehouses"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "Locating elderly people in nursing homes or robots in warehouses",
+    "scale": "4 m x 4 m x 3.1 m room",
+    "mobility": "static",
+    "node_density": "single LED and single photo detector",
+    "materials": [
+      "reflective walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Visible Light Communication (VLC)"
+    ],
+    "sensors": [
+      "Photo detector (PD)",
+      "Angle sensor",
+      "Compass",
+      "Motor"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "center of the roof",
+      "height_meters": 3.1,
+      "density": "1 anchor / 16 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "movable",
+      "wearable": "not mentioned",
+      "placement": "rotatable platform at 0.1 m height"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls (diffuse reflection)"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "edge or central processing (Machine Learning based)",
+    "coordination": "not mentioned",
+    "scalability": "limited for very large rooms due to processing latency and lighting power",
+    "recalibration": "not mentioned",
+    "environment_model": "2D coordinates estimation within a 3D space"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS",
+      "relative angle"
+    ],
+    "estimation": [
+      "Random Forest (RF)",
+      "Extreme Learning Machine (ELM)",
+      "DBSCAN",
+      "geometric trilateration"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Lambert radiation model",
+      "Visible Light"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "IoT"
+    ]
+  },
+  "performance": {
+    "accuracy": "1.74 cm average error",
+    "latency": "high (relative to camera-based systems)",
+    "energy_profile": "energy-efficient (single LED)",
+    "scalability_nodes": 1,
+    "cost": "low cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "both LOS and NLOS (handles reflections)"
+  },
+  "limitations": {
+    "limitation_name": "time consumption",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "MATLAB indoor scenario (4m x 4m x 3.1m)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high tolerance for wall diffuse reflection",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "nursing homes",
+      "small warehouses",
+      "IoT indoor localization"
+    ]
+  }
+}

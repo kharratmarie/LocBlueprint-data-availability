@@ -1,0 +1,140 @@
+{
+  "metadata": {
+    "paper_title": "Enhancing Indoor Carrier Phase Positioning Through Integration of Neural Network and Robust Unscented Kalman Filter",
+    "authors": [
+      "Yan Xia",
+      "Xiaolin Meng",
+      "Shuguo Pan",
+      "Heng Zhang",
+      "Chuanzhen Sheng",
+      "Bin Wang"
+    ],
+    "year": 2025,
+    "venue": "IEEE Transactions on Aerospace and Electronic Systems",
+    "domain": "Indoor Localization",
+    "application": "High-precision indoor positioning in GNSS-obstructed environments"
+  },
+  "scenario": {
+    "environment": "Indoor semienclosed structure with an open hall environment",
+    "use_case": "Static precise point positioning (PPP)",
+    "scale": "24 m x 24 m x 12 m",
+    "mobility": "Static",
+    "node_density": "8 antennas within a radius < 1 m at building top",
+    "materials": [
+      "glass",
+      "metal",
+      "reflective surfaces"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Pseudolites",
+      "L1-like signals"
+    ],
+    "sensors": [
+      "u-blox C102-F9R receiver",
+      "quadrifilar-helix antenna"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "High (dedicated pseudolite transmission infrastructure)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Approximate circular array at the top of the building",
+      "height_meters": 12.0,
+      "density": "8 anchors / 576 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Static",
+      "wearable": false,
+      "placement": "On calibrated points (3 m grid spacing)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": 576
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "glass walls",
+        "reflective surfaces"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized post-processing",
+    "coordination": "Centralized (via signal generation board and common clock)",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "Feedforward Neural Network multipath error prediction model"
+  },
+  "localization_method": {
+    "measurement": [
+      "Carrier phase",
+      "C/N0",
+      "Observation residuals"
+    ],
+    "estimation": [
+      "Robust Unscented Kalman Filter (RUKF)",
+      "Intersatellite Single-Differenced (ISSD) method",
+      "Feedforward Neural Network (FNN)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Pulse modulation",
+      "GPS L1 frequency"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "2-D RMSE < 10 cm (improvement > 70%)",
+    "latency": "1.29 ms per epoch",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 8,
+    "cost": "Low-cost receiver (u-blox C102-F9R)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "Designed for environments with dense multipath interference"
+  },
+  "limitations": {
+    "limitation_name": "Overfitting and sensitivity to transient residuals",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental real-world testing",
+    "environment": "24m x 24m hall with glass/reflective surfaces",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "High",
+    "installation_effort": "High (Requires precise total station calibration)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "moderate",
+    "node_failure_tolerance": false,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial premises",
+      "Underground passages",
+      "Large-scale venues",
+      "GNSS-obstructed areas"
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "metadata": {
+    "paper_title": "Efficient Joint DOA and TOA Estimation for Indoor Positioning With 5G Picocell Base Stations",
+    "authors": [
+      "Mengguan Pan",
+      "Peng Liu",
+      "Shengheng Liu",
+      "Wangdong Qi",
+      "Yongming Huang",
+      "Xiaohu You",
+      "Xinghua Jia",
+      "Xiaodong Li"
+    ],
+    "year": 2022,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Positioning",
+    "application": "Autonomous driving, intelligent transportation, emergency relief, assisted living"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "Uplink Sounding Reference Signal (SRS) based user equipment positioning",
+    "scale": "picocell coverage (tens of meters)",
+    "mobility": "moving UE positioning",
+    "node_density": "not mentioned",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "5G NR",
+      "OFDM"
+    ],
+    "sensors": [
+      "not specified"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "high (5G gNB infrastructure)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "densely deployed for indoor coverage",
+      "height_meters": "not specified",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "BBU (Baseband Unit)",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": "not specified",
+      "obstacles": [
+        "multipath reflections",
+        "LOS blockage"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not specified",
+    "scalability": "high (complexity reduced via cascading and FFT acceleration)",
+    "recalibration": "off-line precalibration of antenna error function",
+    "environment_model": "multipath-rich"
+  },
+  "localization_method": {
+    "measurement": [
+      "DOA",
+      "TOA"
+    ],
+    "estimation": [
+      "Iterative Adaptive Approach (IAA)",
+      "Conventional Beamformer (CBF)",
+      "Fast Fourier Transform (FFT)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "5G NR",
+      "OFDM",
+      "Zadoff–Chu sequence"
+    ],
+    "network": [
+      "5G cellular"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.44 m (90th percentile)",
+    "latency": "10.1 ms",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not specified",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "LOS identification module included"
+  },
+  "limitations": {
+    "limitation_name": "direction-dependent array modeling errors",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "simulations and field tests",
+    "environment": "underground parking lot and anechoic chamber",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (nonparametric spectral estimator)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Autonomous driving",
+      "intelligent transportation",
+      "emergency relief",
+      "assisted living",
+      "Internet-of-Everything"
+    ]
+  }
+}

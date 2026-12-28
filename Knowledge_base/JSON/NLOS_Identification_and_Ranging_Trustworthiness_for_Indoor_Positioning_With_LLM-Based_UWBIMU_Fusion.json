@@ -1,0 +1,195 @@
+{
+  "metadata": {
+    "paper_title": "NLOS Identification and Ranging Trustworthiness for Indoor Positioning With LLM-Based UWB–IMU Fusion",
+    "authors": [
+      "Hongchao Yang",
+      "Yunjia Wang",
+      "Chee Kiat Seow",
+      "Zengke Li",
+      "Meng Sun",
+      "Cedric De Cock",
+      "Jingxue Bi",
+      "Wout Joseph",
+      "David Plets"
+    ],
+    "year": 2025,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Positioning Systems (IPS)",
+    "application": "Location-based services (LBS), Internet of Things (IoT), virtual reality, human–machine interactions"
+  },
+  "scenario": {
+    "environment": "Industrial IoT (IIoT) lab with multilayered shelves, electronic devices, and walls",
+    "use_case": "Pedestrian tracking under various activity states (Call, Hold, Pocket, Swing)",
+    "scale": "Lab-scale (11 m × 9 m area)",
+    "mobility": "Mobile",
+    "node_density": "≈ 0.06 anchors / m²",
+    "materials": [
+      "multilayered shelves",
+      "electronic devices",
+      "walls"
+    ],
+    "interferences": [
+      "Non-line-of-sight (NLOS)",
+      "Multipath (MP)",
+      "Human body shadowing"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultrawideband (UWB)"
+    ],
+    "sensors": [
+      "Inertial Measurement Unit (IMU)",
+      "Accelerometer",
+      "Gyroscope"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Pre-installed anchors",
+    "hardware_used": [
+      {
+        "device_name": "UWB anchor",
+        "role": "Anchor",
+        "manufacturer": "Decawave",
+        "model": "DW1000",
+        "quantity": 6
+      },
+      {
+        "device_name": "UWB tag",
+        "role": "Tag",
+        "manufacturer": "Decawave",
+        "model": "DW1000",
+        "quantity": 1
+      },
+      {
+        "device_name": "Qualisys IR mocap cameras",
+        "role": "Ground truth system",
+        "manufacturer": "Qualisys",
+        "model": "not specified",
+        "quantity": 7
+      },
+      {
+        "device_name": "Data aggregation module",
+        "role": "Gateway/Coordination",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Distributed in an 11x9m area",
+      "height_meters": "not mentioned",
+      "density": "6 anchors / 99 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": true,
+      "placement": "Chest level, pocket, head level, or hand-held"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Attached to supporting accessory",
+      "coverage_area_m2": 99
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "multilayered shelves",
+        "electronic devices",
+        "walls",
+        "human body"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized/Edge-based (processing on Intel i7 computer)",
+    "coordination": "Tightly coupled fusion",
+    "scalability": "not mentioned",
+    "recalibration": "Offline training required for BERT models",
+    "environment_model": "2D positioning"
+  },
+  "localization_method": {
+    "measurement": [
+      "Channel Impulse Response (CIR)",
+      "Time-of-Flight (TOF)",
+      "Acceleration",
+      "Rotation velocity"
+    ],
+    "estimation": [
+      "Bidirectional Encoder Representations from Transformers (BERT)",
+      "Least-Squares (LS)",
+      "Pedestrian Dead Reckoning (PDR)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Bandpass filter",
+        "purpose": "Sensor data preprocessing",
+        "how_used": "Used on Acc data to remove noise"
+      },
+      {
+        "filter_name": "Peak detection",
+        "purpose": "Gait detection",
+        "how_used": "Used to segment Acc data and calculate step frequency"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "IEEE 802.15.4-2011"
+    ],
+    "mac_layer": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "9.16 cm (average), 6.09 cm (LOS-dominated), 12.22 cm (NLOS-dominated)",
+    "latency": "0.026 s per identification",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Capable of operating in NLOS conditions"
+  },
+  "limitations": {
+    "limitation_name": "continuous NLOS environments",
+    "intensity": "moderate performance drop"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental campaigns",
+    "environment": "Laboratory environment (Industrial IoT lab)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial IoT",
+      "Virtual Reality",
+      "Human-machine interactions",
+      "Indoor pedestrian navigation"
+    ]
+  }
+}

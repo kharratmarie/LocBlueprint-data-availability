@@ -1,0 +1,26 @@
+{
+  "type": "overview",
+  "title": "Ultrasound / Acoustic Indoor Positioning – typical values 2024–2026",
+  "source": "synthesized from acoustic ToA research, smartphone prototypes, commercial systems 2024–2026",
+  "content": "Ultrasound (>18 kHz, inaudible) uses Time-of-Arrival (ToA) or Time-Difference-of-Arrival (TDoA) between anchors (speakers) and receivers (phone mic or dedicated sensor). Accuracy 1–30 cm in LOS, best <10 cm. Strengths: high precision in controlled spaces, low-cost transducers, no RF interference. Limitations: strict LOS requirement (blocked by people/furniture), limited range 5–20 m, affected by temperature/humidity/airflow, privacy concerns (detectable by mics). Coverage per beacon small. Best for small rooms/robotics where cm-level is needed without RF clutter. Often hybrid with IMU or RF for NLOS robustness.",
+  "key_facts": {
+    "typical_accuracy": "1–30 cm",
+    "best_reported_accuracy": "<10 cm (LOS, controlled)",
+    "operating_frequency": "18–40 kHz (inaudible ultrasound)",
+    "bandwidth": "narrow (few kHz)",
+    "typical_interference_sensitivity": "medium (other ultrasound sources, echoes)",
+    "multipath_resistance": "medium (short wavelength, echoes)",
+    "line_of_sight_requirement": "strict (blocked by any obstacle)",
+    "cost_per_tag_receiver_usd": "low (mic-based $0–5)",
+    "cost_per_beacon_usd": "5–30",
+    "coverage_per_beacon_m2": "10–50",
+    "deployment_density_needs": "1 beacon / 5–20 m² for cm-level",
+    "update_rate_hz_possible": "1–100",
+    "latency_ms_typical": "<50",
+    "robustness_to_obstacles": "very low (needs clear LOS)",
+    "typical_hardware_components": "ultrasonic speaker (beacon), microphone receiver (phone or dedicated)",
+    "security_aspects": "medium (inaudible but detectable)",
+    "hybrid_potential": "medium-high – fuses with IMU, BLE, Wi-Fi",
+    "best_use_case": "small controlled rooms, robotics, museums, conference tracking"
+  }
+}

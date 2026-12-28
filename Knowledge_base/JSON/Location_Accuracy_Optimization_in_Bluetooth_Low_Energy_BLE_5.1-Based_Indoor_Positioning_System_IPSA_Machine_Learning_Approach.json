@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "paper_title": "Location Accuracy Optimization in Bluetooth Low Energy (BLE) 5.1-Based Indoor Positioning System (IPS)—A Machine Learning Approach",
+    "authors": [
+      "Dasmond Roy Philips",
+      "Erfan Salami",
+      "Harikrishnan Ramiah",
+      "Jeevan Kanesan"
+    ],
+    "year": 2023,
+    "venue": "IEEE Access",
+    "domain": "Indoor Localization",
+    "application": "Asset tracking in an industrial cleanroom facility"
+  },
+  "scenario": {
+    "environment": "LED wafer fabrication cleanroom",
+    "use_case": "Tracking movements of assets (Panel Computers)",
+    "scale": "Approx. 8.7m x 13.8m area (~120 m²)",
+    "mobility": "Walking speeds: slow (0.429 m/s), moderate (0.857 m/s), fast (1.286 m/s)",
+    "node_density": "6 readers for ~120 m²",
+    "materials": [
+      "metal machines",
+      "beams",
+      "concrete walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "BLE 5.1"
+    ],
+    "sensors": [
+      "Angle of Arrival (AoA) antenna array"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Mounted on ceilings, 6m apart",
+      "height_meters": 3,
+      "density": "≈1 anchor / 20 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Attached to Panel Computers (PCs)"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "VM server running BlueIoT Server Management Software",
+      "coverage_area_m2": 113.1
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "metal machines",
+        "beams",
+        "concrete walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "server-side (VM server)",
+    "coordination": "centralized",
+    "scalability": "highly scalable by increasing number of readers",
+    "recalibration": "parameters calibration (elevation angle, tag height, data rate)",
+    "environment_model": "2D coordinate system"
+  },
+  "localization_method": {
+    "measurement": [
+      "Angle of Arrival (AoA)"
+    ],
+    "estimation": [
+      "angulation",
+      "Support Vector Regression (SVR)",
+      "Decision Tree (DT)",
+      "K-Nearest Neighbor (KNN)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE 5.1"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "Asset monitoring",
+      "web-based management software"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE 0.015m",
+    "latency": "not mentioned",
+    "energy_profile": "low power consumption",
+    "scalability_nodes": 6,
+    "cost": "low cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "multipath and interference environment"
+  },
+  "limitations": {
+    "limitation_name": "Signal attenuation and multipath propagation in high-dense environment",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "industrial manufacturing cleanroom",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "healthcare",
+      "retail",
+      "logistics",
+      "security",
+      "manufacturing",
+      "asset management"
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "metadata": {
+    "paper_title": "Data Fusion Methods for Indoor Positioning Systems Based on Channel State Information Fingerprinting",
+    "authors": [
+      "Hailu Tesfay Gidey",
+      "Xiansheng Guo",
+      "Ke Zhong",
+      "Lin Li",
+      "Yukun Zhang"
+    ],
+    "year": 2022,
+    "venue": "Sensors",
+    "domain": "Indoor localization",
+    "application": "Vehicle indoor parking lots"
+  },
+  "scenario": {
+    "environment": "Indoor parking lot",
+    "use_case": "Indoor parking lot detection and vehicle localization",
+    "scale": "75 m²",
+    "mobility": "Vehicular",
+    "node_density": "Up to 225 Reference Points (RPs)",
+    "materials": [
+      "not specified"
+    ],
+    "interferences": [
+      "NLOS propagation effects",
+      "multipath effects",
+      "dynamic environment temporal variations",
+      "shadowing",
+      "scattering"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi",
+      "MIMO-OFDM",
+      "802.11 a/g/n"
+    ],
+    "sensors": [
+      "Channel State Information (CSI)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing commercial Wi-Fi infrastructure",
+    "hardware_used": [
+      {
+        "device_name": "Base Station",
+        "role": "Anchor",
+        "manufacturer": "not specified",
+        "model": "commercial Wi-Fi devices",
+        "quantity": 4
+      },
+      {
+        "device_name": "Transmitter",
+        "role": "Target node",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      },
+      {
+        "device_name": "Laptop",
+        "role": "Processing unit",
+        "manufacturer": "AMD",
+        "model": "Ryzen 3 3200U",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "four different locations, evenly dispersed",
+      "height_meters": "not mentioned",
+      "density": "4 anchors / 75 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Vehicular mobility",
+      "wearable": false,
+      "placement": "In-vehicle"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "location server",
+      "coverage_area_m2": 75
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "not specified"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (Location server)",
+    "coordination": "not specified",
+    "scalability": "Addressed via PCA data reduction and knowledge transfer",
+    "recalibration": "Reduced training overhead via transfer learning",
+    "environment_model": "Fingerprinting (Scene Analysis)"
+  },
+  "localization_method": {
+    "measurement": [
+      "CSI Amplitude",
+      "CSI Phase"
+    ],
+    "estimation": [
+      "Heterogeneous Knowledge Transfer (HetTL)",
+      "Principal Component Analysis (PCA)",
+      "Lagrangian Multiplier method"
+    ],
+    "hybrid": false,
+    "filters": [
+      {
+        "filter_name": "PCA",
+        "purpose": "Dimensionality and noise reduction",
+        "how_used": "Used to select principal components accounting for 95% of total variance"
+      },
+      {
+        "filter_name": "Lagrangian multiplier",
+        "purpose": "Constraint optimization",
+        "how_used": "Used to minimize amplitude measurement fluctuations and assign transfer coefficients"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "802.11 a/g/n",
+      "5.8 GHz",
+      "OFDM"
+    ],
+    "mac_layer": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE ~1.78m - 1.91m for proposed algorithm on fused data",
+    "latency": "Batch testing time 500-3500 seconds",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 225,
+    "cost": "Low construction cost (commercial off-the-shelf equipment)",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Handles both LOS and NLOS"
+  },
+  "limitations": {
+    "limitation_name": "Training computational complexity",
+    "intensity": "High"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Indoor parking lot laboratory (Huawei)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low",
+    "installation_effort": "Medium (requires fingerprinting/site survey)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "High (addressed via transfer learning)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor vehicle navigation",
+      "Intelligent parking systems",
+      "Autonomous driving",
+      "Driver assistance"
+    ]
+  }
+}

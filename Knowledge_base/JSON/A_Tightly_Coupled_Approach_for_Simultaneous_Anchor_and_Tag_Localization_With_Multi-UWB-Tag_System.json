@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "A Tightly Coupled Approach for Simultaneous Anchor and Tag Localization With Multi-UWB-Tag System",
+    "authors": [
+      "Sy-Hung Bach",
+      "Soo-Yeong Yi"
+    ],
+    "year": 2026,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Indoor localization",
+    "application": "Autonomous Mobile Robot (AMR) navigation"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "Simultaneous Localization and Mapping (SLAM)",
+    "scale": "6 x 6 m area",
+    "mobility": "mobile robot",
+    "node_density": "not specified",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultrawideband (UWB)"
+    ],
+    "sensors": [
+      "UWB tag (DWM1000)",
+      "UWB anchor (DWM1000)",
+      "Odometry (encoders)",
+      "LiDAR (Hokuyo ust-10lx for ground truth)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "minimal (fixed anchors, unknown positions)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed in the environment",
+      "height_meters": 0.8,
+      "density": "≈1 anchor / 7.2–12 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Multi-UWB-tag (MUT) system mounted on robot base circle"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": false,
+      "obstacles": [
+        "cluttered indoor settings"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "on-board (tightly coupled fusion)",
+    "coordination": "centralized on AMR",
+    "scalability": "increases with anchor count",
+    "recalibration": "UWB sensor calibration required for antenna delay",
+    "environment_model": "2-D coordinate frame"
+  },
+  "localization_method": {
+    "measurement": [
+      "Time-of-Flight (TOF)",
+      "SDS-TWR (Symmetric Double-Sided Two-Way Ranging)",
+      "Distance"
+    ],
+    "estimation": [
+      "Extended Kalman Filter (EKF)",
+      "Radius-Constrained EKF (RC-EKF)",
+      "Trilateration",
+      "Least Squares (LS)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4-2011"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.076 m (AMR position), 0.131 m (anchor position), 0.017 rad (heading)",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 8,
+    "cost": "low cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "required (NLOS not yet considered)"
+  },
+  "limitations": {
+    "limitation_name": "Non-Line-of-Sight (NLOS) conditions",
+    "intensity": "high (degrades accuracy)"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation and experimental evaluation",
+    "environment": "laboratory/indoor testbed",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low (no prior anchor measurement needed)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Medical assistance",
+      "Smart factories",
+      "Search and rescue missions",
+      "Firefighting"
+    ]
+  }
+}

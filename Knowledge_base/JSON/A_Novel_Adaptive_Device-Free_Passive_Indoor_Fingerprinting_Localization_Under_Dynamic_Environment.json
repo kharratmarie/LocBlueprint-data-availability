@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "paper_title": "A Novel Adaptive Device-Free Passive Indoor Fingerprinting Localization Under Dynamic Environment",
+    "authors": [
+      "Xinping Rao",
+      "Le Qin",
+      "Yugen Yi",
+      "Jin Liu",
+      "Gang Lei",
+      "Yuanlong Cao"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Network and Service Management",
+    "domain": "CSI-based device-free passive indoor localization",
+    "application": "Navigation, asset tracking, context-aware advertising, emergency response, smart homes"
+  },
+  "scenario": {
+    "environment": "Typical indoor conference room",
+    "use_case": "Device-free passive indoor fingerprinting localization",
+    "scale": "120 m²",
+    "mobility": "Human target movement",
+    "node_density": "56 training points and 20 test points",
+    "materials": [
+      "conference table",
+      "stools",
+      "cabinets"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi (IEEE 802.11n)"
+    ],
+    "sensors": [
+      "CSI (Channel State Information)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Ubiquitous universal Wi-Fi platforms"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Single pair of transceivers (1 transmitter, 1 receiver)",
+      "height_meters": "not mentioned",
+      "density": "2 anchors / 120 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "not applicable (device-free)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "conference table",
+        "stools",
+        "cabinets"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Off-line training and on-line estimation using CNN",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "Beyond-Sharing-Weights (BSW) domain adaptation method",
+    "environment_model": "Fingerprint-based using image-like CSI phase matrices"
+  },
+  "localization_method": {
+    "measurement": [
+      "Calibrated CSI phase"
+    ],
+    "estimation": [
+      "Convolutional Neural Network (CNN)",
+      "LcNet",
+      "Regression"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11n"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "51.8cm (baseline/stable), ~77cm (dynamic/multi-day average)",
+    "latency": "0.003s (inference time)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 56,
+    "cost": "low deployment consumption",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "Hyperparameter selection and environmental dependence",
+    "intensity": "medium"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experimental evaluation",
+    "environment": "Congested indoor dynamic setting (conference room)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "smart homes",
+      "emergency response",
+      "indoor navigation",
+      "asset tracking"
+    ]
+  }
+}

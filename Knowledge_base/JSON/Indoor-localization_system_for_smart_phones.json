@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "paper_title": "Indoor-Localization System for Smart Phones",
+    "authors": [
+      "Fabian Höflinger",
+      "Joan Bordoy",
+      "Nikolas Simon",
+      "Johannes Wendeberg",
+      "Leonhard Michael Reindl",
+      "Christian Schindelhauer"
+    ],
+    "year": 2015,
+    "venue": "IEEE Instrumentation and Measurement Technology Conference (I2MTC)",
+    "domain": "Acoustic Indoor Localization",
+    "application": "Navigation for blind and visually impaired people in public buildings"
+  },
+  "scenario": {
+    "environment": "indoor hall",
+    "use_case": "pedestrian navigation",
+    "scale": "room-scale (approx. 12m x 8m)",
+    "mobility": "mobile",
+    "node_density": "not specified",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "Microphone",
+      "Smartphone speaker"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "stationary acoustic receivers connected via Wi-Fi"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "ceiling-mounted",
+      "height_meters": 6,
+      "density": "4 anchors / ~96 m² (≈1 anchor / 24 m²)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "pedestrian",
+      "wearable": false,
+      "placement": "handheld smartphone"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "central server unit",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "dense crowds",
+        "NLOS conditions"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "server-side",
+    "coordination": "centralized server obtaining timestamps via network",
+    "scalability": "multiple emitters possible via cross-correlating chirps in different frequency bands",
+    "recalibration": "self-calibrating (ASSIST)",
+    "environment_model": "2D"
+  },
+  "localization_method": {
+    "measurement": [
+      "TDoA",
+      "Acoustic run-time measurements"
+    ],
+    "estimation": [
+      "Unscented Kalman Filter (UKF)"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Acoustic chirp (18-20 kHz)",
+      "Wi-Fi"
+    ],
+    "network": [
+      "TCP/IP via Wi-Fi"
+    ],
+    "application": [
+      "Smartphone application"
+    ]
+  },
+  "performance": {
+    "accuracy": "9 cm median error, 9 cm standard deviation",
+    "latency": "not specified",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 0,
+    "cost": "no additional hardware for the user",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "NLOS signals are rejected using time information and correlation amplitude"
+  },
+  "limitations": {
+    "limitation_name": "frequency response of smartphone speakers",
+    "intensity": "high damping above 21 kHz"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental real-world scenario",
+    "environment": "hall",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "plug-and-play (battery operation supported)",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Public buildings",
+      "Administration buildings",
+      "Exhibition halls",
+      "Shopping centers",
+      "Museums"
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "paper_title": "Empirical Study of a Room-Level Localization System Based on Bluetooth Low Energy Beacons",
+    "authors": [
+      "Pedro J. García-Paterna",
+      "Alejandro S. Martínez-Sala",
+      "Juan Carlos Sánchez-Aarnoutse"
+    ],
+    "year": 2021,
+    "venue": "Sensors",
+    "domain": "Indoor localization",
+    "application": "Smart home, occupancy monitoring, smart building services, energy management, safety and security"
+  },
+  "scenario": {
+    "environment": "Indoor (Terraced house and University basement)",
+    "use_case": "Room-level occupancy and person localization",
+    "scale": "160 m² (house) and 970 m² (university)",
+    "mobility": "Human walking, stopping, and changing orientation",
+    "node_density": "6 beacons for 10 rooms (house); 10 beacons for 16 rooms (university)",
+    "materials": [
+      "walls (estimated 3 dB loss per wall)"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy",
+      "iBeacon"
+    ],
+    "sensors": [
+      "BLE radio (RSSI)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low-cost, minimal (battery-powered beacons)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Heuristic wall placement (height 2–2.5 m) based on layout and coverage",
+      "height_meters": 2.5,
+      "density": "≈1 anchor / 27 m² (house), ≈1 anchor / 97 m² (university)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "carried by person (laptop and Raspberry Pi used for testing)"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "location server (can be integrated on the same device)",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (Data Manager and Room Estimation Engine)",
+    "coordination": "not mentioned",
+    "scalability": "Analyzed by varying number of beacons and area size",
+    "recalibration": "not mentioned",
+    "environment_model": "Zone-based (grid-less fingerprinting)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "k-nearest neighbors (kNN)",
+      "Fingerprinting"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE 4.0/5.0",
+      "iBeacon"
+    ],
+    "network": [
+      "MQTT"
+    ],
+    "application": [
+      "Python 3",
+      "Matlab"
+    ]
+  },
+  "performance": {
+    "accuracy": "70% to 97.6% (scenario-dependent)",
+    "latency": "2 seconds (time window for fingerprint building)",
+    "energy_profile": "low energy consumption (BLE)",
+    "scalability_nodes": 10,
+    "cost": "low-cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "Non-line-of-sight (fingerprinting used to handle wall signal attenuation)"
+  },
+  "limitations": {
+    "limitation_name": "Hardware heterogeneity and RF interference",
+    "intensity": "moderate (variance observed between laptop and Raspberry Pi; spectral variability in university basement)"
+  },
+  "validation_context": {
+    "evaluation_type": "Empirical study in real-world scenarios",
+    "environment": "Family house and University basement",
+    "baseline_comparison": false
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "minimal (stick-on wall mounting, no exact coordinates needed)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "evaluated over multiple days with varying spectrum conditions",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart Home",
+      "Public Building Occupancy Monitoring",
+      "Energy Management (HVAC/Lighting)",
+      "SARS-Cov-2 Control"
+    ]
+  }
+}

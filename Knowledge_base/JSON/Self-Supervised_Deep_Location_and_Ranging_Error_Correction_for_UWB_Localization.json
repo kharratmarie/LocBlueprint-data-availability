@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "Self-Supervised Deep Location and Ranging Error Correction for UWB Localization",
+    "authors": [
+      "Bo Yang",
+      "Jun Li",
+      "Zhanpeng Shao",
+      "Hong Zhang"
+    ],
+    "year": 2023,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Indoor Localization",
+    "application": "Pedestrian or robot localization"
+  },
+  "scenario": {
+    "environment": "Laboratory and apartment",
+    "use_case": "Robot and pedestrian positioning",
+    "scale": "Small-scale indoor (30–50 m²)",
+    "mobility": "Mobile robot",
+    "node_density": "≈ 0.08–0.13 anchors/m²",
+    "materials": [
+      "walls",
+      "furniture"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB",
+      "IEEE 802.15.4"
+    ],
+    "sensors": [
+      "DWM1000 chips",
+      "UWB Tag",
+      "32-line LiDAR (ground truth only)",
+      "NVIDIA AGX Xavier"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed and known positions",
+      "height_meters": 1.65,
+      "density": "4 anchors / 30–50 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Mounted on a mobile robot carrier"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "On-board (NVIDIA AGX Xavier)",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "Self-supervised deep location and ranging error correction",
+    "environment_model": "not mentioned"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOA",
+      "ranging measurements"
+    ],
+    "estimation": [
+      "Least Squares",
+      "Nonlinear optimization (Gauss-Newton/Levenberg-Marquardt)",
+      "Deep Location and Ranging Error Correction (DLRC) network",
+      "Convolutional Neural Network"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB",
+      "IEEE 802.15.4"
+    ],
+    "network": [],
+    "application": []
+  },
+  "performance": {
+    "accuracy": "0.10 m - 0.34 m (ATE)",
+    "latency": "0.002 s/frame",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "low-cost (< U.S. $100 per anchor or tag)",
+    "cost_value": 100
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "NLOS scenes supported"
+  },
+  "limitations": {
+    "limitation_name": "Anchor topological structure sensitivity",
+    "intensity": "High error in z-axis if anchor height differences are small"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experiments",
+    "environment": "Laboratory and apartment indoor scenes",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor mobile robotics",
+      "Pedestrian navigation",
+      "Non-line-of-sight (NLOS) environments"
+    ]
+  }
+}

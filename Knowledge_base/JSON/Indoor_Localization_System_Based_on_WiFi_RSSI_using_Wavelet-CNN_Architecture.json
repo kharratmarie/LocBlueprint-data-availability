@@ -1,0 +1,122 @@
+{
+  "metadata": {
+    "paper_title": "Indoor Localization System Based on WiFi RSSI using Wavelet-CNN Architecture",
+    "authors": [
+      "Huiqing Zhang",
+      "Ke Shen",
+      "Hongli Sun"
+    ],
+    "year": 2023,
+    "venue": "not specified",
+    "domain": "Indoor localization",
+    "application": "Location-based services"
+  },
+  "scenario": {
+    "environment": "Hall of a science building",
+    "use_case": "Indoor positioning",
+    "scale": "7m x 6m",
+    "mobility": "stationary reference points, mobile users",
+    "node_density": "≈3.4 reference points / m²",
+    "materials": []
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "WiFi"
+    ],
+    "sensors": [
+      "WiFi receiver (smart device)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing WiFi infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "not mentioned",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "handheld with orientation changes"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": []
+    }
+  },
+  "architecture": {
+    "processing": "Offline model training and online fingerprint matching",
+    "coordination": "Centralized",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "Grid-based fingerprint database"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Wavelet transform",
+      "One-dimensional Convolutional Neural Network (1D-CNN)",
+      "Fingerprinting"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "802.11"
+    ],
+    "network": [
+      "WLAN"
+    ],
+    "application": []
+  },
+  "performance": {
+    "accuracy": "MAE: 1.54m, RMSE: 1.84m",
+    "latency": "not specified",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "low cost",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not mentioned"
+  },
+  "limitations": {
+    "limitation_name": "RSSI signal noise and fluctuation",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental evaluation",
+    "environment": "Real indoor scenario (university hall)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor navigation",
+      "Location-based services",
+      "Smart buildings"
+    ]
+  }
+}

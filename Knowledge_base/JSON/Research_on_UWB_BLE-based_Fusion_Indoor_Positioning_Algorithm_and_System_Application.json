@@ -1,0 +1,128 @@
+{
+  "metadata": {
+    "paper_title": "A Flexible Indoor Positioning System Based on UWB/BLE Fusion",
+    "authors": "not specified",
+    "year": 2021,
+    "venue": "not specified",
+    "domain": "Indoor localization",
+    "application": "Flexible indoor positioning for various scenes"
+  },
+  "scenario": {
+    "environment": "Laboratory and semi-open indoor space",
+    "use_case": "Indoor tracking and positioning",
+    "scale": "Laboratory (35 m²) to semi-open space (300 m²)",
+    "mobility": "not specified",
+    "node_density": "Variable based on mode (e.g., 4 to 6 base stations per experimental area)",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB",
+      "BLE"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "High (Requires dedicated UWB and BLE base stations)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Multi-point positioning arrangement",
+      "height_meters": "not specified",
+      "density": "1 anchor / 8.75–75 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "not specified",
+      "wearable": "not mentioned",
+      "placement": "not mentioned"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not applicable",
+      "coverage_area_m2": "not applicable"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "not mentioned"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not specified",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "Offline fingerprint library collection",
+    "environment_model": "Fingerprint library and logarithmic distance path loss model"
+  },
+  "localization_method": {
+    "measurement": [
+      "DS-TWR",
+      "RSS"
+    ],
+    "estimation": [
+      "Least square method",
+      "Random Forest",
+      "Particle Filter (PF)",
+      "Extended Kalman Filter (EKF)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB",
+      "BLE"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "2-3cm (UWB 2D), 8.897cm (UWB 3D), 1.158m (BLE average)",
+    "latency": "low",
+    "energy_profile": "BLE: low power consumption; UWB: not specified",
+    "scalability_nodes": "not mentioned",
+    "cost": "UWB: high; BLE: low",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not mentioned"
+  },
+  "limitations": {
+    "limitation_name": "Multipath effect and signal loss (BLE); high cost (UWB)",
+    "intensity": "not specified"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Laboratory (7x5x3m) and Semi-open indoor space (20x15x7m)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "High (UWB), Low (BLE)",
+    "installation_effort": "Easy deployment for BLE",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Laboratory environments",
+      "Semi-open indoor spaces",
+      "Flexible indoor scenes"
+    ]
+  }
+}

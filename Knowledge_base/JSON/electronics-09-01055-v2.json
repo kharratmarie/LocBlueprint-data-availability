@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "paper_title": "Indoor Localization System Based on Bluetooth Low Energy for Museum Applications",
+    "authors": [
+      "Romeo Giuliano",
+      "Gian Carlo Cardarilli",
+      "Carlo Cesarini",
+      "Luca Di Nunzio",
+      "Francesca Fallucchi",
+      "Rocco Fazzolari",
+      "Franco Mazzenga",
+      "Marco Re",
+      "Alessandro Vizzarri"
+    ],
+    "year": 2020,
+    "venue": "Electronics",
+    "domain": "Indoor Localization",
+    "application": "Museum visitor tracking and analytics"
+  },
+  "scenario": {
+    "environment": "museum",
+    "use_case": "analyzing visitor flows, personalized itineraries, augmented reality interaction",
+    "scale": "approximately 5m x 10m room",
+    "mobility": "pedestrian",
+    "node_density": "variable (up to 9 receivers in the test area)",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)",
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "RSSI",
+      "SNR"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "medium to high (requires deployed receivers and central server)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed points (perimeter and central positions)",
+      "height_meters": 1.5,
+      "density": "≈9 anchors / 50 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "carried by visitor (smartphone or small chipset)"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "central server",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "people",
+        "museum artworks"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "MQTT (publish/subscribe)",
+    "scalability": "high (efficient MQTT protocol)",
+    "recalibration": "offline training of neural network",
+    "environment_model": "neural network trained via measurement campaign"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "SNR"
+    ],
+    "estimation": [
+      "Feed-forward Neural Network",
+      "Non-linear Least Square (NLS)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE",
+      "802.11"
+    ],
+    "network": [
+      "MQTT"
+    ],
+    "application": [
+      "JSON",
+      "Eddystone UID"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.84 m (average error)",
+    "latency": "not specified",
+    "energy_profile": "low power (BLE tags last 6 months to 5 years)",
+    "scalability_nodes": "not specified",
+    "cost": "low-cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "handles non-line of sight via human body obstruction model"
+  },
+  "limitations": {
+    "limitation_name": "human obstruction",
+    "intensity": "increases error to approximately 1.6 - 1.8 m"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental/measurement campaign",
+    "environment": "real-world museum space",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low (standard ESP32 modules)",
+    "installation_effort": "medium (requires measurement campaign for NN training)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "requires retraining for significant layout changes",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Museums",
+      "Shopping malls",
+      "Large offices",
+      "Indoor parking",
+      "Train stations",
+      "Airports"
+    ]
+  }
+}

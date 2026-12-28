@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "paper_title": "A Structure Landmark-Based Radio Signal Mapping Approach for Sustainable Indoor Localization",
+    "authors": [
+      "Tao Liu",
+      "Xing Zhang",
+      "Huan Zhang",
+      "Nadeem Tahir",
+      "Zhixiang Fang"
+    ],
+    "year": 2021,
+    "venue": "Sustainability",
+    "domain": "Indoor Localization",
+    "application": "Location-Based Services (LBS), Pedestrian Navigation, Augmented Reality, Robots"
+  },
+  "scenario": {
+    "environment": "Office building and Hospital",
+    "use_case": "Radio signal mapping and indoor positioning via crowdsourcing trajectories",
+    "scale": "52.5 m x 52.5 m (Office) and 62 m x 60 m (Hospital)",
+    "mobility": "Pedestrian",
+    "node_density": "not mentioned",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi",
+      "802.11"
+    ],
+    "sensors": [
+      "Accelerometer",
+      "Gyroscope",
+      "Orientation sensor",
+      "Camera (Smartphone)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Pre-installed Wi-Fi Access Points",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Dynamic",
+      "wearable": false,
+      "placement": "Handheld smartphone"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not applicable"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "intersections",
+        "corners",
+        "walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not specified",
+    "coordination": "not specified",
+    "scalability": "High (designed for large-scale application by reducing labor cost)",
+    "recalibration": "Landmark-based map matching used to recalibrate trajectory and fingerprints",
+    "environment_model": "Grid-based (1 m x 1 m grids)"
+  },
+  "localization_method": {
+    "measurement": [
+      "Received Signal Strength (RSS)",
+      "Vanishing segments (visual)",
+      "Floor plane area (visual)",
+      "Heading angle change (inertial)"
+    ],
+    "estimation": [
+      "Pedestrian Dead Reckoning (PDR)",
+      "Gaussian Mixture Model based Naïve Bayesian Classifier (GMM-NBC)",
+      "Hidden Markov Model (HMM)",
+      "Viterbi algorithm",
+      "Weighted K-nearest neighbor (KNN)",
+      "Deep Neural Network (DNN)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "802.11 Wi-Fi"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "1.6 m (indoor localization), 1.2 m (signal mapping route error)",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "Low cost",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not mentioned"
+  },
+  "limitations": {
+    "limitation_name": "FT (front angle T-junction) recognition accuracy",
+    "intensity": "approx 50%"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental validation",
+    "environment": "Office building and Hospital",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low (uses existing Wi-Fi)",
+    "installation_effort": "Low (reduces site survey time from 2 hours to 15 minutes)",
+    "maintenance_required": "not specified"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not specified",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor navigation",
+      "Mobile computing",
+      "Pedestrian LBS",
+      "Smart buildings"
+    ]
+  }
+}

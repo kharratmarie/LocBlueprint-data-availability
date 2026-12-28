@@ -1,0 +1,186 @@
+{
+  "metadata": {
+    "paper_title": "UWB/MEMS IMU integrated positioning method based on NLOS angle discrimination and MAP constraints",
+    "authors": [
+      "Xin Sui",
+      "Jiapeng Song",
+      "Changqiang Wang",
+      "Wenhao Ding",
+      "Song Gao",
+      "Zhengxu Shi"
+    ],
+    "year": 2024,
+    "venue": "Scientific Reports",
+    "domain": "Indoor localization",
+    "application": "Location-based services (LBSs)"
+  },
+  "scenario": {
+    "environment": "indoor underground parking lot and multi-scene office building",
+    "use_case": "dynamic non-line-of-sight (NLOS) positioning",
+    "scale": "up to 50 m x 25 m",
+    "mobility": "dynamic",
+    "node_density": "not mentioned",
+    "materials": [
+      "bricks",
+      "steel bars",
+      "concrete",
+      "wood",
+      "glass"
+    ],
+    "interferences": [
+      "NLOS occlusion",
+      "multipath",
+      "load-bearing columns",
+      "walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "MEMS IMU",
+      "gyroscope",
+      "accelerometer"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated",
+    "hardware_used": [
+      {
+        "device_name": "Pulse On 440",
+        "role": "UWB transceiver",
+        "manufacturer": "Time Domain",
+        "model": "P440",
+        "quantity": 8
+      },
+      {
+        "device_name": "Ellipse-N",
+        "role": "MEMS IMU",
+        "manufacturer": "SBG Systems",
+        "model": "Ellipse-N",
+        "quantity": 1
+      },
+      {
+        "device_name": "Leica TS50",
+        "role": "Reference trajectory tracking",
+        "manufacturer": "Leica Geosystems",
+        "model": "TS50",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "behind load-bearing columns and corners to create NLOS conditions",
+      "height_meters": "not specified",
+      "density": "≈1 anchor / 120 m² to 156 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "self-built experimental platform"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not applicable"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "load-bearing columns",
+        "walls",
+        "glass doors"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not specified",
+    "coordination": "centralized",
+    "scalability": "not specified",
+    "recalibration": "not mentioned",
+    "environment_model": "vectorized map database of line segments"
+  },
+  "localization_method": {
+    "measurement": [
+      "UWB ranging",
+      "IMU specific force",
+      "IMU angular rate"
+    ],
+    "estimation": [
+      "Tightly integrated UWB/MEMS IMU positioning",
+      "Robust Adaptive Kalman Filter (ARKF)",
+      "Dynamic NLOS angle discrimination",
+      "Map (MAP) constraints"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Adaptive Robust Kalman Filter (ARKF)",
+        "purpose": "adjust measurement noise matrix in real time",
+        "how_used": "introducing a robustness factor based on innovation values to adjust the weight of measurements"
+      },
+      {
+        "filter_name": "Fast line segment matching",
+        "purpose": "NLOS identification",
+        "how_used": "using mixed product criteria to determine if the line between rover and base intersects map database line segments"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "planar positioning error 0.211 m to 0.243 m",
+    "latency": "solving time per epoch 3.599 ms to 8.243 ms",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "low-cost (for MEMS IMU)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Dynamic NLOS angle limit of 167° for available ranging"
+  },
+  "limitations": {
+    "limitation_name": "Signal failure angle threshold",
+    "intensity": "UWB ranging fails when the horizontal angle is less than 167°"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental validation",
+    "environment": "underground parking lot and multi-scene office building",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (specifically handles dynamic NLOS)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "underground parking lot navigation",
+      "office building indoor positioning",
+      "dynamic NLOS industrial environments"
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "metadata": {
+    "paper_title": "Comparison of Extended and Unscented Kalman Filters Performance in a Hybrid BLE-UWB Localization System",
+    "authors": "Marcin Kolakowski",
+    "year": 2020,
+    "venue": "2020 23rd International Microwave and Radar Conference (MIKON)",
+    "domain": "Indoor localization",
+    "application": "Patient monitoring systems, indoor navigation, support for people with cognitive impairment"
+  },
+  "scenario": {
+    "environment": "furnished apartment",
+    "use_case": "pedestrian trajectory reconstruction",
+    "scale": "residential apartment",
+    "mobility": "walking",
+    "node_density": "9 anchors in a 4-room and kitchen apartment",
+    "materials": [
+      "not mentioned"
+    ],
+    "interferences": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy",
+      "Ultra-wideband"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated",
+    "hardware_used": [
+      {
+        "device_name": "tag",
+        "role": "localized object",
+        "manufacturer": "not specified",
+        "model": "hybrid BLE-UWB tag",
+        "quantity": 1
+      },
+      {
+        "device_name": "anchor",
+        "role": "infrastructure node",
+        "manufacturer": "not specified",
+        "model": "hybrid BLE-UWB anchor",
+        "quantity": 9
+      },
+      {
+        "device_name": "system controller",
+        "role": "data processing",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "evenly distributed (at least one per room)",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": true,
+      "placement": "worn by user"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "synchronized anchors",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "log-distance path-loss and Discrete White Noise acceleration model"
+  },
+  "localization_method": {
+    "measurement": [
+      "Received Signal Strength (RSS)",
+      "Time Difference of Arrival (TDOA)"
+    ],
+    "estimation": [
+      "Extended Kalman Filter (EKF)",
+      "Unscented Kalman Filter (UKF)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Extended Kalman Filter",
+        "purpose": "State estimation",
+        "how_used": "linearization of the sensor model using Jacobian matrix"
+      },
+      {
+        "filter_name": "Unscented Kalman Filter",
+        "purpose": "State estimation",
+        "how_used": "unscented transformation to calculate statistics of non-linear transformation"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "BLE",
+      "UWB"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "10% of UKF results > 2m trajectory error vs 20% for EKF (at low UWB rate)",
+    "latency": "3 BLE packets/s, 0.5 to 3 UWB packets/s",
+    "energy_profile": "BLE-based with periodic UWB to reduce power consumption",
+    "scalability_nodes": "not mentioned",
+    "cost": "not specified",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "not specified"
+  },
+  "limitations": {
+    "limitation_name": "EKF linearization inaccuracy",
+    "intensity": "higher error rate compared to UKF when measurements are sparse"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "furnished apartment",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "medium (hybrid BLE-UWB)",
+    "installation_effort": "not specified",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "patient monitoring",
+      "indoor navigation",
+      "museums",
+      "shopping malls",
+      "assisted living"
+    ]
+  }
+}

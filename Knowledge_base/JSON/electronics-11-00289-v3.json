@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "paper_title": "A Novel Localization Algorithm Based on RSSI and Multilateration for Indoor Environments",
+    "authors": [
+      "Jinze Du",
+      "Chao Yuan",
+      "Min Yue",
+      "Tao Ma"
+    ],
+    "year": 2022,
+    "venue": "Electronics",
+    "domain": "Wireless Sensor Networks (WSNs)",
+    "application": "Indoor localization"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "localization of sensor nodes",
+    "scale": "small scale (up to 10 meters)",
+    "mobility": "mobile device",
+    "node_density": "high",
+    "materials": [
+      "glass",
+      "metal",
+      "brick"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "Raspberry Pi model A (Access Point)",
+      "Raspberry Pi model B (Mobile node)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Regularly on the edge of the region",
+      "height_meters": "not mentioned",
+      "density": "≈1 anchor / 4.5 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "not specified"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "glass dome",
+        "simulated walls",
+        "simulated interior obstacles"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "remote computing server",
+    "coordination": "not specified",
+    "scalability": "can be subdivided into smaller regions",
+    "recalibration": "RSSI channel parameters A and η require updating",
+    "environment_model": "lognormal shadowing path loss model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "multilateration",
+      "Weighted Three Minimum Distances method (WTM)",
+      "Nonlinear Least Squares (NLS)",
+      "Levenberg–Marquardt algorithm (LM)",
+      "Semidefinite Programming (SDP)"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE 0.20m (simulated with 8 anchors) to 0.95m (measured with 3 anchors)",
+    "latency": "58 ms calculation time",
+    "energy_profile": "low processing capabilities",
+    "scalability_nodes": 8,
+    "cost": "low-cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "influenced by multipath propagation and obstacles"
+  },
+  "limitations": {
+    "limitation_name": "environmental sensitivity",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation and experimental measurement",
+    "environment": "large hall with glass dome",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "requires parameter update",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Wireless Sensor Networks",
+      "Indoor node positioning",
+      "Low-cost IoT tracking"
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "paper_title": "A fingerprint dictionary processing approach in indoor localization system based on wi-fi",
+    "authors": [
+      "Junhua Yang",
+      "Yuan Wang",
+      "Wei Cheng",
+      "Yang Liu",
+      "Jingyu Lu",
+      "Jin Wu",
+      "Santuan Qin",
+      "Gang Han"
+    ],
+    "year": 2024,
+    "venue": "Scientific Reports",
+    "domain": "Indoor Localization",
+    "application": "Location-based services (IoT, smart device positioning, autonomous driving, robot wayfinding, health monitoring)"
+  },
+  "scenario": {
+    "environment": "Indoor (office room and library building)",
+    "use_case": "Wi-Fi fingerprinting localization",
+    "scale": "8.5 m × 12.6 m (small-scale) and 62.4 m × 44.4 m (large-scale)",
+    "mobility": "static",
+    "node_density": "1.4 RPs/m² (office) to 0.125 RPs/m² (library)",
+    "materials": [
+      "walls",
+      "furniture",
+      "bookcases",
+      "tables",
+      "chairs",
+      "support pillars"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi",
+      "Wi-Fi 6"
+    ],
+    "sensors": [
+      "RSS"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "existing Wi-Fi infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "corners of rectangular area or fixed grid",
+      "height_meters": "not specified",
+      "density": "≈1 anchor per 26.8 m² to 1 anchor per 277 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "static",
+      "wearable": false,
+      "placement": "smartphone mounted on a sliding tripod at 1.2 m height"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Tower server Dell PowerEdge T640 or HASEE PC",
+      "coverage_area_m2": 2770.56
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "bookcases",
+        "conference tables",
+        "support pillars",
+        "desks"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized (server or laptop based)",
+    "coordination": "offline radio map construction and online fingerprint matching",
+    "scalability": "tested in small (107 m²) and large (2770 m²) environments",
+    "recalibration": "compatible with LAAFU, RecNet, Supreme, and AIPS update models",
+    "environment_model": "sparse dictionary representation of radio map"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS"
+    ],
+    "estimation": [
+      "Convolutional Dictionary Learning (CDL)",
+      "Convolutional Sparse Coding (CSC)",
+      "Artificial Neural Network (ANN)",
+      "Support Vector Machine (SVM)",
+      "k-Nearest Neighbor (kNN)",
+      "Naive Bayes (NB)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Wi-Fi 6",
+      "2.4 GHz",
+      "5 GHz"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "mobile localization application"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.90 m to 2.12 m (MAE)",
+    "latency": "35.4 ms to 135.6 ms",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 348,
+    "cost": "cost-effective",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not required (handles NLoS switching and penetrates obstacles)"
+  },
+  "limitations": {
+    "limitation_name": "dataset dependency and computational complexity",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "real-world indoor office and university library",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "moderate (fingerprint collection required)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "office buildings",
+      "shopping malls",
+      "airports",
+      "stadiums",
+      "hospitals",
+      "libraries",
+      "unmanned workshops",
+      "smart homes"
+    ]
+  }
+}

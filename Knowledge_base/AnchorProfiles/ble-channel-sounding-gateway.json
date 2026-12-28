@@ -1,0 +1,23 @@
+{
+  "type": "anchor_profile",
+  "technology": "BLE",
+  "anchor_variant": "Channel Sounding Gateway",
+  "title": "BLE 6.0 Channel Sounding Gateway – High Accuracy – 2025-2026",
+  "source": "Bluetooth SIG + early adopters",
+  "content": "Nouvelle génération BLE avec Channel Sounding pour une précision de ranging très améliorée.",
+  "key_facts": {
+    "cost_per_anchor_usd": "120 - 220",
+    "coverage_per_anchor_m2": "25 - 55",
+    "recommended_density": "1 anchor every 30-45 m²",
+    "accuracy_contribution": "0.3 - 1.2 m",
+    "deployment_height_m": "2.5 - 3.5",
+    "power_supply": "PoE",
+    "power_consumption_w": "2.5 - 6",
+    "synchronization_needed": "low",
+    "max_tags_supported": "100 - 250",
+    "typical_update_rate_hz": "5 - 20",
+    "installation_difficulty": "medium",
+    "best_for": "future-proof deployments, high accuracy with low cost tags",
+    "limitations": "Technology still emerging in 2026"
+  }
+}

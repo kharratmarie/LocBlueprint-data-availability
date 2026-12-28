@@ -1,0 +1,140 @@
+{
+  "metadata": {
+    "paper_title": "A Framework for CSI-Based Indoor Localization with 1D Convolutional Neural Networks",
+    "authors": [
+      "Liping Wang",
+      "Sudeep Pasricha"
+    ],
+    "year": 2022,
+    "venue": "2022 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
+    "domain": "Indoor Localization",
+    "application": "Indoor navigation, human activity recognition, robot tracking, position calibration"
+  },
+  "scenario": {
+    "environment": "Large and highly dynamic indoor space (University Building)",
+    "use_case": "Navigation in museums, libraries, malls, hospitals, factories, and nuclear power plants",
+    "scale": "3608 square meters",
+    "mobility": "Static collection in dynamic environments",
+    "node_density": "180 reference points and 167 test points over 183.296 meters",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi (802.11ac)"
+    ],
+    "sensors": [
+      "Channel State Information (CSI)",
+      "Received Signal Strength Indicator (RSSI)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Existing Wi-Fi access points"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Pre-existing building infrastructure",
+      "height_meters": "not mentioned",
+      "density": "≈1 anchor / 601 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "static",
+      "wearable": false,
+      "placement": "Raspberry Pi 4 on a tripod at 120 cm height"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "complex building interiors",
+        "printers",
+        "plotters",
+        "computers",
+        "floor scrubbers",
+        "projectors"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Edge/Mobile-side (tested on Samsung Galaxy S7)",
+    "coordination": "Centralized training with local inference",
+    "scalability": "Improved over SAE-based models; handles 180 reference points",
+    "recalibration": "RSSI-based CSI calibration",
+    "environment_model": "Fingerprinting"
+  },
+  "localization_method": {
+    "measurement": [
+      "CSI magnitude",
+      "CSI phase",
+      "RSSI"
+    ],
+    "estimation": [
+      "1D CNN",
+      "K-means clustering",
+      "Monte-Carlo observations",
+      "Fingerprinting"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "802.11ac",
+      "MIMO"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "up to 68.5% improved mean distance error compared to baselines",
+    "latency": "1.89 ms",
+    "energy_profile": "low-energy consumption for mobile devices",
+    "scalability_nodes": 180,
+    "cost": "low cost (uses pervasive Wi-Fi)",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "not required (fingerprinting handles NLOS)"
+  },
+  "limitations": {
+    "limitation_name": "CSI pattern complexity in large spaces",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "CSU Behavioral Sciences Building (BSB) 2nd floor",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "minimal (requires minimal AP knowledge)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (handled by denoising/clustering)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Museums",
+      "Libraries",
+      "Shopping malls",
+      "Hospitals",
+      "Factories",
+      "Nuclear power plants"
+    ]
+  }
+}

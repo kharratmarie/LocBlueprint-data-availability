@@ -1,0 +1,23 @@
+{
+  "type": "anchor_profile",
+  "technology": "BLE",
+  "anchor_variant": "AoA Standard Locator",
+  "title": "BLE AoA Standard Locator (BLE 5.1 Direction Finding) – 2025-2026",
+  "source": "Nordic nRF52833 + antenna array, commercial RTLS",
+  "content": "Anchor BLE avec support Angle of Arrival (AoA). Bon compromis précision / coût.",
+  "key_facts": {
+    "cost_per_anchor_usd": "35 - 75",
+    "coverage_per_anchor_m2": "20 - 50",
+    "recommended_density": "1 anchor every 25-40 m² for <2m accuracy",
+    "accuracy_contribution": "0.8 - 2 m",
+    "deployment_height_m": "2.5 - 3.5",
+    "power_supply": "PoE or USB-C",
+    "power_consumption_w": "1 - 3",
+    "synchronization_needed": "no",
+    "max_tags_supported": "100 - 300",
+    "typical_update_rate_hz": "1 - 8",
+    "installation_difficulty": "low-medium",
+    "best_for": "hospitals, offices, retail",
+    "limitations": "Sensitive to 2.4 GHz interference"
+  }
+}

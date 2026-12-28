@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "paper_title": "Multi-Sensor Fusion with Extended Kalman Filter for Indoor Localization system of Multirotor UAV",
+    "authors": [
+      "Suradet Tantrairatn",
+      "Pawarut Karaked",
+      "Watcharapol Saengphet"
+    ],
+    "year": 2022,
+    "venue": "not specified",
+    "domain": "Indoor localization",
+    "application": "Autonomous UAV navigation and obstacle avoidance"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "Robust UAV positioning under variable lighting and geometric constraints",
+    "scale": "room and hallway environments",
+    "mobility": "high mobility (multirotor UAV)",
+    "node_density": "not applicable",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "not applicable"
+    ],
+    "sensors": [
+      "Hokuyo lidar UTM-30LX-EW",
+      "Intel RealSense T265 (stereo tracking camera)",
+      "IMU"
+    ],
+    "anchors_required": false,
+    "infrastructure_level": "none (self-contained on-board system)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": false,
+      "placement_strategy": "not applicable",
+      "height_meters": "not mentioned",
+      "density": "not applicable",
+      "fixed": "not applicable"
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Lidar mounted in center, stereo camera mounted in front of drone"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": false,
+      "multi_floor": false,
+      "obstacles": [
+        "repetitive areas",
+        "long hallways",
+        "low-light areas"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "on-board",
+    "coordination": "centralized on-board processor",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "2D map (Hector SLAM) and 3D visual feature points"
+  },
+  "localization_method": {
+    "measurement": [
+      "Scan matching",
+      "Feature tracking",
+      "Euclidean distance",
+      "Stereo vision",
+      "IMU integration"
+    ],
+    "estimation": [
+      "Extended Kalman Filter (EKF)",
+      "Hector SLAM",
+      "Visual SLAM"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "LAN",
+      "USB"
+    ],
+    "network": [
+      "ROS (Robot Operating System)"
+    ],
+    "application": [
+      "ROS topic (/scan)"
+    ]
+  },
+  "performance": {
+    "accuracy": "Mean error (Darkroom): x=0.13m, y=0.20m; Mean error (Hallway): x=0.42m, y=0.15m",
+    "latency": "not specified",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not applicable",
+    "cost": "low cost (for Visual SLAM components)",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "required for both Lidar and Camera"
+  },
+  "limitations": {
+    "limitation_name": "Sensor failure in specific conditions",
+    "intensity": "Visual SLAM fails in dark environments; Lidar SLAM fails in repetitive/open areas or with altitude changes"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "indoor (darkroom and hallway)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not applicable",
+    "installation_effort": "low effort (self-contained sensors)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high tolerance for lighting and geometric changes through fusion",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Multirotor UAVs",
+      "Autonomous Mobile Robots",
+      "Indoor Exploration",
+      "GPS-denied navigation"
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "metadata": {
+    "paper_title": "Comparative Analysis of Integrated Filtering Methods Using UWB Localization in Indoor Environment",
+    "authors": [
+      "Rahul Ranjan",
+      "Donggyu Shin",
+      "Yoonsik Jung",
+      "Sanghyun Kim",
+      "Jong-Hwan Yun",
+      "Chang-Hyun Kim",
+      "Seungjae Lee",
+      "Joongeup Kye"
+    ],
+    "year": 2024,
+    "venue": "Sensors",
+    "domain": "Indoor Localization",
+    "application": "Robot navigation and tracking"
+  },
+  "scenario": {
+    "environment": "Indoor (Laboratory)",
+    "use_case": "Robot positioning and trajectory tracking",
+    "scale": "4000 mm x 4000 mm",
+    "mobility": "high (0.5 m/s)",
+    "node_density": "not specified",
+    "materials": [
+      "not mentioned"
+    ],
+    "interferences": [
+      "Multipath effects",
+      "Reflections",
+      "Non-line-of-sight (NLOS) propagation",
+      "Measurement noise"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-wideband (UWB)"
+    ],
+    "sensors": [
+      "LiDAR",
+      "Camera",
+      "Wheel encoders",
+      "IMU"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed anchors with mobile robot tag",
+    "hardware_used": [
+      {
+        "device_name": "POZYX UWB localization system",
+        "role": "Positioning subsystem",
+        "manufacturer": "Pozyx Labs",
+        "model": "not specified",
+        "quantity": 1
+      },
+      {
+        "device_name": "TurtleBot 3 Burger",
+        "role": "Mobile robotic platform",
+        "manufacturer": "ROBOTIS Co., Ltd.",
+        "model": "Burger",
+        "quantity": 1
+      },
+      {
+        "device_name": "Raspberry Pi 4",
+        "role": "Onboard processor",
+        "manufacturer": "Raspberry Pi Foundation",
+        "model": "4",
+        "quantity": 1
+      },
+      {
+        "device_name": "360-degree LiDAR",
+        "role": "Obstacle detection and scanning",
+        "manufacturer": "not specified",
+        "model": "not specified",
+        "quantity": 1
+      },
+      {
+        "device_name": "Webcam",
+        "role": "Visual tracking for ground truth",
+        "manufacturer": "not specified",
+        "model": "1080p",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Permanently attached to sensor stands",
+      "height_meters": "not specified",
+      "density": "4 anchors / 16 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "high",
+      "wearable": false,
+      "placement": "Attached to mobile robot"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "PoE switches connected to a remote computer",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "Metal barriers (avoided in experiment)",
+        "Reflecting surfaces"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (Remote computer execution)",
+    "coordination": "ROS 1.15.14 Noetic",
+    "scalability": "Mathematical model allowing generalization to various paths",
+    "recalibration": "Required (Calibrated at different angles and distances before testing)",
+    "environment_model": "2D Map"
+  },
+  "localization_method": {
+    "measurement": [
+      "Time of Flight (TOF)",
+      "Ranging"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Moving Average (MVG)",
+      "Kalman Filter (KF)",
+      "Extended Kalman Filter (EKF)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Low-pass filter (LPF)",
+        "purpose": "Reduce high-frequency noise and interference",
+        "how_used": "Applied to raw data before passing to MVG, KF, or EKF"
+      },
+      {
+        "filter_name": "Extended Kalman Filter (EKF)",
+        "purpose": "Non-linear state estimation",
+        "how_used": "Fuses UWB range, wheel odometry, and robot velocity"
+      },
+      {
+        "filter_name": "Moving Average Filter (MVG)",
+        "purpose": "Smooth data",
+        "how_used": "Calculates sampled average of TOF data"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB (3.5 GHz to 6.5 GHz)"
+    ],
+    "mac_layer": [
+      "not specified"
+    ],
+    "network": [
+      "Ethernet",
+      "Wi-Fi"
+    ],
+    "application": [
+      "ROS",
+      "Pozyx-creator-controller-2.1.0"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE 40.22 mm (X), 78.71 mm (Y) for square path (EKF+LPF)",
+    "latency": "not specified",
+    "energy_profile": "low power consumption (UWB characteristic)",
+    "scalability_nodes": "not specified",
+    "cost": "economical estimation scheme",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "Best line of sight (used in experiment)"
+  },
+  "limitations": {
+    "limitation_name": "Non-line-of-sight (NLOS) and multipath",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Laboratory (Sun Moon University)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "not specified",
+    "maintenance_required": "not specified"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not specified",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor navigation",
+      "Asset tracking",
+      "Hospital equipment localization",
+      "Warehouse product tracking",
+      "Robotics"
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "paper_title": "Three Dimensional Optimum Node Localization in Dynamic Wireless Sensor Networks",
+    "authors": [
+      "Gagandeep Singh Walia",
+      "Parulpreet Singh",
+      "Manwinder Singh",
+      "Mohamed Abouhawwash",
+      "Hyung Ju Park",
+      "Byeong-Gwon Kang",
+      "Shubham Mahajan",
+      "Amit Kant Pandit"
+    ],
+    "year": 2022,
+    "venue": "Computers, Materials & Continua",
+    "domain": "Wireless Sensor Networks (WSN)",
+    "application": "3D tracking and monitoring (mountains, pollution, logistics, underwater, coal mines)"
+  },
+  "scenario": {
+    "environment": "3D anisotropic environment",
+    "use_case": "Tracking mobile sensors in a multi-layered 3D cubic structure",
+    "scale": "cubic structure with three layers (top, middle, lower)",
+    "mobility": "dynamic (mobile target nodes, static anchor)",
+    "node_density": "80 unknown nodes and 1 anchor node",
+    "materials": [
+      "not specified"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Radio Frequency (implied by RSSI)",
+      "UWB (mentioned in literature review)"
+    ],
+    "sensors": [
+      "Sensor nodes (SNs)",
+      "GPS (for anchor node location)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "minimal (single anchor node system)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "single anchor at top layer with six virtual anchors projected at 60 degree angles",
+      "height_meters": "not specified",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": "not mentioned",
+      "placement": "randomly deployed in middle and lower layers"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not specified",
+      "multi_floor": true,
+      "obstacles": [
+        "Irregularity (Degree of Irregularity (DOI) set to 0.01)"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized optimization (implied)",
+    "coordination": "anchor-based coordination",
+    "scalability": "not specified",
+    "recalibration": "not mentioned",
+    "environment_model": "3D irregular RSSI model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Adaptive Plant Propagation Algorithm (APPA)",
+      "Umbrella projection",
+      "Centroid calculation",
+      "Trilateration (implied as 4 nodes used for 3D)"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "not specified"
+    ],
+    "network": [
+      "WSN"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "Average localization error 0.3841 - 0.6415 (unitless/relative in simulation)",
+    "latency": "Fast convergence/computational time",
+    "energy_profile": "efficient energy utilization (stated)",
+    "scalability_nodes": 80,
+    "cost": "minimal hardware specifications",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "Reduced issues with virtual anchors"
+  },
+  "limitations": {
+    "limitation_name": "Minimum anchor requirement",
+    "intensity": "at least four SNs (including virtual) are needed to find out 3D positions"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "3D sensor field with mobile nodes",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "very low (single anchor node)",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "tolerant to anisotropic conditions (DOI 0.01)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Logistics",
+      "Underwater scenarios",
+      "Coal mine worker tracking",
+      "Environmental monitoring",
+      "Remote/hilly region localization"
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "metadata": {
+    "paper_title": "An Adaptive IMU/UWB Fusion Method for NLOS Indoor Positioning and Navigation",
+    "authors": [
+      "Daquan Feng",
+      "Junjie Peng",
+      "Yuan Zhuang",
+      "Chongtao Guo",
+      "Tingting Zhang",
+      "Yinghao Chu",
+      "Xiaoan Zhou",
+      "Xiang-Gen Xia"
+    ],
+    "year": 2023,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor Positioning",
+    "application": "Intelligent hospital, logistics, and warehousing"
+  },
+  "scenario": {
+    "environment": "Indoor laboratory",
+    "use_case": "Target tracking in Industrial IoT",
+    "scale": "6 m x 6 m square space",
+    "mobility": "Mobile",
+    "node_density": "4 anchors / 36 m²",
+    "materials": [
+      "Pedestrians"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB",
+      "IEEE 802.15.4-2011"
+    ],
+    "sensors": [
+      "IMU",
+      "Accelerometer",
+      "Gyroscope",
+      "Magnetometer"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Base stations and tags infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "four corners of a square space",
+      "height_meters": "not specified",
+      "density": "≈0.11 anchors/m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Mobile",
+      "wearable": "not mentioned",
+      "placement": "not mentioned"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not specified",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not mentioned",
+      "obstacles": [
+        "Pedestrians"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Adaptive sensor fusion",
+    "coordination": "Centralized",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "2-D and 3-D transformations"
+  },
+  "localization_method": {
+    "measurement": [
+      "SDS-TWR",
+      "TDOA",
+      "Distance",
+      "Angle",
+      "Acceleration",
+      "Velocity"
+    ],
+    "estimation": [
+      "SVM",
+      "EKF",
+      "LS",
+      "DAPA-EKF",
+      "LS-AEKF",
+      "LS-VEKF",
+      "TDOA-KF"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4-2011",
+      "UWB nanosecond pulses"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "≈0.2 m (LS-AEKF) to <1 m (DAPA-EKF)",
+    "latency": "not specified",
+    "energy_profile": "low-power wireless technology",
+    "scalability_nodes": "not specified",
+    "cost": "low cost",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "Handles both LOS and NLOS adaptively"
+  },
+  "limitations": {
+    "limitation_name": "IMU cumulative error and NLOS ranging degradation",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation and Experimental Prototype",
+    "environment": "Laboratory with obstacles",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low cost",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Intelligent hospital",
+      "Logistics",
+      "Warehousing",
+      "Industrial Internet of Things"
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "paper_title": "A Novel NLOS Error Compensation Method Based IMU for UWB Indoor Positioning System",
+    "authors": [
+      "Xiaofei Yang",
+      "Jun Wang",
+      "Dapeng Song",
+      "Beizhen Feng",
+      "Hui Ye"
+    ],
+    "year": 2021,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Indoor Localization",
+    "application": "Logistics, warehousing, offices, and hospitals"
+  },
+  "scenario": {
+    "environment": "Indoor (Corridor and Laboratory Room)",
+    "use_case": "NLOS error compensation for high-accuracy tracking",
+    "scale": "Room-scale and Corridor-scale",
+    "mobility": "Mobile (4-wheel trolley)",
+    "node_density": "not mentioned",
+    "materials": [
+      "concrete wall",
+      "desk",
+      "cabinet",
+      "book shelf",
+      "rectangle table"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "IMU",
+      "Accelerometer",
+      "Gyroscope"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Full infrastructure required (Base stations and Gateway)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Deployed on the wall",
+      "height_meters": "not specified",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "Moving",
+      "wearable": false,
+      "placement": "Placed on a 4-wheel trolley"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "Concrete walls",
+        "Rectangle tables",
+        "Desks",
+        "Cabinets",
+        "Book shelves"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (Laptop)",
+    "coordination": "not specified",
+    "scalability": "Complexity of O(2kn)",
+    "recalibration": "Environmental factor calibration in advance",
+    "environment_model": "Environmental Factor (N) based on LOS/NLOS distance ratios"
+  },
+  "localization_method": {
+    "measurement": [
+      "TW-TOF",
+      "ranging",
+      "acceleration"
+    ],
+    "estimation": [
+      "Multi-lateral positioning",
+      "Kalman Filter",
+      "Virtual inertial point estimation",
+      "Scaling operation"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "Average error 0.0805m–0.1653m in NLOS; 0.0365m–0.0415m in LOS",
+    "latency": "not specified",
+    "energy_profile": "not specified",
+    "scalability_nodes": "not mentioned",
+    "cost": "Low-cost processors (DecaWave used for anchors/tags)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": true,
+    "line_of_sight": "Both LOS and NLOS supported (focus on NLOS compensation)"
+  },
+  "limitations": {
+    "limitation_name": "IMU cumulative drift",
+    "intensity": "Mitigated by using only acceleration data"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Laboratory building corridor and room",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "not specified",
+    "maintenance_required": "not specified"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Calibration dependent",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Logistics",
+      "Warehousing",
+      "Offices",
+      "Hospitals",
+      "Underground coal mines"
+    ]
+  }
+}

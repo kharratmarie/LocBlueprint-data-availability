@@ -1,0 +1,27 @@
+{
+  "type": "overview",
+  "title": "IMU / PDR (Pedestrian Dead Reckoning) + Sensor Fusion for Indoor Localization – typical values 2024–2026",
+  "source": "synthesized from smartphone sensors, fusion research, hybrid IPS literature, Google/Apple ARKit/ARCore docs",
+  "content": "Inertial Measurement Unit (IMU: 3-axis accelerometer + gyroscope + magnetometer) enables Pedestrian Dead Reckoning (PDR): step detection, stride length estimation, heading from gyro/magnetometer. Standalone PDR drifts rapidly (meters after 10–60 s). Fused with anchors (BLE, Wi-Fi, UWB, magnetic maps, visual SLAM) achieves 0.5–2 m long-term. Strengths: zero extra infrastructure/hardware (uses phone/watch IMU), works anywhere, privacy-friendly (no RF emissions). Limitations: drift from gait variance, magnetometer distortion (elevators, metal), needs frequent correction. Dominant in smartphone navigation (Google Maps indoor, Apple Indoor Maps). AI/ML (neural networks for step/heading) greatly reduces drift in 2026 devices. Almost always used in hybrid systems.",
+  "key_facts": {
+    "typical_accuracy_standalone": "meters after 1–2 min (cumulative drift)",
+    "fused_accuracy": "0.5–2 m long-term (with anchors)",
+    "best_reported_accuracy": "~0.3–1 m (fused + AI)",
+    "operating_frequency": "N/A (inertial sensors)",
+    "typical_interference_sensitivity": "high (magnetic) – low (accelerometer/gyro)",
+    "multipath_resistance": "N/A (no RF)",
+    "line_of_sight_requirement": "none",
+    "cost_per_tag_usd": "0 (uses existing IMU in smartphones/watches)",
+    "infrastructure_cost": "none (dead-reckoning) or low (anchor fusion)",
+    "battery_impact": "low–medium (continuous sampling)",
+    "coverage": "unlimited (infrastructure-free zones)",
+    "deployment_density_needs": "N/A standalone; anchors every 10–30 m for fusion",
+    "update_rate_hz_typical": "10–100 (IMU sampling)",
+    "latency_ms_typical": "<100",
+    "robustness_to_obstacles": "very high (inertial penetrates everything)",
+    "typical_hardware_components": "IMU chip (Bosch BMI, InvenSense ICM, ST LSM), integrated in phone/watch",
+    "security_aspects": "very high (no signals emitted)",
+    "hybrid_potential": "extremely high – fuses with BLE, Wi-Fi, UWB, magnetic, visual SLAM",
+    "best_use_case": "smartphone navigation, dead zones, hybrid systems, AR/VR"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "Wi-Fi-Based Indoor Localization With Interval Random Analysis and Improved Particle Swarm Optimization",
+    "authors": [
+      "Xing Zhang",
+      "Wei Sun",
+      "Jin Zheng",
+      "Anping Lin",
+      "Jian Liu",
+      "Shuzhi Sam Ge"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Mobile Computing",
+    "domain": "Indoor localization",
+    "application": "Location-based services (LBSs)"
+  },
+  "scenario": {
+    "environment": "Indoor (Graduate school building)",
+    "use_case": "Mobile robot tracking and pedestrian localization",
+    "scale": "1600 m²",
+    "mobility": "mobile",
+    "node_density": "0.046 RPs/m²",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "not mentioned"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "existing infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "not specified",
+      "height_meters": "not specified",
+      "density": "≈0.0075 APs/m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "on a mobile robot"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": 1600
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "personnel movement",
+        "obstacle occlusion"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "remote server",
+    "coordination": "centralized",
+    "scalability": "not specified",
+    "recalibration": "offline phase radio map enhancement",
+    "environment_model": "Interval random parameter lognormal shadowing (IRPLS) model"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS"
+    ],
+    "estimation": [
+      "Adaptive Bayesian comprehensive learning (ABCL) particle swarm optimization (PSO)",
+      "Double-panel fingerprint homogeneity (DPFH) model",
+      "Fingerprint similarity matching"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Wi-Fi (WLAN)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "Android-based client side",
+      "Android acquisition terminal"
+    ]
+  },
+  "performance": {
+    "accuracy": "1.89 m",
+    "latency": "not specified",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "low deployment cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "unaffected by non-line-of-sight propagation"
+  },
+  "limitations": {
+    "limitation_name": "computational complexity",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "field experiment",
+    "environment": "graduate school building with conference rooms, multifunctional classrooms, and laboratories",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "smart logistics planning",
+      "spatiotemporal analysis in navigation",
+      "road capacity prediction",
+      "indoor mobile robot tracking"
+    ]
+  }
+}

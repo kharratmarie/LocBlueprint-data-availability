@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "Resilient Indoor Localization Based on System UWB and Visual–Inertial Sensors for Complex Environments",
+    "authors": [
+      "Bo Yang",
+      "Jun Li",
+      "Hong Zhang"
+    ],
+    "year": 2021,
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "domain": "Indoor Localization",
+    "application": "Indoor intelligent robots (service, inspection, logistics)"
+  },
+  "scenario": {
+    "environment": "Complex indoor environments (office and apartment) with illumination changes and low textures",
+    "use_case": "Mobile robot positioning and navigation",
+    "scale": "20 m × 20 m (office) and 10 m × 5 m (apartment)",
+    "mobility": "Mobile",
+    "node_density": "not mentioned",
+    "materials": [
+      "furniture",
+      "structured walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "Stereo camera (MYNT EYE Depth 120)",
+      "IMU (BMI088)",
+      "UWB tag (Mini3sPlus)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "medium"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed coordinates in experimental field",
+      "height_meters": 2.3,
+      "density": "4 anchors / 50–400 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "Mounted on indoor wheeled robot"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not specified",
+      "multi_floor": false,
+      "obstacles": [
+        "furniture",
+        "repetitive structures"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "edge (on-device NVIDIA AGX Xavier)",
+    "coordination": "tightly coupled multisensor fusion",
+    "scalability": "not mentioned",
+    "recalibration": "initialization process including visual-inertial-UWB alignment",
+    "environment_model": "keyframe-based sparse point-line map"
+  },
+  "localization_method": {
+    "measurement": [
+      "ranging",
+      "visual feature tracking (point, line, patch)",
+      "inertial preintegration"
+    ],
+    "estimation": [
+      "Graph-optimization",
+      "Levenberg–Marquardt",
+      "Sliding window"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "ROS"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE 0.04m to 0.12m (translation) depending on scene",
+    "latency": "100 ms (10 Hz real-time)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 0,
+    "cost": "UWB mentioned as lower cost than 3D LiDAR",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "robust to NLOS via multisensor fusion"
+  },
+  "limitations": {
+    "limitation_name": "computational complexity",
+    "intensity": "higher than point-only visual-inertial systems"
+  },
+  "validation_context": {
+    "evaluation_type": "real-world experiments and public dataset (EuRoC)",
+    "environment": "office and apartment",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "medium",
+    "installation_effort": "low (4 anchors per test area)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "indoor service robots",
+      "inspection robots",
+      "logistics robots"
+    ]
+  }
+}

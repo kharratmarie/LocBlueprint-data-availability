@@ -1,0 +1,185 @@
+{
+  "metadata": {
+    "paper_title": "3D indoor area recognition for personnel security using integrated UWB and barometer approach",
+    "authors": [
+      "Fan Yang",
+      "Delong Liu",
+      "Xiaodong Gong",
+      "Ruizhi Chen",
+      "Juha Hyyppä"
+    ],
+    "year": 2024,
+    "venue": "Scientific Reports",
+    "domain": "Indoor Localization",
+    "application": "Personnel security and worker safety monitoring in power substations"
+  },
+  "scenario": {
+    "environment": "Experimental Building (Wuhan University) containing computer rooms, conference rooms, corridors, halls, and lounges",
+    "use_case": "Electronic fence for safety monitoring",
+    "scale": "Three-story building",
+    "mobility": "Pedestrian",
+    "node_density": "not specified",
+    "materials": [
+      "walls",
+      "building structures"
+    ],
+    "interferences": [
+      "multipath",
+      "non-line of sight (NLOS)",
+      "radio interference"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "Barometer",
+      "UWB"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Sparse UWB base station deployment",
+    "hardware_used": [
+      {
+        "device_name": "UWB main base station",
+        "role": "Reference point and serial data coordinator",
+        "manufacturer": "not specified",
+        "model": "DW1000 chip based",
+        "quantity": 1
+      },
+      {
+        "device_name": "UWB auxiliary base station",
+        "role": "Reference point",
+        "manufacturer": "not specified",
+        "model": "DW1000 chip based",
+        "quantity": 3
+      },
+      {
+        "device_name": "UWB tag",
+        "role": "Handheld target device",
+        "manufacturer": "not specified",
+        "model": "DW1000 chip based",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Four corners of the corridor on the second floor",
+      "height_meters": 1,
+      "density": "4 anchors / 3 floors",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "on-the-move",
+      "wearable": false,
+      "placement": "handheld"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Main base station connected to computer via serial port",
+      "coverage_area_m2": 7853
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "walls",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "distributed",
+    "coordination": "centralized",
+    "scalability": "improved via multi-tier sub-database structure",
+    "recalibration": "not mentioned",
+    "environment_model": "Inner Boundary Buffer Fingerprinting (IBBF) radio map"
+  },
+  "localization_method": {
+    "measurement": [
+      "TOF",
+      "differential barometric pressure"
+    ],
+    "estimation": [
+      "Fingerprinting",
+      "K-means clustering",
+      "Lion Swarm Algorithm",
+      "Weighted K-nearest neighbors",
+      "BP Neural Network"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Zero-value quality control mechanism (ZQCM)",
+        "purpose": "Interpolating missing ranging data",
+        "how_used": "Hermite interpolation based on sliding window"
+      },
+      {
+        "filter_name": "Gross error quality control mechanism (GQCM)",
+        "purpose": "Identify and eliminate outliers",
+        "how_used": "Median absolute deviation (MAD) deviation detection"
+      },
+      {
+        "filter_name": "Noise smoothing quality control mechanism (NQCM)",
+        "purpose": "Filter and smooth TOF ranging data",
+        "how_used": "Gaussian weighted average filtering"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "6.24–6.74 GHz"
+    ],
+    "mac_layer": [
+      "DS-TWR"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "99.2%",
+    "latency": "0.34 s",
+    "energy_profile": "low power consumption",
+    "scalability_nodes": 34,
+    "cost": "low-cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "robust to NLOS"
+  },
+  "limitations": {
+    "limitation_name": "Handheld posture constraint",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "field experiments",
+    "environment": "Experimental Building with 34 sub-areas",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial safety",
+      "Power IoT services",
+      "Substation inspection",
+      "Electronic fencing"
+    ]
+  }
+}

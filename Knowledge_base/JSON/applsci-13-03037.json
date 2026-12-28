@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "paper_title": "Fingerprint-Based Localization Approach for WSN Using Machine Learning Models",
+    "authors": [
+      "Tareq Alhmiedat"
+    ],
+    "year": 2023,
+    "venue": "Applied Sciences",
+    "domain": "Wireless Sensor Networks",
+    "application": "Indoor localization for labs, hospitals, and schools"
+  },
+  "scenario": {
+    "environment": "Complex indoor environment with obstacles and walls",
+    "use_case": "Locating objects, tracking patients, localizing children",
+    "scale": "21.20 m x 7.60 m",
+    "mobility": "Static reference nodes, mobile target node",
+    "node_density": "Sparse anchor deployment",
+    "materials": [
+      "walls",
+      "benches",
+      "devices",
+      "robots",
+      "equipment",
+      "offices"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "ZigBee",
+      "IEEE 802.15.4"
+    ],
+    "sensors": [
+      "RSS"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Low"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Placed in the corners of the tracking area",
+      "height_meters": "not specified",
+      "density": "4 anchors / 161.12 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "Attached to target objects"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "benches",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (Offline training on PC, Online estimation on target)",
+    "coordination": "Centralized via Coordinator (Mobile Node)",
+    "scalability": "Analyzed through reference point density",
+    "recalibration": "Manual re-collection of fingerprints",
+    "environment_model": "Fingerprinting RSSI map"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS"
+    ],
+    "estimation": [
+      "Linear Regression",
+      "K-Nearest Neighbor",
+      "Decision Tree",
+      "Random Forest"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "ZigBee",
+      "XBee Series 2"
+    ],
+    "network": [
+      "ZigBee Router API"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "1.4 m",
+    "latency": "not mentioned",
+    "energy_profile": "low-power consumption",
+    "scalability_nodes": "no data",
+    "cost": "low-cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Non-Line-of-Sight (NLoS)"
+  },
+  "limitations": {
+    "limitation_name": "Fingerprint collection effort",
+    "intensity": "Requires manual labor (approx 197 minutes for 194 points)"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experiments",
+    "environment": "Laboratory and study room",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "high",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "low",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial",
+      "Military",
+      "Environmental",
+      "Home monitoring",
+      "Medical"
+    ]
+  }
+}

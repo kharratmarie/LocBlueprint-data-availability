@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "paper_title": "Enhanced Indoor Pedestrian Tracking Using UWB/PDR Fusion and NLOS Error Mitigation",
+    "authors": [
+      "Shoude Wang",
+      "Nur Syazreen Ahmad"
+    ],
+    "year": 2025,
+    "venue": "IEEE Access",
+    "domain": "Indoor Localization",
+    "application": "Pedestrian tracking"
+  },
+  "scenario": {
+    "environment": "Indoor (Office, Laboratory, and Corridor)",
+    "use_case": "Pedestrian tracking and localization",
+    "scale": "School of Electrical and Electronic Engineering at Universiti Sains Malaysia (USM)",
+    "mobility": "Pedestrian walking",
+    "node_density": "6 anchors (fixed base stations)",
+    "materials": [
+      "walls",
+      "furniture"
+    ],
+    "interferences": [
+      "multipath propagation",
+      "signal reflection",
+      "environmental interference",
+      "background noise",
+      "Non-Line-of-Sight (NLOS)"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Ultra-Wideband (UWB)"
+    ],
+    "sensors": [
+      "Triaxial accelerometer",
+      "Gyroscope",
+      "Magnetometer",
+      "Inertial Measurement Unit (IMU)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated",
+    "hardware_used": [
+      {
+        "device_name": "UWB system",
+        "role": "Absolute positioning",
+        "manufacturer": "Decawave",
+        "model": "DW1000",
+        "quantity": 7
+      },
+      {
+        "device_name": "UWB development device",
+        "role": "Data collection for simulation",
+        "manufacturer": "Decawave",
+        "model": "DWM1001-DEV",
+        "quantity": 1
+      },
+      {
+        "device_name": "Smartphone",
+        "role": "IMU data collection",
+        "manufacturer": "not specified",
+        "model": "consumer-grade smartphone",
+        "quantity": 1
+      },
+      {
+        "device_name": "Server",
+        "role": "Processing and training",
+        "manufacturer": "Intel",
+        "model": "Xeon 8358P",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed base stations (BS)",
+      "height_meters": "not mentioned",
+      "density": "not mentioned",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "handheld"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "walls",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "not mentioned",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "2D"
+  },
+  "localization_method": {
+    "measurement": [
+      "Time Difference of Arrival (TDOA)",
+      "Channel Impulse Response (CIR)",
+      "Acceleration",
+      "Angular velocity"
+    ],
+    "estimation": [
+      "Least Squares (LS)",
+      "Extreme Learning Machine (ELM)",
+      "Gaussian Process Regression (GPR)",
+      "Nutcracker Optimization Algorithm (NOA)",
+      "Pedestrian Dead Reckoning (PDR)",
+      "Multilayer Perceptron (MLP)"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Extended Kalman Filter (EKF)",
+        "purpose": "Sensor fusion",
+        "how_used": "Fuses PDR and UWB data, using MLP predictions as pseudo-observations during UWB outages."
+      },
+      {
+        "filter_name": "Z-score thresholding",
+        "purpose": "Outlier removal",
+        "how_used": "Filters anomalous CIR samples based on standard deviation deviation from the mean."
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "IEEE 802.15.4-2011"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE 0.40m (Corridor), 0.62m (Office)",
+    "latency": "< 5 ms per frame",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "mitigates Non-Line-of-Sight (NLOS) errors"
+  },
+  "limitations": {
+    "limitation_name": "Computational complexity of offline stage",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental and Simulation",
+    "environment": "Laboratory, office, and corridor",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "not mentioned",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor navigation",
+      "Pedestrian tracking",
+      "Smart buildings",
+      "Mobile robotics",
+      "Industrial automation"
+    ]
+  }
+}

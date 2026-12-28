@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "paper_title": "A Hybrid Indoor Positioning System Based on Visible Light Communication and Bluetooth RSS Trilateration",
+    "authors": [
+      "Lamya Albraheem",
+      "Sarah Alawad"
+    ],
+    "year": 2023,
+    "venue": "Sensors",
+    "domain": "Indoor Localization",
+    "application": "Indoor navigation and asset tracking"
+  },
+  "scenario": {
+    "environment": "Indoor office/laboratory settings",
+    "use_case": "Navigation in malls, museums, airports, and asset tracking in warehouses",
+    "scale": "Two rooms (3.7 x 3.3 m² and 6.7 x 5.4 m²)",
+    "mobility": "Stationary testing at 52 marked positions",
+    "node_density": "not specified",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)",
+      "Visible Light Communication (VLC)"
+    ],
+    "sensors": [
+      "Photodiode (GeoLiFi dongle)",
+      "Bluetooth receiver (Azom River 1 smartphone)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Medium (requires modified LED drivers and BLE beacons)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Fixed grid/corners",
+      "height_meters": 1.5,
+      "density": "≈5 anchors / 12.21 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "handheld",
+      "wearable": false,
+      "placement": "handheld smartphone"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "connected to LED fixtures",
+      "coverage_area_m2": 0.79
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": true,
+      "obstacles": [
+        "walls",
+        "ceilings"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "local (mobile device)",
+    "coordination": "hybrid system merging VLC proximity and BLE RSS measurements",
+    "scalability": "not mentioned",
+    "recalibration": "not specified",
+    "environment_model": "2D coordinates"
+  },
+  "localization_method": {
+    "measurement": [
+      "Received Signal Strength (RSS)",
+      "Proximity",
+      "Identifier code (VLC ID)"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Multilateration",
+      "Levenberg–Marquardt algorithm",
+      "Non-linear least squares optimization"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15",
+      "Bluetooth 4.0 BLE"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "iBeacon",
+      "Eddystone"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.14 m to 0.30 m (mean Euclidean distance error)",
+    "latency": "not mentioned",
+    "energy_profile": "low power consumption",
+    "scalability_nodes": "no data",
+    "cost": "low cost",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "required for VLC, not required for BLE"
+  },
+  "limitations": {
+    "limitation_name": "Multipath interference for BLE and LOS requirement for VLC",
+    "intensity": "not specified"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental/Real-world prototype",
+    "environment": "Indoor testbeds of different sizes",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not specified",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Shopping malls",
+      "Museums",
+      "Airports",
+      "Warehouses",
+      "Industrial facilities"
+    ]
+  }
+}

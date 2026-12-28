@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "paper_title": "NLOS Identification- and Correction-Focused Fusion of UWB and LiDAR-SLAM Based on Factor Graph Optimization for High-Precision Positioning with Reduced Drift",
+    "authors": [
+      "Zhijian Chen",
+      "Aigong Xu",
+      "Xin Sui",
+      "Yuting Hao",
+      "Cong Zhang",
+      "Zhengxu Shi"
+    ],
+    "year": 2022,
+    "venue": "Remote Sensing",
+    "domain": "Indoor Positioning",
+    "application": "Mobile Robotics (warehouse logistics, inspection robots)"
+  },
+  "scenario": {
+    "environment": "underground parking lot",
+    "use_case": "mobile robot positioning in GNSS-denied environments",
+    "scale": "40 m × 40 m",
+    "mobility": "dynamic (0.5 m/s)",
+    "node_density": "6 anchors / 1600 m²",
+    "materials": [
+      "concrete",
+      "wall pillars",
+      "stationary vehicles",
+      "moving vehicles",
+      "pedestrians"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "LiDAR (Velodyne VLP-16)",
+      "Total station (Leica TS50)",
+      "Total reflection prism"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "placed near wall pillars and surrounding walls",
+      "height_meters": "not mentioned",
+      "density": "6 anchors / 1600 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "center of mobile platform, plumb line with LiDAR and prism"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "wall pillars (70 cm × 70 cm)",
+        "stationary vehicles",
+        "moving vehicles",
+        "pedestrians"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not mentioned",
+    "coordination": "tightly coupled integrated system",
+    "scalability": "sliding window method for factor graph optimization",
+    "recalibration": "external parameter calibration between sensors; grey prediction model for NLOS correction",
+    "environment_model": "laser point cloud map"
+  },
+  "localization_method": {
+    "measurement": [
+      "TW-TOF (ranging)",
+      "scan matching",
+      "3-D point cloud registration"
+    ],
+    "estimation": [
+      "Factor Graph Optimization (FGO)",
+      "Grey Prediction Model (GM(1,1))",
+      "Least Squares (LS)"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "3.1–4.8 GHz"
+    ],
+    "network": [
+      "Robot Operating System (ROS)"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.086 m (RMSE, plane direction)",
+    "latency": "real-time (sliding window implementation)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not mentioned",
+    "cost": "not mentioned",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "includes NLOS identification and correction"
+  },
+  "limitations": {
+    "limitation_name": "Geometric distribution (HDOP)",
+    "intensity": "high impact on accuracy if not corrected"
+  },
+  "validation_context": {
+    "evaluation_type": "dynamic experimental testing",
+    "environment": "underground parking lot",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not mentioned",
+    "installation_effort": "manual deployment and calibration",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (real-time point cloud mapping)",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Mobile Robotics",
+      "Warehouse Logistics",
+      "Inspection Robots",
+      "Indoor Navigation"
+    ]
+  }
+}

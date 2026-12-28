@@ -1,0 +1,23 @@
+{
+  "type": "anchor_profile",
+  "technology": "WiFi",
+  "anchor_variant": "Wi-Fi CSI Enhanced AP",
+  "title": "Wi-Fi CSI-based Enhanced Access Point – 2025-2026",
+  "source": "Research + commercial CSI solutions",
+  "content": "Access Point utilisant Channel State Information pour une meilleure précision.",
+  "key_facts": {
+    "cost_per_anchor_usd": "120 - 250",
+    "coverage_per_anchor_m2": "80 - 300",
+    "recommended_density": "1 AP every 60-120 m²",
+    "accuracy_contribution": "0.5 - 1.8 m",
+    "deployment_height_m": "2.5 - 4",
+    "power_supply": "PoE",
+    "power_consumption_w": "10 - 30",
+    "synchronization_needed": "no",
+    "max_tags_supported": "100 - 400",
+    "typical_update_rate_hz": "1 - 10",
+    "installation_difficulty": "medium",
+    "best_for": "offices, hospitals needing better accuracy",
+    "limitations": "Requires compatible clients and more processing power"
+  }
+}

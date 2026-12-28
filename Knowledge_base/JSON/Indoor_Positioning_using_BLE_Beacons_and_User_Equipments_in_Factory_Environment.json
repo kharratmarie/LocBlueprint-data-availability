@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "paper_title": "Indoor Positioning using BLE Beacons and User Equipments in Factory Environment",
+    "authors": [
+      "Kohei Yuzawa",
+      "Takeo Fujii"
+    ],
+    "year": 2024,
+    "venue": "2024 International Conference on Ubiquitous and Future Networks (ICUFN)",
+    "domain": "Indoor Localization",
+    "application": "Logistics management in warehouses and factories"
+  },
+  "scenario": {
+    "environment": "Factory (Learning Factory)",
+    "use_case": "Smart factory asset tracking and logistics",
+    "scale": "Approx. 250 m² (25m x 10m area)",
+    "mobility": "static",
+    "node_density": "31 transmitters (21 beacons and 10 RPis) in the observation area",
+    "materials": [
+      "metal objects",
+      "machines",
+      "shutters",
+      "building walls"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Pre-installed beacons supplemented by opportunistic User Equipments (UEs)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Known fixed coordinates (Fig 7 layout)",
+      "height_meters": "not specified",
+      "density": "≈1 anchor / 12 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "static",
+      "wearable": false,
+      "placement": "On containers"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not applicable",
+      "coverage_area_m2": "not applicable"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "metallic objects",
+        "machines",
+        "shutters",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not specified",
+    "coordination": "Centralized",
+    "scalability": "Utilizes unknown UEs to reduce prior installation costs",
+    "recalibration": "not mentioned",
+    "environment_model": "2D Cartesian mesh"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "RSSI variance"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Least-Squares (LS) method"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "BLE (2.4GHz band)"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "Reduction of average error by 0.119m via selection algorithm and 0.362m via UE utilization",
+    "latency": "not specified",
+    "energy_profile": "Low power consumption (BLE beacons powered by button batteries)",
+    "scalability_nodes": 31,
+    "cost": "Low cost",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "Requires selection of LOS beacons to mitigate NLOS effects from metal objects"
+  },
+  "limitations": {
+    "limitation_name": "NLOS/Multipath interference",
+    "intensity": "Significant in metallic factory environments"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental",
+    "environment": "Learning Factory (LF)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low",
+    "installation_effort": "Time-consuming and costly for known beacons; minimized by using unknown UEs",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "Improved through RSSI variance-based selection",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart Factories",
+      "Logistics Management",
+      "Warehouse Monitoring"
+    ]
+  }
+}

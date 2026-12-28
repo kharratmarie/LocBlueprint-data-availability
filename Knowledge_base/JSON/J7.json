@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "paper_title": "A new deep learning-based distance and position estimation model for range-based indoor localization systems",
+    "authors": [
+      "Amir Guidara",
+      "Ghofrane Fersi",
+      "Maher Ben Jemaa",
+      "Faouzi Derbel"
+    ],
+    "year": 2021,
+    "venue": "Ad Hoc Networks",
+    "domain": "Wireless Sensor Networks (WSN)",
+    "application": "Asset and person localization in indoor facilities"
+  },
+  "scenario": {
+    "environment": "indoor laboratory",
+    "use_case": "Asset tracking and security monitoring",
+    "scale": "9 m x 9 m",
+    "mobility": "mobile target nodes",
+    "node_density": "0.14 nodes/m²",
+    "materials": [
+      "furniture",
+      "metallic surfaces",
+      "walls",
+      "reflective materials"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "868 MHz",
+      "WSN"
+    ],
+    "sensors": [
+      "RSSI",
+      "LQI",
+      "SparkFun HTU21D (temperature and humidity)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "dedicated infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "non-collinear positions on ceiling",
+      "height_meters": "not specified",
+      "density": "3 anchors / 81 m² (≈ 0.037 anchors/m²)",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "ground/floor level"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not mentioned",
+      "coverage_area_m2": "not specified"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "furniture",
+        "electronic measurement tools",
+        "metallic and reflective materials",
+        "walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized training with distributed/centralized estimation",
+    "coordination": "centralized",
+    "scalability": "high (simplified training process for large anchor counts)",
+    "recalibration": "autonomic calibration through intermittent retraining",
+    "environment_model": "Artificial Neural Network (Deep Learning)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "LQI",
+      "Temperature",
+      "Humidity"
+    ],
+    "estimation": [
+      "Artificial Neural Network (ANN)",
+      "Trilateration"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "868 MHz",
+      "CC1101"
+    ],
+    "network": [
+      "WSN"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "ranging error < 0.4 m (distributed), mean position error 0.92 m",
+    "latency": "not mentioned",
+    "energy_profile": "low-power hardware mentioned",
+    "scalability_nodes": 12,
+    "cost": "low-cost modules",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "not mentioned"
+  },
+  "limitations": {
+    "limitation_name": "Computational load for distributed training in large networks",
+    "intensity": "medium"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "9x9m laboratory room",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "medium",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Logistics",
+      "Security",
+      "Construction tracking"
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "paper_title": "Optimization of range based selflocalization problem in wireless sensor networks using improved cuckoo search algorithm",
+    "authors": [
+      "Srilakshmi Aouthu",
+      "Narra Dhanalakshmi",
+      "T. Seshagiri",
+      "Ravilla Dilli"
+    ],
+    "year": 2025,
+    "venue": "Scientific Reports",
+    "domain": "Wireless Sensor Networks (WSN)",
+    "application": "nuclear attacks, object tracking, healthcare, supply chain management, biological attacks, traffic monitoring, Industrial IoT (IIoT)"
+  },
+  "scenario": {
+    "environment": "indoor and hard-to-reach areas",
+    "use_case": "Self-localization of target nodes using limited anchor nodes",
+    "scale": "100 m × 100 m and 500 m × 500 m",
+    "mobility": "mobile target nodes",
+    "node_density": "0.001 m² to 0.03 m²",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "RF",
+      "ZigBee"
+    ],
+    "sensors": [
+      "GPS",
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "deployed within the sensing area, 25 m or 125 m away from corners",
+      "height_meters": "not mentioned",
+      "density": "4 anchors / 10,000 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": "not mentioned",
+      "placement": "randomly deployed"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "shadowing",
+        "multipath effects"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "distributed",
+    "coordination": "distributed",
+    "scalability": "high",
+    "recalibration": "localized target nodes designated as assistant anchor nodes",
+    "environment_model": "Anisotropic radio channels (Log-normal and Free-space path loss models)"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "Weighted Centroid",
+      "Improved Cuckoo Search Algorithm (CERBLA)",
+      "Lévy flight",
+      "MSE minimization"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.15.4 ZigBee"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "99.24% accuracy (1.18 m range measurement error)",
+    "latency": "Computational complexity O(s.a)",
+    "energy_profile": "Initial energy 0.5 J; focused on minimizing energy consumption via distributed processing",
+    "scalability_nodes": 500,
+    "cost": "cost-effective",
+    "cost_value": "not specified"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "addresses both LOS and NLOS paths"
+  },
+  "limitations": {
+    "limitation_name": "anisotropic nature of WSNs",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "simulation",
+    "environment": "MATLAB 2024b",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial IoT",
+      "Indoor WSN applications",
+      "Smart agriculture",
+      "Emergency monitoring"
+    ]
+  }
+}

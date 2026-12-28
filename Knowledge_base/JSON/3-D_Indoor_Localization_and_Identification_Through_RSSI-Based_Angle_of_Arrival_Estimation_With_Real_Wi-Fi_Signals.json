@@ -1,0 +1,140 @@
+{
+  "metadata": {
+    "paper_title": "3-D Indoor Localization and Identification Through RSSI-Based Angle of Arrival Estimation With Real Wi-Fi Signals",
+    "authors": [
+      "Ho-Chun Yen",
+      "Liang-Yu Ou Yang",
+      "Zuo-Min Tsai"
+    ],
+    "year": 2022,
+    "venue": "IEEE Transactions on Microwave Theory and Techniques",
+    "domain": "Indoor Localization",
+    "application": "3-D indoor passive localization and identification of Wi-Fi devices"
+  },
+  "scenario": {
+    "environment": "Complex indoor environments with scattering objects, obstructions, and through-wall scenarios",
+    "use_case": "Navigation, surveillance, source searching through opaque materials, behavioral detection",
+    "scale": "5 m x 5 m detectable area",
+    "mobility": "static",
+    "node_density": "Up to 10 Wi-Fi devices simultaneously",
+    "materials": [
+      "concrete wall",
+      "metal plate",
+      "plank",
+      "bag",
+      "sofa",
+      "metal table",
+      "elevator",
+      "extinguisher"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi",
+      "IEEE 802.11"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "custom infrastructure (antenna arrays and six-port networks)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Central 2-D array with left and right 1-D arrays rotated for coverage",
+      "height_meters": 0.77,
+      "density": "3 antenna array units / 25 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "not specified",
+      "wearable": false,
+      "placement": "Placed at ceiling, floor, or behind walls"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 25
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "concrete wall",
+        "metal plate",
+        "metal banisters",
+        "furniture"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Hybrid (on-device NodeMCU for RSSI acquisition and PC for AoA/position calculation)",
+    "coordination": "Master-slave (one master and three slave Wi-Fi modules linked via I2C)",
+    "scalability": "Can identify and localize multiple devices using MAC addresses",
+    "recalibration": "not required",
+    "environment_model": "no data"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "Phase difference"
+    ],
+    "estimation": [
+      "Angle of Arrival (AoA)",
+      "Intersection of multiple AoAs"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11"
+    ],
+    "network": [
+      "I2C"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.089 m (avg single-source), 0.354 m (avg multi-source), 0.24 m (avg see-through-wall)",
+    "latency": "1–5 minutes for a full antenna array sweep",
+    "energy_profile": "LNA consumes 3.3 V and 9 mA; overall energy-efficient RSSI-based system",
+    "scalability_nodes": 10,
+    "cost": "Low-cost (uses commercial off-the-shelf elements and FR4 PCBs)",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Works in both LoS and NLoS (through walls)"
+  },
+  "limitations": {
+    "limitation_name": "Sweep period",
+    "intensity": "moderate (1–5 min to sweep the entire array)"
+  },
+  "validation_context": {
+    "evaluation_type": "Experimental validation",
+    "environment": "Laboratory and staircase environments",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low effort compared to widespread sensor setups",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Surveillance",
+      "Smart Monitoring",
+      "IoT Positioning",
+      "Through-Wall Detection"
+    ]
+  }
+}

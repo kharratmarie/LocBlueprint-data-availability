@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "paper_title": "A New Method for Indoor Visible Light Imaging and Positioning Based on Single Light Source",
+    "authors": [
+      "Xinxin Cheng",
+      "Xizheng Ke",
+      "Huanhuan Qin"
+    ],
+    "year": 2024,
+    "venue": "Photonics",
+    "domain": "Visible Light Positioning (VLP)",
+    "application": "Indoor navigation and positioning"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "sparse lighting scenarios such as long corridors or tunnels",
+    "scale": "small-scale experimental setup (80 cm × 80 cm × 180 cm)",
+    "mobility": "static testing",
+    "node_density": "single light source",
+    "materials": [
+      "not mentioned"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Visible Light Communication (VLC)"
+    ],
+    "sensors": [
+      "CMOS Image Sensor",
+      "Smartphone camera"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low (uses existing LED lighting)"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "ceiling mounted (downlights)",
+      "height_meters": 1.8,
+      "density": "1 anchor / 0.64 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "handheld smartphone"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "occlusions"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "edge (processed on receiver device)",
+    "coordination": "decentralized (single LED communication)",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "3D-to-2D geometric imaging model"
+  },
+  "localization_method": {
+    "measurement": [
+      "Geometric features of LED image",
+      "Pixel coordinates",
+      "Fringe width (for ID decoding)"
+    ],
+    "estimation": [
+      "Least-square fitting",
+      "Similar triangle geometry",
+      "Coordinate transformation"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "PWM-OOK (Pulse Width Modulation - On Off Keying)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "4.74 cm (average)",
+    "latency": "53.54 ms",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 1,
+    "cost": "low cost",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": false,
+    "line_of_sight": "required"
+  },
+  "limitations": {
+    "limitation_name": "occlusion and ambient light interference",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental setup",
+    "environment": "laboratory testbed",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low (utilizes common LED luminaires)",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not applicable",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Shopping malls",
+      "Comprehensive venues",
+      "Long corridors",
+      "Tunnels"
+    ]
+  }
+}

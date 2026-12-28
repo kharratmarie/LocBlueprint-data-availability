@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "paper_title": "Fidora: Robust WiFi-Based Indoor Localization via Unsupervised Domain Adaptation",
+    "authors": [
+      "Xi Chen",
+      "Hang Li",
+      "Chenyi Zhou",
+      "Xue Liu",
+      "Di Wu",
+      "Gregory Dudek"
+    ],
+    "year": 2022,
+    "venue": "IEEE Internet of Things Journal",
+    "domain": "Indoor Localization",
+    "application": "Cashier-less shopping, mobile ads targeting, geo-based augmented reality (AR), indoor navigation/tracking, smart home automation, VR"
+  },
+  "scenario": {
+    "environment": "Furnished office room",
+    "use_case": "Device-free passive indoor localization",
+    "scale": "3 m × 4 m (12 m²)",
+    "mobility": "Quasi-stationary (users standing at fixed locations with natural movement)",
+    "node_density": "8 locations in 12 m² area",
+    "materials": [
+      "glass",
+      "metal",
+      "wood"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "WiFi"
+    ],
+    "sensors": [
+      "Channel State Information (CSI)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "COTS (Commercial Off-The-Shelf) WiFi devices"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Static setup in room corners",
+      "height_meters": "not mentioned",
+      "density": "2 devices / 12 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "device-free",
+      "wearable": false,
+      "placement": "not applicable"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "Fixed on tabletop/furniture",
+      "coverage_area_m2": 12
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "glass door",
+        "metal shutters",
+        "chair",
+        "human body"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Local (performed on a laptop with Intel-i5 1.9 GHz)",
+    "coordination": "Centralized",
+    "scalability": "Shallow neural network design for quick adaptation",
+    "recalibration": "Unsupervised (no manual label required for domain shifts)",
+    "environment_model": "Fingerprinting"
+  },
+  "localization_method": {
+    "measurement": [
+      "CSI magnitudes"
+    ],
+    "estimation": [
+      "Classification",
+      "Joint Classification-Reconstruction structure",
+      "Variational Autoencoder (VAE) for data augmentation"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "IEEE 802.11n",
+      "OFDM"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "Submeter resolution; 90.6% average F1-score; >87% accuracy for diverse body shapes",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 8,
+    "cost": "Low-cost COTS hardware",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Works in both LOS and NLOS"
+  },
+  "limitations": {
+    "limitation_name": "Multi-user localization",
+    "intensity": "high"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experiments",
+    "environment": "Furnished 3 m × 4 m room with 9 volunteers",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low (COTS WiFi)",
+    "installation_effort": "Low (no manual labeling or precise AP coordinate measurement required)",
+    "maintenance_required": false
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart Retail",
+      "Smart Home",
+      "Augmented Reality",
+      "Indoor Navigation"
+    ]
+  }
+}

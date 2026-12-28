@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "paper_title": "Proximity Approach to Bluetooth Low Energy-Based Localization in Tunnels",
+    "authors": [
+      "Jiří Brož",
+      "Tomáš Tichý",
+      "Radovan Prokeš",
+      "Adam Štencek",
+      "Tomáš Šmerda"
+    ],
+    "year": 2023,
+    "venue": "Sustainability",
+    "domain": "Transportation Sciences",
+    "application": "Vehicle localization and navigation in road tunnels"
+  },
+  "scenario": {
+    "environment": "underground road tunnel",
+    "use_case": "positioning and speed determination in GNSS-denied areas",
+    "scale": "tunnel complex (Blanka tunnel complex, Brusnice tunnel, Cholupice tunnel)",
+    "mobility": "high (vehicles in motion)",
+    "node_density": "not specified",
+    "materials": [
+      "concrete substrate",
+      "ceramic tile"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Bluetooth Low Energy (BLE)",
+      "2.4 GHz ISM band"
+    ],
+    "sensors": [
+      "RSSI"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low-cost hardware components"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "left side of the tunnel (fewer splays); uniform distance; uniform height",
+      "height_meters": 4.5,
+      "density": "1 anchor every 40 meters",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "high",
+      "wearable": false,
+      "placement": "inside vehicle (mobile phones or communication units)"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "connected to tunnel control system",
+      "coverage_area_m2": "not mentioned"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": "not applicable",
+      "obstacles": [
+        "vehicles",
+        "tunnel equipment",
+        "tunnel walls"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "client-side (end device identifies highest RSSI)",
+    "coordination": "centralized (data concentrator connected to tunnel control system)",
+    "scalability": "high",
+    "recalibration": "not mentioned",
+    "environment_model": "map layouts stored in cloud/cached"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI"
+    ],
+    "estimation": [
+      "proximity approach",
+      "triangulation",
+      "interpolation"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "Bluetooth 4.0",
+      "Bluetooth 5.0",
+      "Bluetooth 5.1"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "iBeacon",
+      "Eddystone"
+    ]
+  },
+  "performance": {
+    "accuracy": "sufficient for navigation",
+    "latency": "not mentioned",
+    "energy_profile": "very low power operation; battery-powered for many years",
+    "scalability_nodes": "not mentioned",
+    "cost": "low implementation and maintenance costs",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "limited (throughput affected by objects)"
+  },
+  "limitations": {
+    "limitation_name": "battery life cycle",
+    "intensity": "moderate"
+  },
+  "validation_context": {
+    "evaluation_type": "in situ (real-world testing)",
+    "environment": "active road tunnels (Brusnice and Cholupice)",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low (adhesive tape/neoprene)",
+    "maintenance_required": true
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": true,
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "smart mobility",
+      "autonomous vehicles",
+      "emergency services",
+      "tunnel operation",
+      "public transportation"
+    ]
+  }
+}

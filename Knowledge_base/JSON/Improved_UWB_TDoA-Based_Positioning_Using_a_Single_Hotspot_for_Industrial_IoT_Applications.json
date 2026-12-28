@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "paper_title": "Improved UWB TDoA-Based Positioning Using a Single Hotspot for Industrial IoT Applications",
+    "authors": [
+      "Marco Martalò",
+      "Simone Perri",
+      "Gianmichele Verdano",
+      "Francesco De Mola",
+      "Francesco Monica",
+      "Gianluigi Ferrari"
+    ],
+    "year": 2022,
+    "venue": "IEEE Transactions on Industrial Informatics",
+    "domain": "Indoor Localization",
+    "application": "Industrial IoT, Safety in smart warehouses, AGV operator tracking"
+  },
+  "scenario": {
+    "environment": "Industrial indoor (smart warehouse/factory)",
+    "use_case": "Localizing human operators around Automatic Guided Vehicles (AGVs)",
+    "scale": "up to 15 meters from hotspot",
+    "mobility": "Target is mobile around a single hotspot; hotspot may be mounted on an AGV",
+    "node_density": "High (12 anchors concentrated in a 1.5m x 1.5m x 4m volume)",
+    "materials": [
+      "not specified"
+    ],
+    "interferences": [
+      "multipath",
+      "environmental interference",
+      "obstacles"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "UWB"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Single Hotspot (Cluster of anchors)",
+    "hardware_used": [
+      {
+        "device_name": "UWB node",
+        "role": "Anchors and Targets",
+        "manufacturer": "DecaWave",
+        "model": "DW1000",
+        "quantity": 12
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Concentrated in a single hotspot with 3D distribution",
+      "height_meters": 4,
+      "density": "12 anchors / 2.25 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": true,
+      "placement": "worn by human operator (height 1 m)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not applicable",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "not specified"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized at hotspot",
+    "coordination": "TDoA based",
+    "scalability": "Complexity O(N^2)",
+    "recalibration": "not mentioned",
+    "environment_model": "Statistical error model based on distance"
+  },
+  "localization_method": {
+    "measurement": [
+      "TDoA"
+    ],
+    "estimation": [
+      "LinHPS (Linear Hyperbolic Positioning System)",
+      "LS (Least Square)"
+    ],
+    "hybrid": false,
+    "filters": [
+      {
+        "filter_name": "Subset Selection (SS)",
+        "purpose": "Break geometric symmetries",
+        "how_used": "Localized using only a few properly selected asymmetric anchors"
+      },
+      {
+        "filter_name": "Subset Selection with Data Fusion (SSwDF)",
+        "purpose": "Improve overall localization accuracy",
+        "how_used": "Fusing estimates from multiple subsets by computing the arithmetic average"
+      },
+      {
+        "filter_name": "Outlier Elimination",
+        "purpose": "Removing biased estimates",
+        "how_used": "Checking distance of an estimate from others against a threshold before averaging"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "UWB (IEEE 802.15.4a)"
+    ],
+    "mac_layer": [
+      "not specified"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not specified"
+    ]
+  },
+  "performance": {
+    "accuracy": "Average relative error < 10% up to 10m; Distance error 10cm–4m; Angular error < 3 degrees",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 12,
+    "cost": "Low-cost targeted",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Required (LOS assumed)"
+  },
+  "limitations": {
+    "limitation_name": "Symmetries and Synchronization",
+    "intensity": "High impact if bias > 1 ns"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation based on experimental noise parameters",
+    "environment": "not specified",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (TDoA robustness)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": false
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart warehouses",
+      "Factory automation",
+      "AGV safety systems",
+      "Industrial IoT"
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "paper_title": "Spotlight: A 3-D Indoor Localization System in Wireless Sensor Networks Based on Orientation and RSSI Measurements",
+    "authors": [
+      "Chenglin Huang",
+      "Zengshan Tian",
+      "Wei He",
+      "Kaikai Liu",
+      "Ze Li"
+    ],
+    "year": 2023,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Wireless Sensor Networks",
+    "application": "Smart healthcare, smart factories, robots, smart cities, emergency rescue"
+  },
+  "scenario": {
+    "environment": "indoor",
+    "use_case": "3-D high-precision localization",
+    "scale": "Large-scale hall (500 m²), medium office (130 m²), corridor (30 m²)",
+    "mobility": "static",
+    "node_density": "not mentioned",
+    "materials": [
+      "tables",
+      "chairs",
+      "cabinets",
+      "metal devices"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "BLE",
+      "Bluetooth 5.1"
+    ],
+    "sensors": [
+      "electromagnetic wave sensors",
+      "patch antennas",
+      "whip antennas"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "low"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed points at room boundaries",
+      "height_meters": 2.5,
+      "density": "2 anchors / 500 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "static",
+      "wearable": "not mentioned",
+      "placement": "arbitrary height range 0.2–1.8 m"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "connected to receivers via UART",
+      "coverage_area_m2": 500
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "furniture",
+        "metal devices",
+        "pedestrians"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized",
+    "coordination": "centralized",
+    "scalability": "not mentioned",
+    "recalibration": "not mentioned",
+    "environment_model": "geometric"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSSI",
+      "AoA",
+      "EoA",
+      "IQ data"
+    ],
+    "estimation": [
+      "Second-Order Cone (SoC) programming",
+      "Simulated Annealing Algorithm (SAA)",
+      "K-means clustering",
+      "Phase compensation",
+      "Data stitching"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "GFSK",
+      "Bluetooth 5.1 CTE"
+    ],
+    "network": [
+      "UART"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "36 cm (2-D median), 48 cm (3-D median)",
+    "latency": "not mentioned",
+    "energy_profile": "low-power",
+    "scalability_nodes": "no data",
+    "cost": "low-cost COTS devices",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "LoS identification using Likelihood function"
+  },
+  "limitations": {
+    "limitation_name": "Angle resolution degradation at high EoA",
+    "intensity": "high at EoA > 70°"
+  },
+  "validation_context": {
+    "evaluation_type": "real-world experiments",
+    "environment": "corridor, office, entrance hall",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low",
+    "installation_effort": "low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Smart healthcare",
+      "Smart factories",
+      "Industrial Internet of Things",
+      "Robot localization"
+    ]
+  }
+}

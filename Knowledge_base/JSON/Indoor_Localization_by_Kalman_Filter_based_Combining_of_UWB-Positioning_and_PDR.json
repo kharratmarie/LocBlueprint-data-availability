@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "paper_title": "Indoor Localization by Kalman Filter based Combining of UWB-Positioning and PDR",
+    "authors": [
+      "Gang Toe Lee",
+      "Seung Beom Seo",
+      "Wha Sook Jeon"
+    ],
+    "year": 2021,
+    "venue": "2021 IEEE 18th Annual Consumer Communications & Networking Conference (CCNC)",
+    "domain": "Indoor Localization",
+    "application": "Indoor navigation and smart museum guide"
+  },
+  "scenario": {
+    "environment": "Hallway",
+    "use_case": "Pedestrian positioning",
+    "scale": "5 m × 31 m",
+    "mobility": "pedestrian",
+    "node_density": "not specified",
+    "materials": []
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "accelerometer",
+      "gyroscope",
+      "magnetometer"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "not specified"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "pre-deployed",
+      "height_meters": "not mentioned",
+      "density": "8 anchors / 155 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "attached to smartphone held at chest height"
+    },
+    "gateways": {
+      "existence": "not mentioned",
+      "location": "not mentioned",
+      "coverage_area_m2": "no data"
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "NLOS environments"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "on-device",
+    "coordination": "not specified",
+    "scalability": "not mentioned",
+    "recalibration": "U-PDR calibrates PDR parameters utilizing UWB positioning results",
+    "environment_model": "not mentioned"
+  },
+  "localization_method": {
+    "measurement": [
+      "UWB ranging",
+      "IMU raw data"
+    ],
+    "estimation": [
+      "multilateration",
+      "Kalman Filter",
+      "deep learning-based speed estimation (LSTM)",
+      "heading estimation"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB channel 5 (6.5 GHz)"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "0.21 m (average error)",
+    "latency": "not mentioned",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "no data",
+    "cost": "not mentioned",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": true,
+    "line_of_sight": "Evaluated in both LOS and NLOS"
+  },
+  "limitations": {
+    "limitation_name": "UWB ranging error in NLOS",
+    "intensity": "reduced accuracy"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "University building hallway",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "not specified",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "not mentioned",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "not mentioned"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Indoor navigation",
+      "Museum guide",
+      "Location-based services (LBS)"
+    ]
+  }
+}

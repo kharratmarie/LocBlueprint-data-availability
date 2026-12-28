@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "paper_title": "Robust TDOA-Based Indoor Localization Using Improved Clock-Sync-Scheme and Multilevel Constrained ARPF",
+    "authors": [
+      "Lixiong Huang",
+      "Ruizhi Chen",
+      "Ying Chen",
+      "Guangyi Guo",
+      "Feng Ye",
+      "Zuoya Liu",
+      "Liang Chen"
+    ],
+    "year": 2023,
+    "venue": "IEEE Sensors Journal",
+    "domain": "Indoor Localization",
+    "application": "Pedestrian tracking"
+  },
+  "scenario": {
+    "environment": "Large indoor office space with pillars, furniture (sofas, tables, cabinets), and a glass facade",
+    "use_case": "Personnel tracking using various wearable styles (helmet, badge, watch)",
+    "scale": "16 m x 16 m area",
+    "mobility": "Pedestrian walking speed",
+    "node_density": "4 anchors for 256 m²",
+    "materials": [
+      "metal pillars",
+      "glass facade",
+      "wood furniture"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB",
+      "Wi-Fi"
+    ],
+    "sensors": [
+      "DW1000 UWB transceiver",
+      "IMU (mentioned in related work but not used in the proposed system)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Sparse fixed anchors connected to a server via Wi-Fi"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "One anchor at each of the four corners of the area",
+      "height_meters": "not specified",
+      "density": "4 anchors / 256 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": true,
+      "placement": "helmet, badge, and watch"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "not specified",
+      "coverage_area_m2": 256
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "thick pillars",
+        "high cabinets",
+        "glass facade",
+        "human body"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "Centralized (Server calculates location based on uploaded timestamps)",
+    "coordination": "Master-slave wireless clock synchronization",
+    "scalability": "High (due to TDOA and reduced synchronization frequency)",
+    "recalibration": "Periodic wireless clock synchronization using a sesqui-way exchange scheme",
+    "environment_model": "Binary accessibility matrix based on floor plan"
+  },
+  "localization_method": {
+    "measurement": [
+      "TDOA",
+      "Signal Quality (Power difference between first path and overall power)"
+    ],
+    "estimation": [
+      "Adaptive Robust Particle Filter (ARPF)",
+      "Kalman Filter (for TOA estimation)",
+      "IGG III for variance adjustment"
+    ],
+    "hybrid": true
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "UWB (IEEE 802.15.4-2011)",
+      "Wi-Fi"
+    ],
+    "network": [
+      "not specified"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE: 0.17m to 0.51m depending on tag placement; 95% error within 1.2m",
+    "latency": "Average computation time per epoch ≈ 24.1 ms (ARPF)",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": "not specified",
+    "cost": "low-cost",
+    "cost_value": "not mentioned"
+  },
+  "constraints": {
+    "synchronization_required": true,
+    "offline_training_required": false,
+    "line_of_sight": "Designed to mitigate NLOS and multipath effects"
+  },
+  "limitations": {
+    "limitation_name": "Human body blocking (NLOS)",
+    "intensity": "high in badge-worn tests"
+  },
+  "validation_context": {
+    "evaluation_type": "Real-world experiment",
+    "environment": "16x16m indoor room with various obstacles",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "Low (wireless sync reduces wiring costs)",
+    "installation_effort": "Low",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": "true"
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Industrial safety",
+      "Personnel tracking",
+      "Indoor location-based services",
+      "Smart buildings"
+    ]
+  }
+}

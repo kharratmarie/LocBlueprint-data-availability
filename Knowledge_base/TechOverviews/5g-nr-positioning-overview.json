@@ -1,0 +1,26 @@
+{
+  "type": "overview",
+  "title": "5G NR Positioning (3GPP Release 17/18) for Indoor Localization – typical values 2025–2026",
+  "source": "synthesized from 3GPP specs (Release 17/18), industrial deployments, 5G positioning reports 2025–2026",
+  "content": "5G NR positioning leverages native 3GPP features: multi-RTT (Round-Trip Time), AoA/AoD (Angle of Arrival/Departure), UL-TDoA (Uplink Time Difference of Arrival), DL-TDoA, and SRS-based methods. Release 17 enables sub-meter (0.2–1 m) in dense indoor deployments with small cells/gNBs. Release 18 improves with carrier aggregation and better NLOS handling. Strengths: integrates positioning + high-speed data in one network, very low latency, supports massive device density (mMTC). Limitations: requires dense 5G small-cell infrastructure indoors (macro coverage insufficient), higher power consumption than BLE, ongoing rollout in many regions (2026 still partial). Ideal for industrial 5G campuses, smart factories, stadiums, airports where 5G is already deployed or planned. Frequently fused with UWB/IMU for cm-level in critical areas.",
+  "key_facts": {
+    "typical_accuracy": "0.2–1 m",
+    "best_reported_accuracy": "~0.1–0.5 m (Release 18 + dense deployment)",
+    "operating_frequency": "Sub-6 GHz (FR1) & mmWave (FR2: 24–52 GHz)",
+    "bandwidth": "up to 100 MHz (FR1), 400 MHz+ (FR2)",
+    "typical_interference_sensitivity": "low–medium (beamforming + massive MIMO mitigates)",
+    "multipath_resistance": "medium-high (TDoA/AoA robust, mmWave suffers more)",
+    "line_of_sight_requirement": "preferred but not strict (TDoA/AoA handle moderate NLOS)",
+    "cost_per_tag_usd": "device-dependent (5G modem $10–50 in IoT modules)",
+    "infrastructure_cost": "medium-high (5G small cells/gNBs $1000–5000+ each)",
+    "coverage_per_gnb_m2": "100–1000+ (depends on frequency & density)",
+    "deployment_density_needs": "high (small cells every 20–100 m indoors for sub-meter)",
+    "update_rate_hz_possible": "1–100",
+    "latency_ms_typical": "<20–100",
+    "robustness_to_obstacles": "medium (better with dense deployment & FR1)",
+    "typical_hardware_components": "5G modem (Qualcomm X65/X75, MediaTek), integrated in UE or IoT module; gNB/small cell base stations",
+    "security_aspects": "very high (5G AKA, SUPI encryption, network slicing)",
+    "hybrid_potential": "high – fuses excellently with UWB (cm-level), IMU (drift correction), BLE",
+    "best_use_case": "industrial IoT, smart factories, large venues, campuses with 5G infra"
+  }
+}

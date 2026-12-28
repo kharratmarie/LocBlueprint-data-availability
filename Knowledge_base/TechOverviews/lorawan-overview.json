@@ -1,0 +1,27 @@
+{
+  "type": "overview",
+  "title": "LoRaWAN for Indoor Localization – typical values 2024–2026",
+  "source": "synthesized from recent LoRaWAN RSSI fingerprinting studies, Semtech, academic papers 2025–2026",
+  "content": "LoRaWAN is optimized for long-range, low-power IoT (km-scale outdoor), but RSSI fingerprinting, ToA (Time of Arrival), or TDoA methods are used for coarse indoor positioning. Accuracy indoors: 3–15 m typical, best ~1–5 m with dense gateways + ML post-processing. Extremely low power (5–15+ years battery at very low duty cycle). Tag cost $5–20, gateway $100–500. Excellent wall/floor penetration. Not suitable for sub-meter or real-time tracking due to low bandwidth and long airtime. Used for asset tracking in large facilities (warehouses, factories, campuses) where coarse location + long battery life is prioritized. Often hybrid with BLE/UWB for high-precision sub-areas.",
+  "key_facts": {
+    "typical_accuracy_indoor": "3–15 m",
+    "best_reported_accuracy": "~1–5 m (dense gateways + ML)",
+    "operating_frequency": "Sub-GHz ISM (868 MHz EU, 915 MHz US, 923 MHz Asia)",
+    "bandwidth": "125–500 kHz (chirp spread spectrum)",
+    "typical_interference_sensitivity": "low (narrowband + CSS robust)",
+    "multipath_resistance": "high (long symbols)",
+    "line_of_sight_requirement": "low (excellent penetration)",
+    "cost_per_tag_usd": "5–20",
+    "cost_per_gateway_usd": "100–500",
+    "battery_life_years_low_rate": "5–15+",
+    "coverage_per_gateway_m2_indoor": "1000–5000+",
+    "deployment_density_needs": "1 gateway / 1000–3000 m² indoors",
+    "update_rate_hz_typical": "0.001–0.1 (very low)",
+    "latency_seconds_typical": "1–60",
+    "robustness_to_obstacles": "very high",
+    "typical_hardware_components": "LoRa module (Semtech SX126x, Murata), small battery, PCB tag; gateways = multi-channel concentrator + backhaul",
+    "security_aspects": "good (AES-128, network + application keys)",
+    "hybrid_potential": "medium-high – fuses with BLE/UWB for precision zones",
+    "best_use_case": "large-scale coarse indoor/outdoor asset tracking, warehouses, factories"
+  }
+}

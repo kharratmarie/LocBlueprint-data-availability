@@ -1,0 +1,26 @@
+{
+  "type": "overview",
+  "title": "Visible Light Communication (VLC) / LED-based Indoor Positioning – typical values 2024–2026",
+  "source": "synthesized from IEEE surveys, recent prototypes, LED/VLC literature 2024–2026",
+  "content": "VLC modulates LED lights to transmit positioning codes. Receivers (photodiodes/smartphone camera) decode for high accuracy. 10 cm – 1 m in LOS. No RF interference, secure (light blocked by walls). Low extra cost if lights exist. Requires LOS, lights on. Coverage per lamp small. Hybrids with IMU/RF for NLOS.",
+  "key_facts": {
+    "typical_accuracy": "10 cm – 1 m",
+    "best_reported_accuracy": "<10 cm (optimized)",
+    "operating_frequency": "visible light spectrum (400–700 THz)",
+    "bandwidth": "very high (MHz to GHz potential)",
+    "typical_interference_sensitivity": "very low (no RF)",
+    "multipath_resistance": "high (directed light)",
+    "line_of_sight_requirement": "strict (blocked by obstacles)",
+    "cost_per_tag_usd": "low (photodiode $1–5, camera $0)",
+    "infrastructure_cost": "low (reuse existing LEDs)",
+    "coverage_per_light_m2": "5–20",
+    "deployment_density_needs": "1 lamp / 5–15 m²",
+    "update_rate_hz_typical": "1–100",
+    "latency_ms_typical": "<50",
+    "robustness_to_obstacles": "low (needs LOS)",
+    "typical_hardware_components": "modulated LED driver, photodiode receiver or smartphone camera",
+    "security_aspects": "very high (light confined to room)",
+    "hybrid_potential": "high – fuses with IMU, BLE, Wi-Fi",
+    "best_use_case": "museums, hospitals, retail, offices with ceiling lights"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "overview",
+  "title": "Passive UHF RFID for Indoor Localization – typical values 2024–2026",
+  "source": "synthesized from RFID literature, EPCglobal, warehouse/retail deployments",
+  "content": "Passive UHF RFID: tags powered by reader RF field (no battery). Zone/portal detection or RSSI/phase-based localization. Accuracy zone-level to 1–10 m, best ~1–3 m with dense antennas. Tags extremely cheap ($0.05–0.50). Readers expensive. Short range 3–15 m. Heavily affected by metal/liquid. Ideal for inventory, supply chain, access control where zone presence is enough.",
+  "key_facts": {
+    "typical_accuracy": "zone-level to 1–10 m",
+    "best_reported_accuracy": "~1–3 m (dense antenna grid)",
+    "operating_frequency": "860–960 MHz (UHF)",
+    "bandwidth": "narrow (~200 kHz channels)",
+    "typical_interference_sensitivity": "medium (other UHF sources)",
+    "multipath_resistance": "low-medium",
+    "line_of_sight_requirement": "preferred (but penetrates some materials)",
+    "cost_per_tag_usd": "0.05–0.50",
+    "cost_per_reader_usd": "500–2000",
+    "battery_life": "none (passive)",
+    "read_range_m_typical": "3–15",
+    "deployment_density_needs": "many readers/antennas for fine zones",
+    "update_rate": "event-based (when tag in field)",
+    "latency_ms_typical": "10–100 (read time)",
+    "robustness_to_obstacles": "low (metal/liquid blocks)",
+    "typical_hardware_components": "UHF tag chip + antenna (paper label), fixed reader + antenna array",
+    "security_aspects": "basic (some encrypted protocols)",
+    "hybrid_potential": "medium – often combined with BLE for continuous tracking",
+    "best_use_case": "inventory portals, zone detection, supply chain"
+  }
+}

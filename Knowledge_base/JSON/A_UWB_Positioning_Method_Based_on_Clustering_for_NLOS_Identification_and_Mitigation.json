@@ -1,0 +1,180 @@
+{
+  "metadata": {
+    "paper_title": "A UWB Positioning Method Based on Clustering for NLOS Identification and Mitigation",
+    "authors": [
+      "Zhiwei Li",
+      "Yifei Huan",
+      "Xiuyu Zhang",
+      "Zhi Li",
+      "Xinka Chen"
+    ],
+    "year": 2026,
+    "venue": "IEEE TRANSACTIONS ON INDUSTRIAL ELECTRONICS",
+    "domain": "Indoor Localization",
+    "application": "Mobile robot positioning and industrial navigation"
+  },
+  "scenario": {
+    "environment": "Underground parking lot",
+    "use_case": "Tracking a mobile robot in mixed LOS/NLOS conditions",
+    "scale": "40 m × 30 m",
+    "mobility": "Dynamic",
+    "node_density": "not specified",
+    "materials": [
+      "Cement columns"
+    ],
+    "interferences": [
+      "NLOS",
+      "Multipath",
+      "Refraction",
+      "Reflection",
+      "Scattering"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "UWB"
+    ],
+    "sensors": [
+      "UWB",
+      "Optical sensor (GANV-003)"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "Fixed infrastructure",
+    "hardware_used": [
+      {
+        "device_name": "UWB Node",
+        "role": "Anchor/Tag",
+        "manufacturer": "Nooploop",
+        "model": "LTP-A (DWM1000 based)",
+        "quantity": 7
+      },
+      {
+        "device_name": "Optical sensor",
+        "role": "Ground truth reference",
+        "manufacturer": "not mentioned",
+        "model": "GANV-003",
+        "quantity": 1
+      },
+      {
+        "device_name": "Mobile Robot",
+        "role": "Tag carrier",
+        "manufacturer": "not mentioned",
+        "model": "not mentioned",
+        "quantity": 1
+      }
+    ]
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "Distributed around the perimeter and internal columns",
+      "height_meters": 1.8,
+      "density": "6 anchors / 1200 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "dynamic",
+      "wearable": false,
+      "placement": "Mounted on mobile robot at 1.6 m height (experiment) or 0.5 m height (layout tests)"
+    },
+    "gateways": {
+      "existence": false,
+      "location": "not mentioned",
+      "coverage_area_m2": 0
+    },
+    "spatial_constraints": {
+      "floor_plan_known": true,
+      "multi_floor": false,
+      "obstacles": [
+        "Cement columns"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "not specified",
+    "coordination": "not specified",
+    "scalability": "Adaptive adjustment of matrix dimensions based on visible LOS anchors",
+    "recalibration": "not mentioned",
+    "environment_model": "2D plane"
+  },
+  "localization_method": {
+    "measurement": [
+      "Ranging",
+      "TOA"
+    ],
+    "estimation": [
+      "Trilateration",
+      "Kernel Density Estimation (KDE) clustering",
+      "Density-Based Spatial Clustering of Applications with Noise (DBSCAN)",
+      "Adaptive Kalman Filter"
+    ],
+    "hybrid": true,
+    "filters": [
+      {
+        "filter_name": "Adaptive Kalman Filter (CBI-AKF)",
+        "purpose": "State estimation and noise mitigation",
+        "how_used": "Uses dynamic observation matrices and noise covariance adjusted by GDOP and clustering results"
+      },
+      {
+        "filter_name": "Kernel Density Estimation (KDE)",
+        "purpose": "Clustering rough position estimates",
+        "how_used": "Applied to each anchor node's combination-based estimates to find representative centroids"
+      }
+    ]
+  },
+  "communication_protocols": {
+    "phy_layer": [
+      "IEEE 802.15.4-2011",
+      "UWB"
+    ],
+    "mac_layer": [
+      "not mentioned"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "RMSE 0.1842 m, MPE 0.7438 m (Real-world experiment)",
+    "latency": "Sampling frequency 10 Hz",
+    "energy_profile": "5 V MicroUSB power source",
+    "scalability_nodes": 6,
+    "cost": "relatively simple implementation",
+    "cost_value": 0
+  },
+  "constraints": {
+    "synchronization_required": "not mentioned",
+    "offline_training_required": false,
+    "line_of_sight": "Specifically designed for mixed LOS/NLOS"
+  },
+  "limitations": {
+    "limitation_name": "Computational efficiency",
+    "intensity": "Clustering component is time-consuming"
+  },
+  "validation_context": {
+    "evaluation_type": "Simulation and real-world experiments",
+    "environment": "Underground parking lot",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low-cost (DWM1000 module)",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "high (specifically handles dynamic NLOS)",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "Underground parking lots",
+      "Industrial automation",
+      "Warehouse logistics",
+      "Mobile robotics"
+    ]
+  }
+}

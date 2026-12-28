@@ -1,0 +1,26 @@
+{
+  "type": "overview",
+  "title": "Magnetic Field Fingerprinting Indoor Localization – typical values 2024–2026",
+  "source": "synthesized from geomagnetic + building distortion research, smartphone IMU papers, Anyplace/IndoorAtlas studies",
+  "content": "Magnetic fingerprinting exploits distortions in Earth's geomagnetic field caused by steel beams, elevators, electronics — each location has a unique 3-axis magnetic signature. Smartphone magnetometer captures data; no extra signals emitted. Standalone accuracy: 1–5 m. Fused with PDR/IMU: 0.5–2 m long-term. Strengths: completely infrastructure-free after initial mapping, works through walls/floors, privacy-friendly. Limitations: fingerprints change with moving metal (furniture, vehicles), requires offline map creation (war-driving), sensitive to device orientation/calibration. Common in smartphone apps (Google Maps indoor, Anyplace). Emerging ML stabilizes maps over time.",
+  "key_facts": {
+    "typical_accuracy_standalone": "1–5 m",
+    "fused_accuracy": "0.5–2 m long-term",
+    "best_reported_accuracy": "~0.5–1 m (fused + ML)",
+    "operating_frequency": "N/A (passive magnetic sensing)",
+    "typical_interference_sensitivity": "high (moving metal, elevators, speakers)",
+    "multipath_resistance": "N/A",
+    "line_of_sight_requirement": "none",
+    "cost_per_tag_usd": "0 (uses phone magnetometer)",
+    "infrastructure_cost": "none (fingerprint map collection only)",
+    "battery_impact": "low (magnetometer sampling)",
+    "coverage": "unlimited (after mapping)",
+    "deployment_density_needs": "N/A (fingerprinting)",
+    "update_rate_hz_typical": "10–50",
+    "robustness_to_obstacles": "very high (magnetic fields penetrate)",
+    "typical_hardware_components": "3-axis magnetometer (integrated in phone IMU: AK09918, LIS3MDL)",
+    "security_aspects": "very high (no signals transmitted)",
+    "hybrid_potential": "very high – fuses with PDR, Wi-Fi, BLE, visual",
+    "best_use_case": "infrastructure-free, smartphone-only navigation, hybrid dead-reckoning"
+  }
+}

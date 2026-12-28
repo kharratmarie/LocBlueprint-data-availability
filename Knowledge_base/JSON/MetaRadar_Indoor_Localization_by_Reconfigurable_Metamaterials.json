@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "paper_title": "MetaRadar: Indoor Localization by Reconfigurable Metamaterials",
+    "authors": [
+      "Haobo Zhang",
+      "Jingzhi Hu",
+      "Hongliang Zhang",
+      "Boya Di",
+      "Kaigui Bian",
+      "Zhu Han",
+      "Lingyang Song"
+    ],
+    "year": 2022,
+    "venue": "IEEE TRANSACTIONS ON MOBILE COMPUTING",
+    "domain": "Indoor Localization",
+    "application": "Location based services (navigation and mobile recommender systems)"
+  },
+  "scenario": {
+    "environment": "classroom",
+    "use_case": "multi-user localization",
+    "scale": "25 m² room with 0.5 x 0.5 x 0.5 m³ space of interest",
+    "mobility": "low mobility (pedestrian speed < 0.04m/s)",
+    "node_density": "not specified",
+    "materials": [
+      "bricks",
+      "concrete",
+      "Rogers 3010 substrate",
+      "copper"
+    ]
+  },
+  "technology_stack": {
+    "radio_technologies": [
+      "Wi-Fi",
+      "3.2 GHz RF signals"
+    ],
+    "sensors": [
+      "RSS"
+    ],
+    "anchors_required": true,
+    "infrastructure_level": "metasurface-assisted infrastructure"
+  },
+  "equipment_placement": {
+    "anchors": {
+      "existence": true,
+      "placement_strategy": "fixed plane perpendicular to the space of interest",
+      "height_meters": "not mentioned",
+      "density": "≈1 metasurface / 25 m²",
+      "fixed": true
+    },
+    "tags": {
+      "mobility": "mobile",
+      "wearable": false,
+      "placement": "hand-held"
+    },
+    "gateways": {
+      "existence": true,
+      "location": "1m away from metasurface",
+      "coverage_area_m2": 25
+    },
+    "spatial_constraints": {
+      "floor_plan_known": "not mentioned",
+      "multi_floor": false,
+      "obstacles": [
+        "human body",
+        "other users"
+      ]
+    }
+  },
+  "architecture": {
+    "processing": "centralized (laptop/AP-based processing)",
+    "coordination": "centralized coordination via AP and FPGA",
+    "scalability": "supports multi-user via TDM and iterative optimization",
+    "recalibration": "compressive construction technique for radio map preparation",
+    "environment_model": "radio map (fingerprinting) using customized radio environments"
+  },
+  "localization_method": {
+    "measurement": [
+      "RSS"
+    ],
+    "estimation": [
+      "Bayesian Network approach",
+      "soft localization",
+      "configuration optimization algorithm",
+      "gradient descent"
+    ],
+    "hybrid": false
+  },
+  "communication_protocols": {
+    "phy_mac": [
+      "TDM",
+      "RF sine-wave"
+    ],
+    "network": [
+      "not mentioned"
+    ],
+    "application": [
+      "not mentioned"
+    ]
+  },
+  "performance": {
+    "accuracy": "1cm average error at 1m distance; centimeter-level up to 2m",
+    "latency": "100ms per iteration; total time within 2 s",
+    "energy_profile": "not mentioned",
+    "scalability_nodes": 3,
+    "cost": "inexpensive metamaterial units",
+    "cost_value": "no data"
+  },
+  "constraints": {
+    "synchronization_required": false,
+    "offline_training_required": true,
+    "line_of_sight": "LOS channel and reflected channels"
+  },
+  "limitations": {
+    "limitation_name": "user mobility and interference",
+    "intensity": "high mobility (>0.04m/s) or LOS obstruction degrades performance"
+  },
+  "validation_context": {
+    "evaluation_type": "experimental",
+    "environment": "indoor classroom",
+    "baseline_comparison": true
+  },
+  "deployment_cost_model": {
+    "anchor_cost_level": "low cost (metamaterial-based)",
+    "installation_effort": "not specified",
+    "maintenance_required": "not mentioned"
+  },
+  "adaptability": {
+    "environment_change_tolerance": "sensitive to uncontrollable changes like furniture movement",
+    "node_failure_tolerance": "not mentioned",
+    "dynamic_reconfiguration": true
+  },
+  "recommended_use_cases": {
+    "domains": [
+      "indoor navigation",
+      "mobile recommendation systems",
+      "WLAN-based positioning"
+    ]
+  }
+}
